@@ -97,3 +97,4 @@ h2{font-family:"Noto Sans",system-ui,sans-serif;font-size:21px;line-height:1.2;f
 @media (prefers-reduced-motion:reduce){.zoom img{transition:none}}
 
 body{font-variant-numeric:lining-nums}h1,h2,.top .nm a,.tile b{letter-spacing:-.01em}
+[hidden]{display:none!important}
