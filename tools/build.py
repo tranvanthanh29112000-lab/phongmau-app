@@ -322,18 +322,34 @@ chinhsach = f'''
 '''
 write('/chinh-sach', page('Chính sách mua hàng · A Chề Camera', 'Bao test 3 ngày, bảo hành thêm 1 tháng, ship COD toàn quốc (cọc 500.000đ), combo kèm đủ 8 món.', '/lien-he', 'Chính sách mua hàng', chinhsach))
 
-# ---------- Thư viện ảnh (sắp mở) ----------
-thuvien_css = '<style>:root{--bg:#fcf7f5;--surf:#fff;--surf2:#f6dcd6;--line:#f0e1dc;--chip:#f7ebe7;--ink:#3b2e2e;--mut:#7f6b67;--soft:#5e4a47;--acc:#e46f7e;--onacc:#fff;--acct:#b0414f;color-scheme:light}.top .nm a{font-family:"Be Vietnam Pro",sans-serif}@media (min-width:900px){body{background:#f3ebe8}}</style>'
+# ---------- Thư viện ảnh ----------
+thuvien_css = '<style>:root{--bg:#fcf7f5;--surf:#fff;--surf2:#f6dcd6;--line:#f0e1dc;--chip:#f7ebe7;--ink:#3b2e2e;--mut:#7f6b67;--soft:#5e4a47;--acc:#e46f7e;--onacc:#fff;--acct:#b0414f;color-scheme:light}.top .nm a{font-family:"Be Vietnam Pro",sans-serif}.heart{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 4px;border:0;background:none;color:var(--ink);font-weight:700;cursor:pointer}.lnk{border:0;background:none;color:var(--acct);font-weight:600;cursor:pointer;padding:6px 4px;min-height:36px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:12px;background:#fff;border:1px solid #dadce0;color:#3c4043;font-weight:600;cursor:pointer}@media (min-width:900px){body{background:#f3ebe8}}</style><script src="/assets/firebase-config.js"></script>'
+gjs = '<script type="module" src="/assets/gallery.js"></script>'
 seg = lambda a: f'<div class="pad"><div style="display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:var(--chip)"><a href="/chinh-mau" style="display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;{"background:var(--surf);color:var(--ink)" if a == 0 else "color:var(--mut)"}">Chỉnh màu</a><a href="/thu-vien" style="display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;{"background:var(--surf);color:var(--ink)" if a == 1 else "color:var(--mut)"}">Thư viện ảnh</a></div></div>'
-filt = [('Film ấm', 'sepia(.35) saturate(1.1)'), ('Trong trẻo', 'brightness(1.12) saturate(.85)'), ('Đen trắng', 'grayscale(1) contrast(1.2)')]
-thuvien = seg(1) + f'''
-<section class="sec"><div class="box" style="background:var(--surf2);border:0;display:flex;flex-direction:column;gap:8px">
-<b style="font-size:17px">Thư viện ảnh sắp mở</b>
-<p style="margin:0;font-size:14px;color:var(--soft)">Chỉnh màu xong, bạn sẽ khoe được ảnh lên đây. Ai cũng xem và thả tim được. Đăng nhập Google để đăng ảnh và bình luận.</p>
-<a class="btn" href="/chinh-mau" style="align-self:flex-start">Chỉnh màu ảnh ngay</a></div></section>
-<section class="sec" style="display:flex;flex-direction:column;gap:14px;padding-bottom:20px"><p class="note" style="margin:0">Ảnh minh hoạ cách Thư viện sẽ hiện:</p>
-''' + ''.join(f'<article class="box" style="padding:0;overflow:hidden"><img src="/assets/anh-mau.jpg" alt="Ảnh minh hoạ tông {n}" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:{f}"><div style="padding:10px 12px;display:flex;justify-content:space-between;font-size:14px"><b>Tông {n}</b><span style="color:var(--mut)">♥ thả tim · bình luận</span></div></article>' for n, f in filt) + '</section>'
-write('/thu-vien', page('Thư viện ảnh · A Chề Camera', 'Nơi khách khoe ảnh đã chỉnh màu bằng app của A Chề Camera.', '/chinh-mau', 'Thư viện ảnh của khách', thuvien, extra_head=thuvien_css))
+SOON = '<section class="sec" id="gSoon" hidden><div class="box" style="background:var(--surf2);border:0;display:flex;flex-direction:column;gap:8px"><b style="font-size:17px">Thư viện ảnh sắp mở</b><p style="margin:0;font-size:14px;color:var(--soft)">Chỉnh màu xong, bạn sẽ khoe được ảnh lên đây. Ai cũng xem và thả tim được. Đăng nhập Google để đăng ảnh và bình luận.</p><a class="btn" href="/chinh-mau" style="align-self:flex-start">Chỉnh màu ảnh ngay</a></div></section>'
+thuvien = seg(1) + SOON + '''
+<div id="gLive" hidden>
+<section class="sec"><div class="box" style="background:var(--surf2);border:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center">
+<span style="font-size:13px;line-height:1.4">Ai cũng thả tim được. <b>Đăng nhập Google</b> để đăng ảnh và bình luận.</span>
+<a class="btn" href="/chinh-mau" style="min-height:40px;padding:0 12px;font-size:13px;background:var(--ink);color:#fff">Khoe ảnh</a></div></section>
+<section class="sec" style="display:flex;flex-direction:column;gap:14px"><div id="feed" style="display:flex;flex-direction:column;gap:14px"></div>
+<button class="btn line" id="feedMore" hidden>Xem thêm ảnh</button></section></div><div style="height:20px"></div>
+'''
+write('/thu-vien', page('Thư viện ảnh · A Chề Camera', 'Ảnh khách chỉnh màu bằng app của A Chề Camera. Xem, thả tim, bình luận.', '/chinh-mau', 'Thư viện ảnh của khách', thuvien, extra_head=thuvien_css, extra_js=gjs))
+bai = '''<div class="pad"><a class="back" href="/thu-vien">‹ Quay lại Thư viện</a></div>''' + SOON + '''
+<div id="gLive" hidden><section class="sec" style="padding-top:4px"><div id="post" style="display:flex;flex-direction:column;gap:6px"><p class="note">Đang tải ảnh…</p></div></section>
+<section class="sec" id="binh-luan" style="display:flex;flex-direction:column;gap:12px"><b style="font-size:16px">Bình luận (<span id="cCount">0</span>)</b><div id="cmts" style="display:flex;flex-direction:column;gap:12px"></div>
+<div id="cbox" style="display:flex;flex-direction:column;gap:8px"><div id="cAuth"></div>
+<form id="cForm" hidden style="display:flex;flex-direction:column;gap:8px"><label class="f">Viết bình luận<textarea id="cText" rows="3" maxlength="500" style="padding:12px 14px" placeholder="Ảnh đẹp quá…"></textarea></label><button class="btn" type="submit">Gửi bình luận</button></form></div></section></div><div style="height:20px"></div>'''
+write('/thu-vien/bai', page('Ảnh trong Thư viện · A Chề Camera', 'Ảnh khách chỉnh màu bằng app của A Chề Camera.', '/chinh-mau', 'Thư viện ảnh của khách', bai, extra_head=thuvien_css, extra_js=gjs))
+dang = '''<div class="pad"><a class="back" href="/chinh-mau">‹ Quay lại chỉnh màu</a></div>''' + SOON + '''
+<div id="gLive" hidden><section class="sec" style="padding-top:4px" id="share">
+<h1 style="font-family:'Be Vietnam Pro',sans-serif;font-size:26px">Khoe ảnh vừa chỉnh</h1>
+<div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px"><img id="sImg" alt="Ảnh vừa chỉnh" style="width:120px;height:150px;object-fit:cover;border-radius:12px;background:var(--chip)"><div style="display:flex;flex-direction:column;gap:4px"><b id="sTone">Ảnh vừa chỉnh</b><span class="note">Ảnh sẽ hiện trong Thư viện cho mọi người xem, thả tim và bình luận.</span></div></div>
+<div id="sAuth"></div>
+<form id="sForm" hidden style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><label class="f">Viết vài dòng<textarea id="sCap" rows="3" maxlength="300" style="padding:12px 14px" placeholder="Chụp ở đâu, máy gì…"></textarea></label><button class="btn" type="submit" style="min-height:52px">Đăng lên Thư viện</button></form>
+<p class="note" style="margin-top:12px">A Chề có thể ẩn ảnh hoặc bình luận không phù hợp.</p></section></div><div style="height:20px"></div>'''
+write('/thu-vien/dang-anh', page('Khoe ảnh lên Thư viện · A Chề Camera', 'Đăng ảnh vừa chỉnh màu lên Thư viện của A Chề Camera.', '/chinh-mau', 'Khoe ảnh lên Thư viện', dang, extra_head=thuvien_css, extra_js=gjs))
 
 # ---------- Chỉnh màu: chèn đường dẫn quay về web chính ----------
 src = open(T('tools', 'chinh-mau-src.html')).read()
@@ -354,6 +370,21 @@ src = src.replace('<div class="app" id="app"', '<div class="app" id="app"', 1)
 marker = '<section class="stage" id="stage">'
 assert marker in src, 'không tìm thấy khung ảnh trong app chỉnh màu'
 src = src.replace(marker, '<div class="acseg"><a href="/chinh-mau" aria-current="page">Chỉnh màu</a><a href="/thu-vien">Thư viện ảnh</a></div>\n' + marker, 1)
+share_btn = '<button class="btn" id="shareBtn" type="button" style="background:#fff;color:#b0414f;border:2px solid #e46f7e;margin-top:8px">Khoe lên Thư viện ảnh</button>'
+key_dl = '<button class="btn" id="dl">Tải ảnh về máy</button>'
+assert key_dl in src, 'không thấy nút tải ảnh'
+src = src.replace(key_dl, key_dl + share_btn, 1)
+share_js = '''
+$('#shareBtn').addEventListener('click',()=>{const b=$('#shareBtn');b.disabled=true;b.textContent='Đang chuẩn bị ảnh…';
+  try{const id=grab(st.src,1080);apply(makeLUT(st.sS,tgt(),st.s),id.data,id.data);const c=document.createElement('canvas');c.width=id.width;c.height=id.height;c.getContext('2d').putImageData(id,0,0);
+    let q=.82,url=c.toDataURL('image/jpeg',q);while(url.length>850000&&q>.4){q-=.1;url=c.toDataURL('image/jpeg',q)}
+    const tone=st.mode==='ref'?'Theo ảnh mẫu':PRE[st.pi].n;
+    sessionStorage.setItem('ache_share',JSON.stringify({img:url,tone:tone}));location.href='/thu-vien/dang-anh'}
+  catch(e){msg('Chưa chuẩn bị được ảnh. Thử ảnh nhỏ hơn nhé.');b.disabled=false;b.textContent='Khoe lên Thư viện ảnh'}});
+'''
+key_js = "$('#ovX').addEventListener('click',()=>{$('#ov').hidden=true});"
+assert key_js in src, 'không thấy mã nút đóng'
+src = src.replace(key_js, key_js + share_js, 1)
 src = src.replace('</body></html>', nav_pink + '\n</body></html>')
 src = src.replace('<link rel="manifest" href="/manifest.json">', '<link rel="manifest" href="/manifest.json">\n<link rel="canonical" href="/chinh-mau">')
 os.makedirs(T('chinh-mau'), exist_ok=True)

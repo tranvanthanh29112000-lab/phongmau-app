@@ -316,7 +316,7 @@ body{padding-bottom:84px}
       <div id="pPre" class="presets"></div></div>
     <div class="step b3"><h2><i>3</i>Độ đậm của màu</h2>
       <div class="row"><input type="range" id="str" min="0" max="100" value="85" aria-label="Độ đậm"><output id="strV">85%</output></div>
-      <button class="btn" id="dl">Tải ảnh về máy</button>
+      <button class="btn" id="dl">Tải ảnh về máy</button><button class="btn" id="shareBtn" type="button" style="background:#fff;color:#b0414f;border:2px solid #e46f7e;margin-top:8px">Khoe lên Thư viện ảnh</button>
       <p class="small" id="msg">Ảnh tải về giữ độ phân giải gốc (tối đa khoảng 16 MP).</p></div>
   </div>
 
@@ -481,6 +481,13 @@ $('#dl').addEventListener('click',async()=>{const b=$('#dl');b.disabled=true;b.t
   catch(e){msg('Ảnh quá lớn để xuất trên máy này. Hãy thử ảnh nhỏ hơn.')}
   finally{b.disabled=false;b.textContent='Tải ảnh về máy'}});
 $('#ovX').addEventListener('click',()=>{$('#ov').hidden=true});
+$('#shareBtn').addEventListener('click',()=>{const b=$('#shareBtn');b.disabled=true;b.textContent='Đang chuẩn bị ảnh…';
+  try{const id=grab(st.src,1080);apply(makeLUT(st.sS,tgt(),st.s),id.data,id.data);const c=document.createElement('canvas');c.width=id.width;c.height=id.height;c.getContext('2d').putImageData(id,0,0);
+    let q=.82,url=c.toDataURL('image/jpeg',q);while(url.length>850000&&q>.4){q-=.1;url=c.toDataURL('image/jpeg',q)}
+    const tone=st.mode==='ref'?'Theo ảnh mẫu':PRE[st.pi].n;
+    sessionStorage.setItem('ache_share',JSON.stringify({img:url,tone:tone}));location.href='/thu-vien/dang-anh'}
+  catch(e){msg('Chưa chuẩn bị được ảnh. Thử ảnh nhỏ hơn nhé.');b.disabled=false;b.textContent='Khoe lên Thư viện ảnh'}});
+
 {const sh=$('#sheet'),ua=navigator.userAgent||'';const os=t=>{document.querySelectorAll('.os button').forEach(b=>b.setAttribute('aria-selected',b.dataset.os===t));$('#st-ios').hidden=t!=='ios';$('#st-and').hidden=t!=='and'};
 os(/Android/i.test(ua)?'and':'ios');$('#inApp').hidden=!/FBAN|FBAV|FB_IAB|Zalo|Instagram|Messenger/i.test(ua);
 let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});window.addEventListener('appinstalled',()=>{$('.inst').hidden=true});

@@ -1,0 +1,42 @@
+rules_version = '2';
+// Luật bảo mật Thư viện ảnh A Chề Camera.
+// Dán toàn bộ nội dung này vào Firebase Console > Firestore Database > Rules > Publish.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function google() { return signedIn() && request.auth.token.firebase.sign_in_provider == 'google.com'; }
+    function admin() { return google() && request.auth.token.email == 'achephoto00@gmail.com'; }
+
+    match /posts/{postId} {
+      allow read: if true;
+      // Chỉ người đăng nhập Google mới đăng ảnh; ảnh đã nén, tối đa ~900 KB.
+      allow create: if google()
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'photo', 'img', 'tone', 'caption', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.img is string && request.resource.data.img.size() < 900000
+        && request.resource.data.img.matches('^data:image/jpeg;base64,.*')
+        && request.resource.data.caption is string && request.resource.data.caption.size() <= 300
+        && request.resource.data.tone is string && request.resource.data.tone.size() <= 40
+        && request.resource.data.createdAt == request.time;
+      allow delete: if google() && (resource.data.uid == request.auth.uid || admin());
+
+      // Thả tim: ai cũng được (kể cả chưa đăng nhập Google, dùng phiên ẩn danh), mỗi người 1 tim.
+      match /likes/{uid} {
+        allow read: if true;
+        allow create: if signedIn() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['at']);
+        allow delete: if signedIn() && request.auth.uid == uid;
+      }
+
+      // Bình luận: phải đăng nhập Google.
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if google()
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'photo', 'text', 'createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+          && request.resource.data.createdAt == request.time;
+        allow delete: if google() && (resource.data.uid == request.auth.uid || admin());
+      }
+    }
+  }
+}
