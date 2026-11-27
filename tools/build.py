@@ -36,6 +36,24 @@ SPECS = {
 }
 ORDER = ['1D Mark IV', '5D Mark III', '5D Mark II', '7D Mark II', '5D', '6D', '7D', '80D', '60D', '50D', '40D', '30D', '600D', '500D', '400D']
 
+
+# Thông số lens: CHỈ thêm khi chắc chắn đúng phiên bản (theo hãng). Lens mơ hồ thì bỏ trống.
+LF = ['Tên đầy đủ', 'Dùng cho', 'Chống rung', 'Motor lấy nét', 'Lấy nét gần nhất', 'Filter', 'Trọng lượng', 'Ra mắt']
+LENS_SPECS = {
+    'lens 17-50f2.8 vc tamron': ['Tamron SP AF 17-50mm F/2.8 XR Di II VC (B005)', 'Máy crop APS-C', 'Có, VC', 'Motor tích hợp', '0,29 m', '72 mm', '570 g', '2009'],
+    'lens tamron 28-75f2.8 ef': ['Tamron SP AF 28-75mm F/2.8 XR Di (A09)', 'Full-frame và crop', 'Không', 'Motor DC tích hợp', None, '67 mm', '510 g', '2003'],
+    'lens sigma 30art f1.4': ['Sigma 30mm F1.4 DC HSM | Art', 'Máy crop APS-C', 'Không', 'HSM', '0,3 m', '62 mm', '435 g', '2013'],
+    'lens 50f1.8 ii': ['Canon EF 50mm f/1.8 II', 'Full-frame và crop', 'Không', 'Micro motor', '0,45 m', '52 mm', '130 g', None],
+    'lens 50f1.4 usm': ['Canon EF 50mm f/1.4 USM', 'Full-frame và crop', 'Không', 'Micro USM', '0,45 m', '58 mm', '290 g', None],
+    'lens 55-250 is': ['Canon EF-S 55-250mm f/4-5.6 IS', 'Máy crop APS-C', 'Có, khoảng 4 stop', 'Micro motor', '1,1 m', '58 mm', '390 g', None],
+    'lens 55-250 is ii': ['Canon EF-S 55-250mm f/4-5.6 IS II', 'Máy crop APS-C', 'Có, khoảng 4 stop', 'Micro motor', '1,1 m', '58 mm', '390 g', '2011'],
+    'lens 18-200 is': ['Canon EF-S 18-200mm f/3.5-5.6 IS', 'Máy crop APS-C', 'Có, khoảng 4 stop', 'Micro motor', '0,45 m', '72 mm', '595 g', '2008'],
+    'lens 18-135 is': ['Canon EF-S 18-135mm f/3.5-5.6 IS', 'Máy crop APS-C', 'Có, khoảng 4 stop', 'Micro motor', '0,45 m', '67 mm', '455 g', '2009'],
+    'lens 70-200f4 non is l': ['Canon EF 70-200mm f/4L USM', 'Full-frame và crop', 'Không', 'Ring USM', '1,2 m', '67 mm', '705 g', '1999'],
+    'lens 100-200f4.5 canon': ['Canon EF 100-200mm f/4.5A', 'Full-frame và crop', 'Không', None, '1,9 m', '58 mm', '520 g', '1988'],
+}
+
+
 def slugify(s):
     s = s.replace('đ', 'd').replace('Đ', 'D')
     s = unicodedata.normalize('NFD', s)
@@ -224,6 +242,10 @@ for p in P:
         rows = ''.join(f'<dt>{a}</dt><dd>{E(b)}</dd>' for a, b in zip(F, SPECS[p['model']]))
         lensline = f'<p class="note" style="margin:10px 0 0">Lens kèm: <b style="color:var(--ink)">{E(p["lens"])}</b></p>' if p['lens'] else ''
         spec = f'<section class="sec"><div class="box"><h2 style="margin-bottom:10px">Thông số Canon {p["model"]}</h2><dl class="spec" style="margin:0">{rows}</dl>{lensline}<p class="note" style="margin:12px 0 0">Thông số theo hãng Canon. Lens bán kèm chỉ ghi tên.</p></div></section>'
+    ls = LENS_SPECS.get(p['name'].strip().lower()) if p['kind'] == 'Lens' else None
+    if ls:
+        rows = ''.join(f'<dt>{a}</dt><dd>{E(b)}</dd>' for a, b in zip(LF, ls) if b)
+        spec = f'<section class="sec"><div class="box"><h2 style="margin-bottom:10px">Thông số lens</h2><dl class="spec" style="margin:0">{rows}</dl><p class="note" style="margin:12px 0 0">Thông số theo hãng sản xuất.</p></div></section>'
     note = f'<p class="box" style="margin:12px 0 0;font-size:14px">{E(p["note"])}</p>' if p['note'] else ''
     rel = [q for q in P if q['kind'] == p['kind'] and q is not p][:4]
     body = f'''
