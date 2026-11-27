@@ -12,6 +12,26 @@ T = lambda *p: os.path.join(ROOT, *p)
 E = html.escape
 ZALO = 'https://zalo.me/0339920370'
 FB = 'https://www.facebook.com/tranvanthanh2911'
+SITE_URL = 'https://www.achecamera.com'
+# Dữ liệu cấu trúc (schema.org) — CHỈ ghi thông tin chắc chắn.
+STORE = {
+    '@type': 'Store', '@id': SITE_URL + '/#store', 'name': 'A Chề Camera',
+    'description': 'Cửa hàng máy ảnh Canon DSLR cũ: ảnh thật, bao test 3 ngày, bảo hành thêm 1 tháng, ship COD toàn quốc.',
+    'url': SITE_URL + '/', 'image': SITE_URL + '/assets/portrait.jpg', 'logo': SITE_URL + '/icon-512.png',
+    'telephone': '+84339920370', 'foundingDate': '2024-06', 'currenciesAccepted': 'VND',
+    'address': {'@type': 'PostalAddress', 'streetAddress': '65/12 Trần Văn Dư, Phường 13', 'addressLocality': 'Tân Bình',
+                'addressRegion': 'TP. Hồ Chí Minh', 'addressCountry': 'VN'},
+    'sameAs': ['https://www.facebook.com/tranvanthanh2911', 'https://www.tiktok.com/@achecamera',
+               'https://www.instagram.com/ache.canonlibrary/', 'https://zalo.me/0339920370'],
+}
+def LD(*objs):
+    g = [dict(o) for o in objs]
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
+def BRAND(name):
+    n = name.lower()
+    for b in ('Tamron', 'Sigma', 'Tokina', 'Yongnuo'):
+        if b.lower() in n: return b
+    return 'Canon' if 'canon' in n or re.search(r'\b(eos|ef|ef-s)\b', n) else None
 MAPS = 'https://www.google.com/maps/place/A+Ch%E1%BB%81+Camera/@10.8050833,106.6412525,17z/data=!3m1!4b1!4m6!3m5!1s0x3175295e9f98fb3d:0xecae566cdbcb6761!8m2!3d10.805078!4d106.6438274!16s%2Fg%2F11whr62788'
 GROUP = 'https://www.facebook.com/share/g/1E3NZUEn2M/'
 IMG = lambda i, w: f'https://lh3.googleusercontent.com/d/{i}=w{w}'
@@ -128,7 +148,7 @@ def nav_html(cur):
     return '<nav class="nav" aria-label="Thanh điều hướng"><div>' + ''.join(
         f'<a href="{h}"{" aria-current=page" if h == cur else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>{l}</a>' for h, l, ic in NAV) + '</div></nav>'
 
-def page(title, desc, cur, sub, body, extra_head='', extra_js=''):
+def page(title, desc, cur, sub, body, extra_head='', extra_js='', ogimg=SITE_URL + '/assets/portrait.jpg'):
     return f'''<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -139,7 +159,10 @@ def page(title, desc, cur, sub, body, extra_head='', extra_js=''):
 <meta name="theme-color" content="#121110">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="/assets/portrait.jpg">
+<meta property="og:image" content="{ogimg}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="A Chề Camera">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -217,13 +240,13 @@ home = f'''
 <section class="sec"><div class="row"><h2>Hàng mới về</h2><a href="/hang-con">Tất cả</a></div>
 <div class="grid">{''.join(card(p, i > 1) for i, p in enumerate(newest))}</div></section>
 <section class="sec"><a href="/chinh-mau" style="position:relative;display:block;height:150px;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none">
-<img src="/assets/anh-mau.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:sepia(.35) saturate(1.1)">
+<img src="/assets/anh-mau.jpg" alt="Ảnh mẫu chỉnh màu bằng app của A Chề Camera" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:sepia(.35) saturate(1.1)">
 <span style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,17,16,.9),rgba(18,17,16,.2));padding:16px;display:flex;flex-direction:column;justify-content:center;gap:4px"><b style="font-size:18px">Chỉnh màu ảnh miễn phí</b><span style="font-size:13px;color:#e6dccd">Quà tặng từ A Chề ›</span></span></a></section>
 <section class="sec"><a href="/tu-van" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;border-radius:18px;background:var(--acc);color:var(--onacc);text-decoration:none">
 <span style="display:flex;flex-direction:column"><b style="font-size:16px">Chưa biết chọn máy nào?</b><span style="font-size:13px">Để lại số Zalo, A Chề tư vấn</span></span><span style="font-size:22px;font-weight:700">›</span></a></section>
 <section class="sec" style="padding-bottom:20px"><button class="btn line" data-install style="width:100%">Thêm A Chề Camera ra màn hình điện thoại</button></section>
 '''
-write('/', page('A Chề Camera · Máy ảnh Canon cũ Tân Bình', 'Máy ảnh Canon DSLR cũ chọn kỹ từng chiếc, ảnh thật, bao test 3 ngày, ship COD toàn quốc. 65/12 Trần Văn Dư, Tân Bình, HCM.', '/', 'Chào bạn, mình là A Chề', home))
+write('/', page('A Chề Camera · Máy ảnh Canon cũ Tân Bình', 'Máy ảnh Canon DSLR cũ chọn kỹ từng chiếc, ảnh thật, bao test 3 ngày, ship COD toàn quốc. 65/12 Trần Văn Dư, Tân Bình, HCM.', '/', 'Chào bạn, mình là A Chề', home, extra_head=LD({'@type': 'WebSite', '@id': SITE_URL + '/#website', 'name': 'A Chề Camera', 'url': SITE_URL + '/', 'inLanguage': 'vi', 'publisher': {'@id': SITE_URL + '/#store'}}, STORE)))
 
 # ---------- Hàng còn ----------
 pj = json.dumps([dict(slug=p['slug'], name=p['name'], cond=p['cond'], price=p['price'], v=p['v'], kind=p['kind'], img=p['img']) for p in P], ensure_ascii=False).replace('<', '\\u003c')
@@ -243,7 +266,7 @@ write('/hang-con', page('Hàng còn · A Chề Camera', f'{len(P)} máy ảnh, l
 # ---------- Từng sản phẩm ----------
 for p in P:
     imgs = p['imgs'][:8]
-    thumbs = ''.join(f'<button type="button" data-id="{i}" aria-pressed="{str(k == 0).lower()}" aria-label="Ảnh {k + 1}"><img loading="lazy" src="{IMG(i, 300)}" data-id="{i}" data-w="300" onerror="acheImgFallback(this)" alt=""></button>' for k, i in enumerate(imgs))
+    thumbs = ''.join(f'<button type="button" data-id="{i}" aria-pressed="{str(k == 0).lower()}" aria-label="Ảnh {k + 1}"><img loading="lazy" src="{IMG(i, 300)}" data-id="{i}" data-w="300" onerror="acheImgFallback(this)" alt="{E(p['name'])}, ảnh {k + 1}"></button>' for k, i in enumerate(imgs))
     tags = [t.strip() for t in re.split(r',', p['cond']) if t.strip()][:3] + ['Có sẵn tại shop']
     spec = ''
     if p['model'] and p['model'] in SPECS:
@@ -275,7 +298,20 @@ for p in P:
 {spec}
 <section class="sec" style="padding-bottom:20px"><div class="row"><h2>Món tương tự</h2><a href="/hang-con">Tất cả</a></div><div class="grid">{''.join(card(q) for q in rel)}</div></section>
 '''
-    write(f'/san-pham/{p["slug"]}', page(f'{p["name"]} · {p["price"]} · A Chề Camera', f'{p["name"]}, {p["cond"]}, giá {p["price"]}. Ảnh thật tại shop A Chề Camera, bao test 3 ngày, ship COD toàn quốc.', '/hang-con', 'Hàng còn', body))
+    purl = f"{SITE_URL}/san-pham/{p['slug']}"
+    pdesc = f'{p["name"]}, {p["cond"]}, giá {p["price"]}. Ảnh thật tại shop A Chề Camera, bao test 3 ngày, ship COD toàn quốc.'
+    prod = {'@type': 'Product', '@id': purl + '#product', 'name': p['name'], 'url': purl, 'sku': p['slug'],
+            'image': [IMG(i, 1200) for i in imgs[:3]], 'description': pdesc, 'category': p['kind'],
+            'offers': {'@type': 'Offer', 'url': purl, 'price': p['v'], 'priceCurrency': 'VND',
+                       'availability': 'https://schema.org/InStock', 'itemCondition': 'https://schema.org/UsedCondition',
+                       'seller': {'@id': SITE_URL + '/#store'}}}
+    if BRAND(p['name']): prod['brand'] = {'@type': 'Brand', 'name': BRAND(p['name'])}
+    crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Trang chủ', 'item': SITE_URL + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Hàng còn', 'item': SITE_URL + '/hang-con'},
+        {'@type': 'ListItem', 'position': 3, 'name': p['name'], 'item': purl}]}
+    write(f'/san-pham/{p["slug"]}', page(f'{p["name"]} · {p["price"]} · A Chề Camera', pdesc, '/hang-con', 'Hàng còn', body,
+          extra_head=LD(prod, crumbs, STORE), ogimg=IMG(p['img'], 1200)))
 
 # ---------- Tư vấn ----------
 goals = ['Chân dung', 'Du lịch', 'Sản phẩm, bán hàng', 'Quay vlog', 'Sự kiện, tiệc', 'Học chụp ảnh']
@@ -331,7 +367,7 @@ lienhe = f'''
 <button class="btn line" data-install>Thêm A Chề Camera ra màn hình điện thoại</button>
 </section><div style="height:20px"></div>
 '''
-write('/lien-he', page('Liên hệ · A Chề Camera', 'A Chề Camera mở cửa từ 6/2024 tại 65/12 Trần Văn Dư, Tân Bình, HCM. Zalo 033.992.0370.', '/lien-he', 'Giới thiệu và liên hệ', lienhe))
+write('/lien-he', page('Liên hệ · A Chề Camera', 'A Chề Camera mở cửa từ 6/2024 tại 65/12 Trần Văn Dư, Tân Bình, HCM. Zalo 033.992.0370.', '/lien-he', 'Giới thiệu và liên hệ', lienhe, extra_head=LD(STORE)))
 
 # ---------- Chính sách ----------
 def pol(icon, title, inner):
@@ -350,7 +386,11 @@ chinhsach = f'''
 </section>
 <section class="sec two" style="padding-bottom:20px"><a class="btn zalo" href="{ZALO}">{ZSVG}Hỏi qua Zalo</a><a class="btn line" href="/chinh-mau">Web chỉnh màu</a></section>
 '''
-write('/chinh-sach', page('Chính sách mua hàng · A Chề Camera', 'Bao test 3 ngày, bảo hành thêm 1 tháng, ship COD toàn quốc (cọc 500.000đ), combo kèm đủ 8 món.', '/lien-he', 'Chính sách mua hàng', chinhsach))
+write('/chinh-sach', page('Chính sách mua hàng · A Chề Camera', 'Bao test 3 ngày, bảo hành thêm 1 tháng, ship COD toàn quốc (cọc 500.000đ), combo kèm đủ 8 món.', '/lien-he', 'Chính sách mua hàng', chinhsach, extra_head=LD({'@type': 'FAQPage', 'mainEntity': [
+ {'@type': 'Question', 'name': 'Mua combo máy ảnh ở A Chề Camera được những gì?', 'acceptedAnswer': {'@type': 'Answer', 'text': 'Combo máy + lens gồm đủ 8 món: máy ảnh, 1 ống kính, 1 pin, 1 sạc, 1 thẻ nhớ, 1 đầu đọc thẻ, 1 dây đeo và 1 túi máy ảnh.'}},
+ {'@type': 'Question', 'name': 'A Chề Camera bao test và bảo hành bao lâu?', 'acceptedAnswer': {'@type': 'Answer', 'text': 'Bao test 3 ngày kể từ ngày nhận máy. Hết 3 ngày, máy được bảo hành thêm 1 tháng.'}},
+ {'@type': 'Question', 'name': 'A Chề Camera có ship COD toàn quốc không?', 'acceptedAnswer': {'@type': 'Answer', 'text': 'Có. Mọi đơn ship cần cọc trước 500.000đ thì shop mới lên đơn, phần còn lại trả khi nhận hàng (COD).'}},
+ {'@type': 'Question', 'name': 'Nhận hàng bị bể vỡ thì làm sao?', 'acceptedAnswer': {'@type': 'Answer', 'text': 'Mở hàng kiểm tra ngay với shipper. Nếu bể vỡ thì trả lại luôn cho shipper, A Chề tự làm việc và đòi đền bù với đơn vị vận chuyển. Nếu hàng bình thường thì cứ nhận, vẫn được bao test 3 ngày.'}}]}, STORE)))
 
 # ---------- Thư viện ảnh ----------
 thuvien_css = '<style>:root{--bg:#fcf7f5;--surf:#fff;--surf2:#f6dcd6;--line:#f0e1dc;--chip:#f7ebe7;--ink:#3b2e2e;--mut:#7f6b67;--soft:#5e4a47;--acc:#e46f7e;--onacc:#fff;--acct:#b0414f;color-scheme:light}.top .nm a{font-family:"Noto Sans",sans-serif}.heart{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 4px;border:0;background:none;color:var(--ink);font-weight:700;cursor:pointer}.lnk{border:0;background:none;color:var(--acct);font-weight:600;cursor:pointer;padding:6px 4px;min-height:36px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:12px;background:#fff;border:1px solid #dadce0;color:#3c4043;font-weight:600;cursor:pointer}@media (min-width:900px){body{background:#f3ebe8}}</style><script src="/assets/firebase-config.js?v=' + VER('firebase-config.js') + '"></script>'
