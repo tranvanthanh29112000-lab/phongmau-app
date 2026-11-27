@@ -4,7 +4,8 @@
 Cập nhật hàng: làm mới tools/folders.json rồi chạy `python3 tools/build.py`.
 Mỗi thư mục Drive đặt tên theo mẫu: "Tên máy - tình trạng - giá" (vd: "Body 60d - màn đẹp - 4tr").
 """
-import json, re, os, html, unicodedata, shutil
+import json, re, os, html, unicodedata, shutil, hashlib
+VER = lambda f: hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', f), 'rb').read()).hexdigest()[:8]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = lambda *p: os.path.join(ROOT, *p)
@@ -146,7 +147,7 @@ def page(title, desc, cur, sub, body, extra_head='', extra_js=''):
 <meta name="apple-mobile-web-app-title" content="A Chề Camera">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={VER('site.css')}">
 {extra_head}
 </head>
 <body>
@@ -163,7 +164,7 @@ def page(title, desc, cur, sub, body, extra_head='', extra_js=''):
 {nav_html(cur)}
 {INSTALL_SHEET}
 {extra_js}
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={VER('site.js')}" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -353,7 +354,7 @@ write('/chinh-sach', page('Chính sách mua hàng · A Chề Camera', 'Bao test 
 
 # ---------- Thư viện ảnh ----------
 thuvien_css = '<style>:root{--bg:#fcf7f5;--surf:#fff;--surf2:#f6dcd6;--line:#f0e1dc;--chip:#f7ebe7;--ink:#3b2e2e;--mut:#7f6b67;--soft:#5e4a47;--acc:#e46f7e;--onacc:#fff;--acct:#b0414f;color-scheme:light}.top .nm a{font-family:"Noto Sans",sans-serif}.heart{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 4px;border:0;background:none;color:var(--ink);font-weight:700;cursor:pointer}.lnk{border:0;background:none;color:var(--acct);font-weight:600;cursor:pointer;padding:6px 4px;min-height:36px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:12px;background:#fff;border:1px solid #dadce0;color:#3c4043;font-weight:600;cursor:pointer}@media (min-width:900px){body{background:#f3ebe8}}</style><script src="/assets/firebase-config.js"></script>'
-gjs = '<script type="module" src="/assets/gallery.js"></script>'
+gjs = f'<script type="module" src="/assets/gallery.js?v={VER("gallery.js")}"></script>'
 seg = lambda a: f'<div class="pad"><div style="display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:var(--chip)"><a href="/chinh-mau" style="display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;{"background:var(--surf);color:var(--ink)" if a == 0 else "color:var(--mut)"}">Chỉnh màu</a><a href="/thu-vien" style="display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;{"background:var(--surf);color:var(--ink)" if a == 1 else "color:var(--mut)"}">Thư viện ảnh</a></div></div>'
 SOON = '<section class="sec" id="gSoon" hidden><div class="box" style="background:var(--surf2);border:0;display:flex;flex-direction:column;gap:8px"><b style="font-size:17px">Thư viện ảnh sắp mở</b><p style="margin:0;font-size:14px;color:var(--soft)">Chỉnh màu xong, bạn sẽ khoe được ảnh lên đây. Ai cũng xem và thả tim được. Đăng nhập Google để đăng ảnh và bình luận.</p><a class="btn" href="/chinh-mau" style="align-self:flex-start">Chỉnh màu ảnh ngay</a></div></section>'
 thuvien = seg(1) + SOON + '''
