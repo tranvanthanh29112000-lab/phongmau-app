@@ -98,3 +98,4 @@ h2{font-family:"Noto Sans",system-ui,sans-serif;font-size:21px;line-height:1.2;f
 
 body{font-variant-numeric:lining-nums}h1,h2,.top .nm a,.tile b{letter-spacing:-.01em}
 [hidden]{display:none!important}
+.art h2{margin:22px 0 8px}.art p,.art li{font-size:16px;line-height:1.65}.art ul{padding-left:20px;margin:6px 0}.art a{color:var(--acct)}.art-ans{margin:12px 0 4px;border-color:var(--acc)}.art-ans p{margin:6px 0 0}.art-hero{display:block;margin:10px 0;border-radius:16px;overflow:hidden;text-decoration:none;background:var(--surf);border:1px solid var(--line)}.art-hero img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.art-hero span{display:block;padding:10px 14px;color:var(--acct);font-weight:700;font-size:14px}.art-q{margin:8px 0}.art-q summary{font-weight:700;cursor:pointer}.art-q p{margin:8px 0 0}.art-link{display:flex;flex-direction:column;gap:4px;color:var(--ink);text-decoration:none;margin-bottom:8px}

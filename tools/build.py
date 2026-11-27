@@ -222,6 +222,9 @@ def write(path, s):
     open(full, 'w').write(s)
 
 # ---------- Trang chủ ----------
+import sys as _s0; _s0.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from articles import ARTICLES as _ARTS
+ART_SEC = '<section class="sec"><div class="row"><h2>Kinh nghiệm máy ảnh</h2><a href="/bai-viet">Tất cả</a></div>' + ''.join(f'<a class="box art-link" href="/bai-viet/{a["slug"]}">{E(a["title"])} ›</a>' for a in _ARTS[:4]) + '</section>'
 feat = next((p for p in P if p['model'] == '60D' and p['kind'] == 'Máy'), P[0])
 newest = [p for p in P if p['kind'] != 'Phụ kiện'][:6]
 counts = {k: sum(1 for p in P if p['kind'] == k) for k in ['Máy', 'Combo', 'Lens', 'Phụ kiện']}
@@ -244,6 +247,7 @@ home = f'''
 <span style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,17,16,.9),rgba(18,17,16,.2));padding:16px;display:flex;flex-direction:column;justify-content:center;gap:4px"><b style="font-size:18px">Chỉnh màu ảnh miễn phí</b><span style="font-size:13px;color:#e6dccd">Quà tặng từ A Chề ›</span></span></a></section>
 <section class="sec"><a href="/tu-van" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;border-radius:18px;background:var(--acc);color:var(--onacc);text-decoration:none">
 <span style="display:flex;flex-direction:column"><b style="font-size:16px">Chưa biết chọn máy nào?</b><span style="font-size:13px">Để lại số Zalo, A Chề tư vấn</span></span><span style="font-size:22px;font-weight:700">›</span></a></section>
+{ART_SEC}
 <section class="sec" style="padding-bottom:20px"><button class="btn line" data-install style="width:100%">Thêm A Chề Camera ra màn hình điện thoại</button></section>
 '''
 write('/', page('A Chề Camera · Máy ảnh Canon cũ Tân Bình', 'Máy ảnh Canon DSLR cũ chọn kỹ từng chiếc, ảnh thật, bao test 3 ngày, ship COD toàn quốc. 65/12 Trần Văn Dư, Tân Bình, HCM.', '/', 'Chào bạn, mình là A Chề', home, extra_head=LD({'@type': 'WebSite', '@id': SITE_URL + '/#website', 'name': 'A Chề Camera', 'url': SITE_URL + '/', 'inLanguage': 'vi', 'publisher': {'@id': SITE_URL + '/#store'}}, STORE)))
@@ -313,6 +317,59 @@ for p in P:
     write(f'/san-pham/{p["slug"]}', page(f'{p["name"]} · {p["price"]} · A Chề Camera', pdesc, '/hang-con', 'Hàng còn', body,
           extra_head=LD(prod, crumbs, STORE), ogimg=IMG(p['img'], 1200)))
 
+# ---------- Bài viết (SEO) ----------
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from articles import ARTICLES
+def _match(kws, n):
+    out = []
+    for kw in kws:
+        for q in P:
+            if kw in q['name'].lower() and q not in out: out.append(q); break
+        if len(out) >= n: break
+    return out
+def _vndate(d):
+    y, m, dd = d.split('-'); return f'{int(dd)}/{int(m)}/{y}'
+for a in ARTICLES:
+    aurl = f"{SITE_URL}/bai-viet/{a['slug']}"
+    hero = _match(a['hero_kw'], 1)
+    himg = IMG(hero[0]['img'], 1200) if hero else SITE_URL + '/assets/portrait.jpg'
+    rel = _match(a['rel_kw'], 4)
+    others = [b for b in ARTICLES if b is not a][:3]
+    faq_html = ''.join(f'<details class="box art-q"><summary>{E(q)}</summary><p>{E(ans)}</p></details>' for q, ans in a['faq'])
+    hero_html = (f'<a href="/san-pham/{hero[0]["slug"]}" class="art-hero"><img src="{IMG(hero[0]["img"], 1200)}" data-id="{hero[0]["img"]}" data-w="1200" onerror="acheImgFallback(this)" alt="{E(hero[0]["name"])} tại A Chề Camera"><span>{E(hero[0]["name"])} · {hero[0]["price"]} ›</span></a>' if hero else '')
+    ig_html = f'<p class="note">Bài gốc có hình minh hoạ trên Instagram <a href="{a["ig"]}" rel="noopener">@ache.canonlibrary</a>.</p>' if a.get('ig') else ''
+    body = f"""
+<div class="pad"><a class="back" href="/bai-viet">‹ Tất cả bài viết</a></div>
+<article class="art pad">
+<h1>{E(a['title'])}</h1>
+<p class="note">A Chề Camera · {_vndate(a['date'])}</p>
+{hero_html}
+<div class="box art-ans"><b>Trả lời nhanh</b><p>{a['answer']}</p></div>
+{a['body']}
+<h2>Hỏi đáp nhanh</h2>
+{faq_html}
+{ig_html}
+</article>
+<section class="sec two"><a class="btn zalo" href="{ZALO}">{ZSVG}Hỏi Zalo A Chề</a><a class="btn line" href="/tu-van">Nhờ chọn máy</a></section>
+{'<section class="sec"><div class="row"><h2>Máy, lens liên quan</h2><a href="/hang-con">Tất cả</a></div><div class="grid">' + ''.join(card(q) for q in rel) + '</div></section>' if rel else ''}
+<section class="sec" style="padding-bottom:22px"><h2 style="margin-bottom:10px">Bài viết khác</h2>{''.join(f'<a class="box art-link" href="/bai-viet/{b["slug"]}">{E(b["title"])} ›</a>' for b in others)}</section>
+"""
+    art = {'@type': 'Article', '@id': aurl + '#article', 'headline': a['title'], 'description': a['desc'], 'image': [himg],
+           'datePublished': a['date'], 'dateModified': a['date'], 'inLanguage': 'vi', 'mainEntityOfPage': aurl,
+           'author': {'@type': 'Organization', 'name': 'A Chề Camera', 'url': SITE_URL + '/'}, 'publisher': {'@id': SITE_URL + '/#store'}}
+    faq = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in a['faq']]}
+    crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Trang chủ', 'item': SITE_URL + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Bài viết', 'item': SITE_URL + '/bai-viet'},
+        {'@type': 'ListItem', 'position': 3, 'name': a['title'], 'item': aurl}]}
+    write(f"/bai-viet/{a['slug']}", page(f"{a['title']} · A Chề Camera", a['desc'], '/lien-he', 'Bài viết', body,
+          extra_head=LD(art, faq, crumbs, STORE), ogimg=himg))
+idx = '<section class="pad"><h1>Bài viết</h1><p class="sub" style="font-size:15px">Kinh nghiệm chọn, test và dùng máy ảnh Canon từ A Chề Camera.</p></section><section class="sec" style="display:flex;flex-direction:column;gap:10px;padding-bottom:22px">' + ''.join(
+    f'<a class="box art-link" href="/bai-viet/{a["slug"]}"><b>{E(a["title"])}</b><span class="note">{E(a["desc"])}</span></a>' for a in ARTICLES) + '</section>'
+write('/bai-viet', page('Bài viết · Kinh nghiệm máy ảnh Canon · A Chề Camera', 'Kinh nghiệm chọn máy ảnh Canon cũ, test máy, lens hay body, fullframe hay crop. Viết bởi A Chề Camera, Tân Bình.', '/lien-he', 'Bài viết', idx,
+      extra_head=LD({'@type': 'CollectionPage', 'name': 'Bài viết A Chề Camera', 'url': SITE_URL + '/bai-viet', 'hasPart': [{'@type': 'Article', 'headline': a['title'], 'url': f"{SITE_URL}/bai-viet/{a['slug']}"} for a in ARTICLES]})))
+
 # ---------- Tư vấn ----------
 goals = ['Chân dung', 'Du lịch', 'Sản phẩm, bán hàng', 'Quay vlog', 'Sự kiện, tiệc', 'Học chụp ảnh']
 tuvan = f'''
@@ -366,6 +423,7 @@ lienhe = f'''
 <a class="btn" href="/chinh-sach" style="justify-content:space-between;min-height:56px"><span>Chính sách mua hàng, bảo hành, ship COD</span><span style="font-size:20px">›</span></a>
 <button class="btn line" data-install>Thêm A Chề Camera ra màn hình điện thoại</button>
 </section><div style="height:20px"></div>
+{ART_SEC}
 '''
 write('/lien-he', page('Liên hệ · A Chề Camera', 'A Chề Camera mở cửa từ 6/2024 tại 65/12 Trần Văn Dư, Tân Bình, HCM. Zalo 033.992.0370.', '/lien-he', 'Giới thiệu và liên hệ', lienhe, extra_head=LD(STORE)))
 
