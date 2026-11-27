@@ -185,7 +185,14 @@ def card(p, lazy=True):
 
 POLICY_STRIP = '<a class="strip" href="/chinh-sach"><span>Ship COD<span>toàn quốc</span></span><span>Bao test<span>3 ngày</span></span><span>Bảo hành<span>thêm 1 tháng</span></span></a>'
 
+SITE = 'https://www.achecamera.com'
+PATHS = []
+
 def write(path, s):
+    u = SITE + (path if path != '/' else '/')
+    if '/thu-vien/' not in path:
+        PATHS.append(u)
+    s = s.replace('</head>', f'<link rel="canonical" href="{u}">\n<meta property="og:url" content="{u}">\n</head>', 1)
     full = T(*path.strip('/').split('/'), 'index.html') if path != '/' else T('index.html')
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w').write(s)
@@ -408,9 +415,12 @@ key_js = "$('#ovX').addEventListener('click',()=>{$('#ov').hidden=true});"
 assert key_js in src, 'không thấy mã nút đóng'
 src = src.replace(key_js, key_js + share_js, 1)
 src = src.replace('</body></html>', nav_pink + '\n</body></html>')
-src = src.replace('<link rel="manifest" href="/manifest.json">', '<link rel="manifest" href="/manifest.json">\n<link rel="canonical" href="/chinh-mau">')
+src = src.replace('<link rel="manifest" href="/manifest.json">', '<link rel="manifest" href="/manifest.json">\n<link rel="canonical" href="https://www.achecamera.com/chinh-mau">')
 os.makedirs(T('chinh-mau'), exist_ok=True)
 open(T('chinh-mau', 'index.html'), 'w').write(src)
+PATHS.append(SITE + '/chinh-mau')
+open(T('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in PATHS) + '</urlset>\n')
+open(T('robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n')
 
 json.dump([dict(slug=p['slug'], name=p['name'], kind=p['kind'], cond=p['cond'], price=p['price'], model=p['model'], folder=p['folder'], images=p['imgs']) for p in P], open(T('tools', 'products.json'), 'w'), ensure_ascii=False, indent=1)
 print(f'Đã dựng {len(P)} sản phẩm:', counts)
