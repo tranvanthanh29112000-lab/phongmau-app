@@ -19,7 +19,7 @@ STORE = {
     'description': 'Cửa hàng máy ảnh Canon DSLR cũ: ảnh thật, bao test 3 ngày, bảo hành thêm 1 tháng, ship COD toàn quốc.',
     'url': SITE_URL + '/', 'image': SITE_URL + '/assets/portrait.jpg', 'logo': SITE_URL + '/icon-512.png',
     'telephone': '+84339920370', 'foundingDate': '2024-06',
-    'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens': '08:00', 'closes': '22:00'}], 'currenciesAccepted': 'VND',
+    'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens': '00:00', 'closes': '23:59'}], 'currenciesAccepted': 'VND',
     'address': {'@type': 'PostalAddress', 'streetAddress': '65/12 Trần Văn Dư, Phường 13', 'addressLocality': 'Tân Bình',
                 'addressRegion': 'TP. Hồ Chí Minh', 'addressCountry': 'VN'},
     'sameAs': ['https://www.facebook.com/tranvanthanh2911', 'https://www.tiktok.com/@achecamera',
@@ -465,7 +465,7 @@ lienhe = f'''
 <div class="two"><a class="btn zalo" href="{ZALO}">{ZSVG}Zalo</a><a class="btn fb" href="{FB}">{FSVG}Facebook</a></div>
 <a class="box" href="{MAPS}" style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;color:var(--ink);text-decoration:none">
 <span style="width:52px;height:52px;border-radius:12px;background:var(--chip);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
-<span style="display:flex;flex-direction:column"><b>65/12 Trần Văn Dư, P.13, Tân Bình, HCM</b><span style="font-size:13px">Mở cửa 8:00–22:00 mỗi ngày</span><span style="font-size:13px;color:var(--acct)">Mở Google Maps chỉ đường ›</span></span></a>
+<span style="display:flex;flex-direction:column"><b>65/12 Trần Văn Dư, P.13, Tân Bình, HCM</b><span style="font-size:13px">Mở cửa cả ngày, 24/7</span><span style="font-size:13px;color:var(--acct)">Mở Google Maps chỉ đường ›</span></span></a>
 <div class="box" style="font-size:14px">Điện thoại / Zalo: <a href="tel:0339920370" style="color:var(--ink);font-weight:700">033.992.0370</a></div>
 <a class="btn" href="/chinh-sach" style="justify-content:space-between;min-height:56px"><span>Chính sách mua hàng, bảo hành, ship COD</span><span style="font-size:20px">›</span></a>
 <button class="btn line" data-install>Thêm A Chề Camera ra màn hình điện thoại</button>
