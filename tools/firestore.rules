@@ -5,7 +5,7 @@ service cloud.firestore {
   match /databases/{db}/documents {
     function signedIn() { return request.auth != null; }
     function google() { return signedIn() && request.auth.token.firebase.sign_in_provider == 'google.com'; }
-    function admin() { return google() && request.auth.token.email == 'achephoto00@gmail.com'; }
+    function admin() { return google() && request.auth.token.email == 'tranvanthanh29112000@gmail.com'; }
 
     match /posts/{postId} {
       allow read: if true;
