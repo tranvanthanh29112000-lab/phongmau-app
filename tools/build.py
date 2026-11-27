@@ -157,6 +157,7 @@ def page(title, desc, cur, sub, body, extra_head='', extra_js='', ogimg=SITE_URL
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="theme-color" content="#121110">
+<meta name="google-site-verification" content="aV-FJvoBG7v7bHCOHziqO1-FYMG3Bb6kC1QuAzWvBt8">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="{ogimg}">
