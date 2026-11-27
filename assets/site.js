@@ -1,0 +1,102 @@
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var IMG = function (id, w) { return 'https://lh3.googleusercontent.com/d/' + id + '=w' + w; };
+  window.acheImgFallback = function (el) {
+    if (el.dataset.fb) return; el.dataset.fb = 1;
+    el.src = 'https://drive.google.com/thumbnail?id=' + el.dataset.id + '&sz=w' + (el.dataset.w || 800);
+  };
+
+  /* ---- Hàng còn: lọc, tìm, xem thêm ---- */
+  var listEl = $('#list');
+  if (listEl && window.PRODUCTS) {
+    var all = window.PRODUCTS, state = { k: 'Tất cả', q: '', n: 12, sort: 'new' };
+    var params = new URLSearchParams(location.search);
+    if (params.get('loai')) state.k = params.get('loai');
+    var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); };
+    var render = function () {
+      var list = all.filter(function (p) { return (state.k === 'Tất cả' || p.kind === state.k) && (!state.q || norm(p.name + ' ' + p.cond).indexOf(norm(state.q)) >= 0); });
+      if (state.sort === 'up') list = list.slice().sort(function (a, b) { return a.v - b.v; });
+      if (state.sort === 'down') list = list.slice().sort(function (a, b) { return b.v - a.v; });
+      var show = list.slice(0, state.n);
+      listEl.innerHTML = show.map(function (p) {
+        return '<a class="card" href="/san-pham/' + esc(p.slug) + '"><div class="ph"><img loading="lazy" alt="' + esc(p.name) + '" src="' + IMG(p.img, 600) + '" data-id="' + esc(p.img) + '" data-w="600" onerror="acheImgFallback(this)"></div>' +
+          '<span class="k">' + esc(p.kind) + '</span><span class="n">' + esc(p.name) + '</span><span class="c">' + esc(p.cond) + '</span><span class="p">' + esc(p.price) + '</span></a>';
+      }).join('') || '<p class="note" style="grid-column:1/-1">Chưa có món phù hợp. Nhắn Zalo để A Chề tìm giúp nhé.</p>';
+      $('#count').textContent = list.length + ' món';
+      var more = $('#more');
+      more.hidden = list.length <= show.length;
+      more.textContent = 'Xem thêm ' + (list.length - show.length) + ' món';
+      $$('#kinds .chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === state.k); });
+      $$('#sorts .chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.s === state.sort); });
+    };
+    $('#kinds').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; state.k = b.dataset.k; state.n = 12; render(); });
+    $('#sorts').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; state.sort = b.dataset.s; render(); });
+    $('#q').addEventListener('input', function (e) { state.q = e.target.value; state.n = 12; render(); });
+    $('#more').addEventListener('click', function () { state.n += 12; render(); });
+    render();
+  }
+
+  /* ---- Sản phẩm: soi zoom ---- */
+  var z = $('#zoom');
+  if (z) {
+    var img = $('img', z), hint = $('.hint', z);
+    var at = function (cx, cy) { var r = z.getBoundingClientRect(); var x = Math.max(0, Math.min(100, (cx - r.left) / r.width * 100)), y = Math.max(0, Math.min(100, (cy - r.top) / r.height * 100)); img.style.transformOrigin = x + '% ' + y + '%'; img.style.transform = 'scale(2.6)'; hint.textContent = 'Đang soi gần'; };
+    var off = function () { img.style.transform = 'scale(1)'; hint.textContent = 'Rà chuột hoặc chạm để soi'; };
+    z.addEventListener('mousemove', function (e) { at(e.clientX, e.clientY); });
+    z.addEventListener('mouseleave', off);
+    z.addEventListener('touchstart', function (e) { var t = e.touches[0]; at(t.clientX, t.clientY); }, { passive: true });
+    z.addEventListener('touchmove', function (e) { var t = e.touches[0]; at(t.clientX, t.clientY); e.preventDefault(); }, { passive: false });
+    z.addEventListener('touchend', off);
+    $$('.thumbs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        img.dataset.fb = ''; img.dataset.id = b.dataset.id; img.src = IMG(b.dataset.id, 2000);
+        $$('.thumbs button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      });
+    });
+  }
+
+  /* ---- Tư vấn: gửi form ---- */
+  var form = $('#lead');
+  if (form) {
+    $$('.pick', form).forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = $('#leadMsg'), btn = $('button[type=submit]', form);
+      var phone = form.phone.value.trim();
+      if (!/^[0-9+ .]{9,15}$/.test(phone)) { msg.textContent = 'Bạn nhập giúp số điện thoại Zalo hợp lệ nhé.'; form.phone.focus(); return; }
+      var needs = $$('.pick[aria-pressed=true]', form).map(function (b) { return b.textContent; });
+      if (form.other.value.trim()) needs.push(form.other.value.trim());
+      btn.disabled = true; btn.textContent = 'Đang gửi…'; msg.textContent = '';
+      fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone: phone, used: form.used.value.trim(), want: form.want.value.trim(), needs: needs.join(', '), hp: form.website.value }) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function () { form.hidden = true; $('#leadOk').hidden = false; })
+        .catch(function () { msg.innerHTML = 'Chưa gửi được. Bạn nhắn thẳng Zalo cho A Chề nhé: <a href="https://zalo.me/0339920370">033.992.0370</a>'; })
+        .then(function () { btn.disabled = false; btn.textContent = 'Gửi cho A Chề'; });
+    });
+  }
+
+  /* ---- Cài app ra màn hình ---- */
+  var dp = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; });
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  $$('[data-install]').forEach(function (b) {
+    if (standalone) { b.hidden = true; return; }
+    b.addEventListener('click', function () {
+      if (dp) { dp.prompt(); dp = null; return; }
+      var sh = $('#installSheet'); if (sh) sh.hidden = false;
+    });
+  });
+  var sh = $('#installSheet');
+  if (sh) {
+    var ua = navigator.userAgent || '';
+    var os = function (t) { $$('.tabs2 button', sh).forEach(function (b) { b.setAttribute('aria-selected', b.dataset.os === t); }); $('#st-ios').hidden = t !== 'ios'; $('#st-and').hidden = t !== 'and'; };
+    os(/Android/i.test(ua) ? 'and' : 'ios');
+    $('#inApp').hidden = !/FBAN|FBAV|FB_IAB|Zalo|Instagram|Messenger/i.test(ua);
+    $('.tabs2', sh).addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) os(b.dataset.os); });
+    sh.addEventListener('click', function (e) { if (e.target === sh || e.target.closest('[data-close]')) sh.hidden = true; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sh.hidden = true; });
+  }
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+})();
