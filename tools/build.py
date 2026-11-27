@@ -269,6 +269,48 @@ hang = f'''
 '''
 write('/hang-con', page('Hàng còn · A Chề Camera', f'{len(P)} máy ảnh, lens, phụ kiện Canon cũ đang có tại A Chề Camera, Tân Bình.', '/hang-con', 'Hàng còn tại shop', hang, extra_js=f'<script>window.PRODUCTS={pj};</script>'))
 
+
+# ---------- Mô tả riêng từng sản phẩm (chỉ dùng dữ liệu chắc chắn: thông số hãng, tình trạng, chính sách shop) ----------
+def DESCRIBE(p):
+    paras = []; art = None
+    name = p['name']
+    if p['model'] and p['model'] in SPECS:
+        sp = SPECS[p['model']]; sensor, video, year = sp[0], sp[5], sp[10].split(' ·')[0]
+        v = 'không quay phim' if video.lower().startswith('không') else f'quay phim {video}'
+        paras.append(f'Canon {p["model"]} là máy ảnh DSLR Canon ra mắt năm {year}, cảm biến {sensor}, chụp liên tiếp {sp[4]}, {v}.')
+        if sensor.startswith('Full-frame'):
+            paras.append('Cảm biến full-frame thu sáng tốt, ít noise khi chụp thiếu sáng và dễ xoá phông, hợp chụp chân dung, sự kiện, chụp trong nhà.')
+            art = ('fullframe-co-giup-anh-dep-hon', 'Fullframe có giúp ảnh đẹp hơn không?')
+        elif sensor.startswith('APS-H'):
+            paras.append(f'Máy dòng 1D chuyên nghiệp: lấy nét {sp[3]}, chụp {sp[4]}, hợp chụp thể thao, sự kiện cần tốc độ.')
+        else:
+            paras.append('Cảm biến crop APS-C (1.6x) giúp máy và lens gọn, giá dễ chịu, lens tele "dài" hơn; hợp người mới, du lịch, chụp hằng ngày.')
+        if p['kind'] == 'Combo':
+            paras.append(f'Mua combo nhận đủ 8 món: máy, lens {re.sub(r'(?i)^lens\s+', '', p["lens"]) if p["lens"] else "kèm theo"}, pin, sạc, thẻ nhớ, đầu đọc thẻ, dây đeo và túi máy.')
+    elif p['kind'] == 'Lens':
+        ls = LENS_SPECS.get(name.strip().lower())
+        n = name.lower()
+        m = re.search(r'(\d{2,3})\s*-\s*(\d{2,3})', n); f1 = re.search(r'\b(\d{2,3})\s*(?:mm)?\s*f\s*(\d(?:\.\d)?)', n) or re.search(r'\b(\d{2,3})art', n)
+        if m:
+            a, b = int(m.group(1)), int(m.group(2))
+            if b >= 135: paras.append(f'Lens zoom tele {a}-{b}mm: chụp được chủ thể ở xa, hợp chụp thể thao, sự kiện, chân dung nén hậu cảnh.')
+            elif a <= 24: paras.append(f'Lens zoom {a}-{b}mm, dải tiêu cự từ góc rộng tới chân dung, hợp đi du lịch, chụp phong cảnh và chụp hằng ngày.')
+            else: paras.append(f'Lens zoom {a}-{b}mm, dải tiêu cự đa dụng, hợp chụp hằng ngày, chân dung, sự kiện.')
+        elif f1:
+            ap = float(f1.group(2)) if f1.lastindex and f1.lastindex >= 2 else None
+            if ap is not None and ap <= 2:
+                paras.append(f'Lens fix (một tiêu cự) {f1.group(1)}mm khẩu f/{f1.group(2)}: khẩu độ lớn giúp xoá phông đẹp và chụp thiếu sáng tốt, hợp chụp chân dung.')
+            else:
+                paras.append(f'Lens fix (một tiêu cự) {f1.group(1)}mm.')
+        if ls:
+            bits = [f'dùng cho {ls[1].lower()}' if ls[1] else '', f'chống rung: {ls[2].lower()}' if ls[2] else '', f'filter {ls[5]}' if ls[5] else '', f'nặng {ls[6]}' if ls[6] else '']
+            paras.append(f'{ls[0]}: ' + ', '.join(x for x in bits if x) + '.')
+        art = ('lens-va-body-cai-nao-quan-trong-hon', 'Lens và body, cái nào quan trọng hơn?')
+    paras.append(f'Tình trạng: {p["cond"]}. Ảnh trong trang là ảnh chụp chiếc này tại shop A Chề Camera (65/12 Trần Văn Dư, Tân Bình).')
+    paras.append('Bao test 3 ngày kể từ ngày nhận, hết bao test được bảo hành thêm 1 tháng. Ship COD toàn quốc, cọc trước 500.000đ.')
+    if not art: art = ('can-test-gi-khi-mua-may-anh-cu', 'Cần test gì khi mua máy ảnh cũ?')
+    return paras, art
+
 # ---------- Từng sản phẩm ----------
 for p in P:
     imgs = p['imgs'][:8]
@@ -284,6 +326,8 @@ for p in P:
         rows = ''.join(f'<dt>{a}</dt><dd>{E(b)}</dd>' for a, b in zip(LF, ls) if b)
         spec = f'<section class="sec"><div class="box"><h2 style="margin-bottom:10px">Thông số lens</h2><dl class="spec" style="margin:0">{rows}</dl><p class="note" style="margin:12px 0 0">Thông số theo hãng sản xuất.</p></div></section>'
     note = f'<p class="box" style="margin:12px 0 0;font-size:14px">{E(p["note"])}</p>' if p['note'] else ''
+    dparas, dart = DESCRIBE(p)
+    dhtml = '<section class="sec art"><h2 style="margin:0 0 8px">Giới thiệu</h2>' + ''.join(f'<p>{E(x)}</p>' for x in dparas) + f'<p>Đọc thêm: <a href="/bai-viet/{dart[0]}">{E(dart[1])}</a></p></section>'
     rel = [q for q in P if q['kind'] == p['kind'] and q is not p][:4]
     body = f'''
 <div class="pad"><a class="back" href="/hang-con">‹ Quay lại hàng còn</a></div>
@@ -298,6 +342,7 @@ for p in P:
 <div class="tags">{''.join(f'<span>{E(t)}</span>' for t in tags)}</div>{note}
 </section>
 <section class="sec two" style="padding-top:14px"><a class="btn zalo" href="{ZALO}">{ZSVG}Hỏi Zalo</a><a class="btn fb" href="{FB}">{FSVG}Hỏi Facebook</a></section>
+{dhtml}
 <section class="sec" style="padding-top:12px"><a href="/chinh-sach" style="display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surf);border:1px solid var(--acc);color:var(--ink);text-decoration:none">
 <span style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:12px;color:var(--mut)"><span><b style="display:block;font-size:15px;color:var(--ink)">Bao test 3 ngày</b>từ ngày nhận</span><span><b style="display:block;font-size:15px;color:var(--ink)">BH +1 tháng</b>sau bao test</span><span><b style="display:block;font-size:15px;color:var(--ink)">Ship COD</b>cọc 500.000đ</span></span>
 <span style="font-size:13px;color:var(--acct);text-align:center">Xem đầy đủ chính sách ›</span></a></section>
@@ -307,7 +352,7 @@ for p in P:
     purl = f"{SITE_URL}/san-pham/{p['slug']}"
     pdesc = f'{p["name"]}, {p["cond"]}, giá {p["price"]}. Ảnh thật tại shop A Chề Camera, bao test 3 ngày, ship COD toàn quốc.'
     prod = {'@type': 'Product', '@id': purl + '#product', 'name': p['name'], 'url': purl, 'sku': p['slug'],
-            'image': [IMG(i, 1200) for i in imgs[:3]], 'description': pdesc, 'category': p['kind'],
+            'image': [IMG(i, 1200) for i in imgs[:3]], 'description': ' '.join(dparas), 'category': p['kind'],
             'offers': {'@type': 'Offer', 'url': purl, 'price': p['v'], 'priceCurrency': 'VND',
                        'availability': 'https://schema.org/InStock', 'itemCondition': 'https://schema.org/UsedCondition',
                        'seller': {'@id': SITE_URL + '/#store'}}}
