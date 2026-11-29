@@ -157,7 +157,7 @@ def page(title, desc, cur, sub, body, extra_head='', extra_js='', ogimg=SITE_URL
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<meta name="theme-color" content="#121110">
+<meta name="theme-color" content="#fafaf8">
 <meta name="google-site-verification" content="aV-FJvoBG7v7bHCOHziqO1-FYMG3Bb6kC1QuAzWvBt8">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
@@ -205,11 +205,35 @@ INSTALL_SHEET = '''<div class="sheet" id="installSheet" hidden><div role="dialog
 <button class="btn" data-close style="width:100%;margin-top:16px">Đã hiểu</button>
 </div></div>'''
 
+# Ảnh lens/phụ kiện: hiện nguyên hình, nền ô vuông lấy đúng màu phông trên/dưới của ảnh (đo lúc build, có cache).
+EDGE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'edge_colors.json')
+try: EDGE = json.load(open(EDGE_FILE))
+except Exception: EDGE = {}
+def edge(img_id):
+    if img_id in EDGE: return EDGE[img_id]
+    try:
+        import urllib.request, io
+        from PIL import Image
+        raw = urllib.request.urlopen(IMG(img_id, 120), timeout=20).read()
+        im = Image.open(io.BytesIO(raw)).convert('RGB').resize((60, 40))
+        def avg(box):
+            return '#%02x%02x%02x' % im.crop(box).resize((1, 1), Image.BOX).getpixel((0, 0))
+        EDGE[img_id] = [avg((0, 0, 60, 5)), avg((0, 32, 60, 40))]
+    except Exception:
+        EDGE[img_id] = ['#f3f1f5', '#ebe9ea']
+    return EDGE[img_id]
+FITKINDS = ('Lens', 'Phụ kiện')
+def ph_attrs(p):
+    if p['kind'] in FITKINDS:
+        t, b = edge(p['img'])
+        return f' class="ph fit" style="background:linear-gradient({t} 0%,{t} 30%,{b} 70%,{b} 100%)"'
+    return ' class="ph"'
+GO = '<span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>'
 def card(p, lazy=True):
-    return (f'<a class="card" href="/san-pham/{p["slug"]}"><div class="ph"><img{" loading=lazy" if lazy else ""} alt="{E(p["name"])}" src="{IMG(p["img"], 600)}" data-id="{p["img"]}" data-w="600" onerror="acheImgFallback(this)"></div>'
-            f'<span class="k">{E(p["kind"])}</span><span class="n">{E(p["name"])}</span><span class="c">{E(p["cond"])}</span><span class="p">{p["price"]}</span></a>')
+    return (f'<a class="card" href="/san-pham/{p["slug"]}"><div{ph_attrs(p)}><img{" loading=lazy" if lazy else ""} alt="{E(p["name"])}, {E(p["cond"])}" src="{IMG(p["img"], 600)}" data-id="{p["img"]}" data-w="600" onerror="acheImgFallback(this)"></div>'
+            f'<div class="cap"><span><span class="n">{E(p["name"])}</span><span class="p">{p["price"]}</span></span>{GO}</div></a>')
 
-POLICY_STRIP = '<a class="strip" href="/chinh-sach"><span>Ship COD<span>toàn quốc</span></span><span>Bao test<span>3 ngày</span></span><span>Bảo hành<span>thêm 1 tháng</span></span></a>'
+POLICY_STRIP = '<a class="strip" href="/chinh-sach"><span>Bao test<span>3 ngày</span></span><span>Bảo hành<span>+1 tháng</span></span><span>Ship<span>COD</span></span></a>'
 
 SITE = 'https://www.achecamera.com'
 PATHS = []
@@ -226,36 +250,50 @@ def write(path, s):
 # ---------- Trang chủ ----------
 import sys as _s0; _s0.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from articles import ARTICLES as _ARTS
-ART_SEC = '<section class="sec"><div class="row"><h2>Kinh nghiệm máy ảnh</h2><a href="/bai-viet">Tất cả</a></div>' + ''.join(f'<a class="box art-link" href="/bai-viet/{a["slug"]}">{E(a["title"])} ›</a>' for a in _ARTS[:4]) + '</section>'
-feat = next((p for p in P if p['model'] == '60D' and p['kind'] == 'Máy'), P[0])
-newest = [p for p in P if p['kind'] != 'Phụ kiện'][:6]
+ART_SEC = '<section class="sec"><div class="lbl"><span>Kinh nghiệm máy ảnh</span><a href="/bai-viet">Tất cả ›</a></div>' + ''.join(f'<a class="box art-link" href="/bai-viet/{a["slug"]}" style="font-weight:700;line-height:1.35">{E(a["title"])} ›</a>' for a in _ARTS[:4]) + '</section>'
+_pref = ['5D Mark III', '6D', '60D', '5D Mark II', '80D', '7D Mark II']
+FEAT = [next(p for p in P if p['model'] == m and p['kind'] == 'Máy') for m in _pref if any(p['model'] == m and p['kind'] == 'Máy' for p in P)][:3]
+if len(FEAT) < 3:
+    FEAT += [p for p in sorted([q for q in P if q['kind'] == 'Máy' and q not in FEAT], key=lambda q: -q['v'])][:3 - len(FEAT)]
+newest = [p for p in P if p['kind'] != 'Phụ kiện'][:4]
 counts = {k: sum(1 for p in P if p['kind'] == k) for k in ['Máy', 'Combo', 'Lens', 'Phụ kiện']}
-home = f'''
-<div class="pad" style="display:flex;flex-direction:column;gap:12px">
-<a class="search" href="/hang-con"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Tìm 60D, 5D Mark III, lens 50mm…</a>
-<div class="chips"><a class="chip" aria-pressed="true" href="/hang-con">Tất cả {len(P)}</a>''' + ''.join(f'<a class="chip" href="/hang-con?loai={E(k)}">{k} {n}</a>' for k, n in counts.items()) + f'''</div>
+fj = json.dumps([dict(n=p['name'], p=p['price'], u='/san-pham/' + p['slug']) for p in FEAT], ensure_ascii=False).replace('"', '&quot;')
+ARW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+G1 = [('g1', 200), ('g2', 170), ('g3', 220), ('g4', 180)]
+G2 = [('g5', 180), ('g6', 210), ('g7', 170), ('g8', 200)]
+def gcol(items, cls):
+    one = ''.join(f'<a href="/thu-vien"><img src="/assets/mau/{g}.jpg" alt="Ảnh mẫu chỉnh màu bằng web A Chề" loading="lazy" style="height:{h}px"><span class="tag">{"Ảnh mẫu · Nguồn: Pinterest" if int(g[1:]) % 2 else "Ảnh mẫu"}</span></a>' for g, h in items)
+    dup = one.replace('<a ', '<a aria-hidden="true" tabindex="-1" ')
+    return '<div class="' + cls + '">' + one + dup + '</div>'
+home = f"""
+<section class="hero" id="hero" data-f="{fj}">
+<div class="chips"><a class="chip" aria-pressed="true" href="/">Trang chủ</a><a class="chip" href="/hang-con" style="border:1px solid #d6d6d1">Hàng còn {len(P)}</a><a class="chip" href="/chinh-mau" style="border:1px solid #d6d6d1">Chỉnh màu</a></div>
+<div class="stage">
+<div class="pic"><img src="/assets/portrait.jpg" alt="A Chề cầm máy ảnh Canon tại shop" width="660" height="600"></div>
+<div class="sw" role="group" aria-label="Máy nổi bật">""" + ''.join(f'<button type="button" data-i="{k}" aria-pressed="{str(k == 0).lower()}" aria-label="{E(p["name"])}"><img src="{IMG(p["img"], 200)}" data-id="{p["img"]}" data-w="200" onerror="acheImgFallback(this)" alt=""></button>' for k, p in enumerate(FEAT)) + f"""</div>
+<div class="word" aria-hidden="true">a chề.</div>
+<div class="bot"><div class="fi" id="feat"><h1>A Chề Camera · máy ảnh Canon cũ Tân Bình</h1><span class="fn">{E(FEAT[0]['name'])}</span><span class="fp">{FEAT[0]['price']}</span></div>
+<a class="buy" id="featBuy" href="/san-pham/{FEAT[0]['slug']}">Hỏi mua <i>{ARW}</i></a></div>
 </div>
-<section class="sec" style="padding-top:16px">
-<a href="/san-pham/{feat['slug']}" style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;padding:12px;border-radius:18px;background:linear-gradient(135deg,#2a2520,#1c1a18);border:1px solid #3a342d;color:var(--ink);text-decoration:none">
-<img src="{IMG(feat['img'], 600)}" data-id="{feat['img']}" data-w="600" onerror="acheImgFallback(this)" alt="{E(feat['name'])}" style="width:140px;height:140px;object-fit:cover;border-radius:12px;background:#f2f2f2">
-<div style="display:flex;flex-direction:column;justify-content:center;gap:4px"><span style="align-self:flex-start;padding:3px 8px;border-radius:6px;background:var(--acc);color:var(--onacc);font-size:11px;font-weight:700">Nổi bật tuần này</span>
-<b class="serif" style="font-size:21px;line-height:1.15">{E(feat['name'])}</b><span class="sub">{E(feat['cond'])}</span><b style="font-size:18px">{feat['price']}</b></div></a>
 </section>
-<section class="sec" style="padding-top:12px">{POLICY_STRIP}</section>
-<section class="sec"><div class="row"><h2>Hàng mới về</h2><a href="/hang-con">Tất cả</a></div>
+<section class="sec" style="padding-top:28px"><div class="lbl"><span>Hàng còn</span><a href="/hang-con">Xem tất cả {len(P)} ›</a></div>
 <div class="grid">{''.join(card(p, i > 1) for i, p in enumerate(newest))}</div></section>
-<section class="sec"><a href="/chinh-mau" style="position:relative;display:block;height:150px;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none">
-<img src="/assets/anh-mau.jpg" alt="Ảnh mẫu chỉnh màu bằng app của A Chề Camera" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:sepia(.35) saturate(1.1)">
-<span style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,17,16,.9),rgba(18,17,16,.2));padding:16px;display:flex;flex-direction:column;justify-content:center;gap:4px"><b style="font-size:18px">Chỉnh màu ảnh miễn phí</b><span style="font-size:13px;color:#e6dccd">Quà tặng từ A Chề ›</span></span></a></section>
-<section class="sec"><a href="/tu-van" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;border-radius:18px;background:var(--acc);color:var(--onacc);text-decoration:none">
-<span style="display:flex;flex-direction:column"><b style="font-size:16px">Chưa biết chọn máy nào?</b><span style="font-size:13px">Để lại số Zalo, A Chề tư vấn</span></span><span style="font-size:22px;font-weight:700">›</span></a></section>
-{ART_SEC}
+<section class="sec" style="padding-top:32px"><div class="lbl" style="margin:0"><span>Thư viện ảnh</span><a href="/thu-vien">Mở thư viện ›</a></div></section>
+<section class="gal" id="homeGal">
+<h2>Khách chỉnh màu,<br>khoe tại đây</h2>
+<div class="cols">{gcol(G1, 'd')}{gcol(G2, 'u')}</div>
+<div class="stats"><div><span>Bao test</span><b>3 ngày</b></div><div><span>Bảo hành thêm</span><b>1 tháng</b></div><div><span>Giao hàng</span><b>COD toàn quốc</b></div><div><span>Google Maps</span><b>5.0 ★</b></div></div>
+<div class="two" style="margin:20px 16px 0"><a class="btn" href="/chinh-mau">Chỉnh màu miễn phí</a><a class="btn line" href="/thu-vien">Xem thư viện ↗</a></div>
+</section>
+<section class="sec" style="padding-top:30px"><div class="lbl"><span>Kinh nghiệm máy ảnh</span><a href="/bai-viet">Tất cả ›</a></div>""" + ''.join(f'<a class="box art-link" href="/bai-viet/{a["slug"]}" style="font-weight:700;line-height:1.35">{E(a["title"])} ›</a>' for a in _ARTS[:3]) + f"""</section>
+<section class="sec" style="padding-top:20px"><a class="box" href="/tu-van" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1b1b1b;color:#fff;text-decoration:none"><span style="display:flex;flex-direction:column"><b style="font-size:16px">Chưa biết chọn máy nào?</b><span style="font-size:13px;color:#d6d6d1">Để lại số Zalo, A Chề tư vấn</span></span><span style="font-size:22px">›</span></a></section>
 <section class="sec" style="padding-bottom:20px"><button class="btn line" data-install style="width:100%">Thêm A Chề Camera ra màn hình điện thoại</button></section>
-'''
-write('/', page('A Chề Camera · Máy ảnh Canon cũ Tân Bình', 'Máy ảnh Canon DSLR cũ chọn kỹ từng chiếc, ảnh thật, bao test 3 ngày, ship COD toàn quốc. 65/12 Trần Văn Dư, Tân Bình, HCM.', '/', 'Chào bạn, mình là A Chề', home, extra_head=LD({'@type': 'WebSite', '@id': SITE_URL + '/#website', 'name': 'A Chề Camera', 'url': SITE_URL + '/', 'inLanguage': 'vi', 'publisher': {'@id': SITE_URL + '/#store'}}, STORE)))
+"""
+HOMEJS = '<script src="/assets/firebase-config.js?v=' + VER('firebase-config.js') + '"></script><script type="module" src="/assets/home-gallery.js?v=' + VER('home-gallery.js') + '"></script>'
+write('/', page('A Chề Camera · Máy ảnh Canon cũ Tân Bình', 'Máy ảnh Canon DSLR cũ chọn kỹ từng chiếc, ảnh thật, bao test 3 ngày, ship COD toàn quốc. 65/12 Trần Văn Dư, Tân Bình, HCM.', '/', 'Chào bạn, mình là A Chề', home, extra_js=HOMEJS, extra_head=LD({'@type': 'WebSite', '@id': SITE_URL + '/#website', 'name': 'A Chề Camera', 'url': SITE_URL + '/', 'inLanguage': 'vi', 'publisher': {'@id': SITE_URL + '/#store'}}, STORE)))
 
 # ---------- Hàng còn ----------
-pj = json.dumps([dict(slug=p['slug'], name=p['name'], cond=p['cond'], price=p['price'], v=p['v'], kind=p['kind'], img=p['img']) for p in P], ensure_ascii=False).replace('<', '\\u003c')
+pj = json.dumps([dict(slug=p['slug'], name=p['name'], cond=p['cond'], price=p['price'], v=p['v'], kind=p['kind'], img=p['img'], bg=(edge(p['img']) if p['kind'] in FITKINDS else None)) for p in P], ensure_ascii=False).replace('<', '\\u003c')
 hang = f'''
 <div class="pad" style="display:flex;flex-direction:column;gap:12px">
 <div><h1>Hàng còn</h1><p class="sub"><span id="count">{len(P)} món</span> · ảnh thật từng chiếc tại shop</p></div>
@@ -498,9 +536,9 @@ write('/chinh-sach', page('Chính sách mua hàng · A Chề Camera', 'Bao test 
  {'@type': 'Question', 'name': 'Nhận hàng bị bể vỡ thì làm sao?', 'acceptedAnswer': {'@type': 'Answer', 'text': 'Mở hàng kiểm tra ngay với shipper. Nếu bể vỡ thì trả lại luôn cho shipper, A Chề tự làm việc và đòi đền bù với đơn vị vận chuyển. Nếu hàng bình thường thì cứ nhận, vẫn được bao test 3 ngày.'}}]}, STORE)))
 
 # ---------- Thư viện ảnh ----------
-thuvien_css = '<style>:root{--bg:#fcf7f5;--surf:#fff;--surf2:#f6dcd6;--line:#f0e1dc;--chip:#f7ebe7;--ink:#3b2e2e;--mut:#7f6b67;--soft:#5e4a47;--acc:#e46f7e;--onacc:#fff;--acct:#b0414f;color-scheme:light}.top .nm a{font-family:"Noto Sans",sans-serif}.heart{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 4px;border:0;background:none;color:var(--ink);font-weight:700;cursor:pointer}.lnk{border:0;background:none;color:var(--acct);font-weight:600;cursor:pointer;padding:6px 4px;min-height:36px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:12px;background:#fff;border:1px solid #dadce0;color:#3c4043;font-weight:600;cursor:pointer}@media (min-width:900px){body{background:#f3ebe8}}</style><script src="/assets/firebase-config.js?v=' + VER('firebase-config.js') + '"></script>'
+thuvien_css = '<style>:root{--surf2:#f1f1ee;--acc:#e0475b}.heart{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 4px;border:0;background:none;color:var(--ink);font-weight:700;cursor:pointer}.lnk{border:0;background:none;color:var(--acct);font-weight:600;cursor:pointer;padding:6px 4px;min-height:36px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:12px;background:#fff;border:1px solid #dadce0;color:#3c4043;font-weight:600;cursor:pointer}</style><script src="/assets/firebase-config.js?v=' + VER('firebase-config.js') + '"></script>'
 gjs = f'<script type="module" src="/assets/gallery.js?v={VER("gallery.js")}"></script>'
-seg = lambda a: f'<div class="pad"><div style="display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:var(--chip)"><a href="/chinh-mau" style="display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;{"background:var(--surf);color:var(--ink)" if a == 0 else "color:var(--mut)"}">Chỉnh màu</a><a href="/thu-vien" style="display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;{"background:var(--surf);color:var(--ink)" if a == 1 else "color:var(--mut)"}">Thư viện ảnh</a></div></div>'
+seg = lambda a: f'<div class="pad" style="padding-top:12px"><div style="display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#fff;border:1px solid var(--line)"><a href="/chinh-mau" style="display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;font-weight:700;font-size:13.5px;text-decoration:none;{"background:#1b1b1b;color:#fff" if a == 0 else "color:var(--ink)"}">Chỉnh màu</a><a href="/thu-vien" style="display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;font-weight:700;font-size:13.5px;text-decoration:none;{"background:#1b1b1b;color:#fff" if a == 1 else "color:var(--ink)"}">Thư viện ảnh</a></div></div>'
 SOON = '<section class="sec" id="gSoon" hidden><div class="box" style="background:var(--surf2);border:0;display:flex;flex-direction:column;gap:8px"><b style="font-size:17px">Thư viện ảnh sắp mở</b><p style="margin:0;font-size:14px;color:var(--soft)">Chỉnh màu xong, bạn sẽ khoe được ảnh lên đây. Ai cũng xem và thả tim được. Đăng nhập Google để đăng ảnh và bình luận.</p><a class="btn" href="/chinh-mau" style="align-self:flex-start">Chỉnh màu ảnh ngay</a></div></section>'
 thuvien = seg(1) + SOON + '''
 <div id="gLive" hidden>
@@ -529,23 +567,48 @@ write('/thu-vien/dang-anh', page('Khoe ảnh lên Thư viện · A Chề Camera'
 # ---------- Chỉnh màu: chèn đường dẫn quay về web chính ----------
 src = open(T('tools', 'chinh-mau-src.html')).read()
 inject_css = '''<style>
-.acnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #f0e1dc;padding:6px 8px calc(10px + env(safe-area-inset-bottom))}
-.acnav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.acnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;color:#7f6b67;font:600 11px "Noto Sans",sans-serif;text-decoration:none}
-.acnav a[aria-current=page]{color:#b0414f;font-weight:700}
-.acnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
-.acseg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:#f7ebe7;margin:0 0 4px}
-.acseg a{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;color:#7f6b67}
-.acseg a[aria-current=page]{background:#fff;color:#3b2e2e;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-body{padding-bottom:84px}
+:root[data-pal="6"]{--sw:61px;color-scheme:light;--bg:#f1f1ee;--card:#fff;--ink:#1b1b1b;--mut:#5b5b57;--line:#e4e4df;--chip:#fafaf8;--red:#1b1b1b;--redt:#1b1b1b;--top:#f1f1ee;--topink:#1b1b1b;--topmut:#5b5b57;--onred:#fff}
+body{padding-bottom:96px;background:var(--bg)}
+.actop{position:sticky;top:0;z-index:35;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(250,250,248,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.actop .av{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid #d8d8d3;flex:none}
+.actop .nm{flex:1;font:800 16px/1.1 "Noto Sans",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.actop .soc{display:flex;gap:6px}
+.actop .soc a{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid #dcdcd7;display:flex;align-items:center;justify-content:center}
+.actop .soc svg{width:24px;height:24px}
+.hd .brand{display:none!important}
+.hd{background:transparent!important;color:var(--ink)!important;padding:14px 0 2px!important;margin:0!important}
+.hd h1{font-size:28px;line-height:1.1;letter-spacing:-.02em}
+.hd p.addr{color:var(--mut)!important;font-size:13px}.hd .addr a{color:var(--ink)!important}
+.stage{background:#fff!important;border:1px solid var(--line);border-radius:22px!important;box-shadow:0 0 0 12px var(--bg)!important}
+.cmp .src{position:absolute;right:8px;bottom:8px;z-index:3;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;font:500 10.5px/1.5 "Noto Sans",sans-serif;pointer-events:none}
+.cmp .src[hidden]{display:none}
+.card{border-radius:22px!important}
+.btn{border-radius:999px!important}
+.drop{border-radius:22px!important}
+.tabs,.os{border-radius:999px!important;background:#fff!important;border:1px solid var(--line)}
+.tabs button,.os button{border-radius:999px!important}
+.tabs button[aria-selected=true],.os button[aria-selected=true]{background:#1b1b1b!important;color:#fff!important;box-shadow:none!important}
+.pr{border-radius:16px!important}.pr canvas{border-radius:12px!important}
+.inst button{border-radius:999px!important;border:1px solid #1b1b1b!important}
+.inst svg{stroke:#1b1b1b!important}
+.acnav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;pointer-events:none}
+.acnav div{pointer-events:auto;max-width:536px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#1b1b1b;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.acnav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;color:#e8e8e3;font:600 12px "Noto Sans",sans-serif;text-decoration:none;white-space:nowrap}
+.acnav a[aria-current=page]{background:#fafaf8;color:#1b1b1b;font-weight:700}
+.acnav svg{display:none}
+.acseg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#fff;border:1px solid var(--line);margin:12px 0 4px}
+.acseg a{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;font-weight:700;font-size:13.5px;text-decoration:none;color:var(--ink)}
+.acseg a[aria-current=page]{background:#1b1b1b;color:#fff}
 </style>'''
 nav_pink = '<nav class="acnav" aria-label="Thanh điều hướng"><div>' + ''.join(f'<a href="{h}"{" aria-current=page" if h == "/chinh-mau" else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>{l}</a>' for h, l, ic in NAV) + '</div></nav>'
 src = src.replace('</style></head>', '</style>' + inject_css + '\n<script defer src="/_vercel/insights/script.js"></script></head>', 1)
-src = src.replace('<div class="app" id="app"', '<div class="app" id="app"', 1)
+top_html = f'<header class="actop"><img class="av" src="/assets/avatar.jpg" alt="A Chề cầm máy Canon" width="46" height="46"><a class="nm" href="/">A Chề Camera</a><div class="soc"><a href="{ZALO}" aria-label="Nhắn Zalo cho A Chề">{ZSVG}</a><a href="{FB}" aria-label="Facebook A Chề">{FSVG}</a></div></header>'
+assert '<div class="app" id="app"' in src
+src = src.replace('<div class="app" id="app"', top_html + '\n<div class="app" id="app"', 1)
 marker = '<section class="stage" id="stage">'
 assert marker in src, 'không tìm thấy khung ảnh trong app chỉnh màu'
 src = src.replace(marker, '<div class="acseg"><a href="/chinh-mau" aria-current="page">Chỉnh màu</a><a href="/thu-vien">Thư viện ảnh</a></div>\n' + marker, 1)
-share_btn = '<button class="btn" id="shareBtn" type="button" style="background:#fff;color:#b0414f;border:2px solid #e46f7e;margin-top:8px">Khoe lên Thư viện ảnh</button>'
+share_btn = '<button class="btn" id="shareBtn" type="button" style="background:#fff;color:#1b1b1b;border:1px solid #1b1b1b;margin-top:8px">Khoe lên Thư viện ảnh</button>'
 key_dl = '<button class="btn" id="dl">Tải ảnh về máy</button>'
 assert key_dl in src, 'không thấy nút tải ảnh'
 src = src.replace(key_dl, key_dl + share_btn, 1)
@@ -571,3 +634,4 @@ open(T('robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: ' + SITE + '
 json.dump([dict(slug=p['slug'], name=p['name'], kind=p['kind'], cond=p['cond'], price=p['price'], model=p['model'], folder=p['folder'], images=p['imgs']) for p in P], open(T('tools', 'products.json'), 'w'), ensure_ascii=False, indent=1)
 print(f'Đã dựng {len(P)} sản phẩm:', counts)
 print('Body không có thông số:', sorted({p['name'] for p in P if p['kind'] in ('Máy', 'Combo') and not p['model']}))
+json.dump(EDGE, open(EDGE_FILE, 'w'), ensure_ascii=False, indent=0)

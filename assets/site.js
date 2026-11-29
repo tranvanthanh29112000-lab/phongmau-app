@@ -21,8 +21,9 @@
       if (state.sort === 'down') list = list.slice().sort(function (a, b) { return b.v - a.v; });
       var show = list.slice(0, state.n);
       listEl.innerHTML = show.map(function (p) {
-        return '<a class="card" href="/san-pham/' + esc(p.slug) + '"><div class="ph"><img loading="lazy" alt="' + esc(p.name) + '" src="' + IMG(p.img, 600) + '" data-id="' + esc(p.img) + '" data-w="600" onerror="acheImgFallback(this)"></div>' +
-          '<span class="k">' + esc(p.kind) + '</span><span class="n">' + esc(p.name) + '</span><span class="c">' + esc(p.cond) + '</span><span class="p">' + esc(p.price) + '</span></a>';
+        var ph = p.bg ? '<div class="ph fit" style="background:linear-gradient(' + p.bg[0] + ' 0%,' + p.bg[0] + ' 30%,' + p.bg[1] + ' 70%,' + p.bg[1] + ' 100%)">' : '<div class="ph">';
+        return '<a class="card" href="/san-pham/' + esc(p.slug) + '">' + ph + '<img loading="lazy" alt="' + esc(p.name + ', ' + p.cond) + '" src="' + IMG(p.img, 600) + '" data-id="' + esc(p.img) + '" data-w="600" onerror="acheImgFallback(this)"></div>' +
+          '<div class="cap"><span><span class="n">' + esc(p.name) + '</span><span class="p">' + esc(p.price) + '</span></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div></a>';
       }).join('') || '<p class="note" style="grid-column:1/-1">Chưa có món phù hợp. Nhắn Zalo để A Chề tìm giúp nhé.</p>';
       $('#count').textContent = list.length + ' món';
       var more = $('#more');
@@ -36,6 +37,23 @@
     $('#q').addEventListener('input', function (e) { state.q = e.target.value; state.n = 12; render(); });
     $('#more').addEventListener('click', function () { state.n += 12; render(); });
     render();
+  }
+
+
+  /* ---- Trang chủ: máy nổi bật tự đổi mỗi 3 giây ---- */
+  var hero = $('#hero');
+  if (hero && hero.dataset.f) {
+    var F = JSON.parse(hero.dataset.f), hi = 0, timer = null, sw = $$('.sw button', hero), feat = $('#feat'), buy = $('#featBuy');
+    var show = function (k) {
+      hi = k; var f = F[k];
+      $('.fn', feat).textContent = f.n; $('.fp', feat).textContent = f.p; buy.href = f.u;
+      feat.classList.remove('fi'); void feat.offsetWidth; feat.classList.add('fi');
+      sw.forEach(function (b, j) { b.setAttribute('aria-pressed', j === k); });
+    };
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var start = function () { if (!still && F.length > 1) timer = setInterval(function () { show((hi + 1) % F.length); }, 3000); };
+    sw.forEach(function (b) { b.addEventListener('click', function () { clearInterval(timer); show(+b.dataset.i); start(); }); });
+    start();
   }
 
   /* ---- Sản phẩm: soi zoom ---- */
