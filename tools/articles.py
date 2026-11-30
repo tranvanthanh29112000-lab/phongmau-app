@@ -13,6 +13,110 @@
 
 ARTICLES = [
     dict(
+        slug='canon-d-map-cac-dong-may-anh-canon-dslr',
+        title='Canon D Map: phân biệt các dòng máy ảnh Canon DSLR',
+        desc='Bản đồ Canon D: phân biệt dòng 4 số, 3 số, 2 số, 7D, 5D, 6D, 1D. Đọc tên model là biết máy nhập môn hay bán chuyên. Giải thích dễ hiểu từ A Chề Camera.',
+        date='2026-11-30', ig='https://www.instagram.com/ache.canonlibrary/p/DV8c2_MGKYy/',
+        hero_kw=['canon 60d', 'canon 7d', 'canon 6d'], rel_kw=['canon 600d', 'canon 60d', 'canon 7d mark ii', 'canon 6d', 'canon 5d mark iii', 'canon 1d mark iv'],
+        answer='<b>Canon D Map</b> là cách cộng đồng gọi hệ thống phân loại máy ảnh DSLR Canon dựa trên tên model có chữ "D". Quy tắc dễ nhớ: <b>4 số</b> (1000D…) là nhập môn, <b>3 số</b> (600D…) là phổ thông, <b>2 số</b> (60D, 80D…) là bán chuyên, <b>7D</b> là APS-C cao cấp; còn <b>5D, 6D và 1D</b> là các dòng chuyên nghiệp/bán chuyên cảm biến lớn.',
+        body='''
+<h2>Canon D Map là gì?</h2>
+<ul>
+<li>Canon D Map là cách cộng đồng người dùng gọi <b>hệ thống phân loại các dòng máy ảnh DSLR của Canon</b> dựa trên tên model có chữ "D".</li>
+<li>Hệ thống này giúp bạn hiểu nhanh <b>vị trí của từng dòng máy</b> trong hệ sinh thái Canon, từ đó so sánh và chọn máy dễ hơn.</li>
+</ul>
+<h2>Các dòng máy Canon D phổ biến</h2>
+<ul>
+<li><b>Dòng nhập môn (4 số):</b> 1000D, 1100D, 1200D, 1300D, 1500D, 2000D.</li>
+<li><b>Dòng phổ thông (3 số):</b> 450D, 500D, 550D, 600D, 650D, 700D, 750D, 800D, 850D.</li>
+<li><b>Dòng bán chuyên (2 số):</b> 20D, 30D, 40D, 50D, 60D, 70D, 80D, 90D.</li>
+<li><b>Dòng APS-C cao cấp:</b> 7D, 7D Mark II.</li>
+<li><b>Dòng Full Frame phổ biến:</b> 5D, 5D Mark II, 5D Mark III, 5D Mark IV; 6D, 6D Mark II.</li>
+<li><b>Dòng chuyên nghiệp:</b> 1D series, 1Ds series, 1D X series.</li>
+</ul>
+<h2>Cách nhận biết qua tên model</h2>
+<p>Tên model của Canon thường phản ánh <b>vị trí</b> của máy trong hệ thống sản phẩm:</p>
+<ul>
+<li><b>Dòng 4 số</b> thường là máy nhập môn, hướng đến người mới bắt đầu.</li>
+<li><b>Dòng 3 số</b> là các máy phổ thông, có nhiều tính năng hơn và được nhiều người sử dụng.</li>
+<li><b>Dòng 2 số</b> là các máy bán chuyên, hiệu năng mạnh hơn và nhiều tính năng nâng cao.</li>
+<li><b>Dòng 1 số</b> như 7D là APS-C cao cấp, hướng đến tốc độ và hiệu suất.</li>
+</ul>
+<p>Các dòng <b>5D, 6D và 1D</b> có định hướng sử dụng khác nhau, phục vụ chụp chuyên nghiệp hoặc bán chuyên.</p>
+<h2>Cảm biến của từng dòng</h2>
+<ul>
+<li><b>Crop APS-C:</b> toàn bộ dòng 4 số, 3 số, 2 số và 7D / 7D Mark II.</li>
+<li><b>Full Frame:</b> dòng 5D, 6D, 1Ds và 1D X.</li>
+<li><b>Lưu ý dòng 1D đời cũ:</b> 1D đến 1D Mark IV dùng cảm biến <b>APS-H</b> (hệ số crop 1.3x), nằm giữa APS-C và Full Frame.</li>
+</ul>
+<p>Muốn hiểu thêm cảm biến lớn có thật sự giúp ảnh đẹp hơn không, đọc bài <a href="/bai-viet/fullframe-co-giup-anh-dep-hon">Fullframe có giúp ảnh đẹp hơn không?</a></p>
+<h2>Cùng một máy nhưng khác tên</h2>
+<p>Dòng 3 số và 4 số được Canon đặt tên khác nhau theo thị trường: ở Mỹ gọi là <b>Rebel</b>, ở Nhật gọi là <b>Kiss</b>. Ví dụ <b>Canon 500D</b> cũng chính là <b>Rebel T1i</b> và <b>Kiss X3</b>. Nên khi thấy máy "Kiss X3" thì đó là 500D, không phải một dòng khác.</p>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>A Chề làm bản đồ này để bạn hiểu nhanh các dòng máy Canon DSLR đang có.</li>
+<li>Từ đó dễ chọn một chiếc máy phù hợp với nhu cầu của mình.</li>
+<li>Đây chỉ là nội dung tham khảo: nên đến shop để được tư vấn sâu hơn từng máy.</li>
+</ul>
+<p>Chưa biết chọn dòng nào? Nhắn A Chề qua trang <a href="/tu-van">tư vấn chọn máy</a>, hoặc ghé shop ở 65/12 Trần Văn Dư, P.13, Tân Bình để cầm thử. Máy mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Canon D Map là gì?', 'Là cách cộng đồng gọi hệ thống phân loại các dòng máy ảnh DSLR Canon dựa trên tên model có chữ "D", giúp hiểu vị trí từng dòng máy để so sánh và chọn máy dễ hơn.'),
+            ('Máy Canon 2 số và 3 số khác nhau thế nào?', 'Dòng 3 số (như 600D) là máy phổ thông; dòng 2 số (như 60D, 80D) là máy bán chuyên với hiệu năng mạnh hơn và nhiều tính năng nâng cao hơn.'),
+            ('Dòng Canon nào là Full Frame?', 'Các dòng 5D, 6D, 1Ds và 1D X là Full Frame. Dòng 4 số, 3 số, 2 số và 7D dùng cảm biến crop APS-C; 1D đến 1D Mark IV dùng cảm biến APS-H.'),
+        ],
+    ),
+    dict(
+        slug='mau-anh-la-gi',
+        title='Màu ảnh là gì? Hiểu đúng về màu sắc trong nhiếp ảnh',
+        desc='Màu ảnh là gì, do đâu mà máy khác nhau cho màu khác nhau? Tone màu, độ bão hoà, độ chuyển màu và sự thật về "màu hãng" Canon, Nikon, Sony. Từ A Chề Camera.',
+        date='2026-11-30', ig='https://www.instagram.com/ache.canonlibrary/p/DV8qkVNCM65/',
+        hero_kw=['canon 6d', 'canon 5d mark ii', '50f1.8'], rel_kw=['canon 6d', 'canon 5d mark ii', '50f1.8', 'canon 80d'],
+        answer='Màu ảnh là cách <b>máy ảnh ghi lại và tái hiện màu sắc của ánh sáng</b> trong bức ảnh. Màu chịu ảnh hưởng của cảm biến, chip xử lý, cân bằng trắng, Picture Style, ống kính, ánh sáng và hậu kỳ, nên cùng một cảnh nhưng khác máy hoặc khác cài đặt thì màu có thể khác nhau. Phần lớn màu ảnh hiện nay đều <b>chỉnh lại được bằng hậu kỳ</b>.',
+        body='''
+<h2>Màu ảnh được tạo nên từ đâu?</h2>
+<p>Màu ảnh là cách máy ảnh ghi lại và tái hiện màu sắc của ánh sáng trong bức ảnh. Nó được tạo nên từ nhiều yếu tố:</p>
+<ul>
+<li>Cảm biến của máy ảnh</li>
+<li>Chip xử lý hình ảnh</li>
+<li>Cân bằng trắng (White Balance)</li>
+<li>Picture Style / Color Profile</li>
+<li>Ống kính</li>
+<li>Ánh sáng môi trường</li>
+<li>Cách hậu kỳ ảnh</li>
+</ul>
+<p>Vì vậy cùng một cảnh, nhưng dùng máy khác nhau hoặc cài đặt khác nhau thì <b>màu ảnh có thể khác nhau</b>.</p>
+<h2>3 yếu tố của màu ảnh</h2>
+<p>Trong thực tế, "màu ảnh" thường được nhắc đến theo 3 yếu tố:</p>
+<ul>
+<li><b>Tone màu:</b> cảm giác màu tổng thể của ảnh, ví dụ ấm, lạnh, trung tính.</li>
+<li><b>Độ bão hoà màu (Saturation):</b> màu đậm hay nhạt.</li>
+<li><b>Độ chuyển màu (Color transition):</b> màu chuyển từ vùng này sang vùng khác có mượt hay không.</li>
+</ul>
+<h2>Sự thật về "màu hãng"</h2>
+<p>Nhiều người hay nói về màu đặc trưng của từng hãng, ví dụ:</p>
+<ul>
+<li><b>Canon:</b> màu da ấm, dễ chịu.</li>
+<li><b>Nikon:</b> màu đậm, contrast cao.</li>
+<li><b>Sony:</b> trung tính, dễ hậu kỳ.</li>
+</ul>
+<p>Thực tế, phần lớn màu ảnh hiện nay <b>có thể chỉnh lại bằng hậu kỳ</b>, nên đừng chọn máy chỉ vì "màu hãng".</p>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>Màu ảnh quan trọng, nhưng ánh sáng và bố cục còn quan trọng hơn.</li>
+<li>Máy khác nhau có màu khác nhau, nhưng đa phần đều chỉnh lại được.</li>
+<li>Người mới thường quá chú ý vào "màu hãng" mà quên mất kỹ thuật chụp.</li>
+<li>Hiểu màu ảnh giúp bạn kiểm soát ảnh tốt hơn khi chụp và khi hậu kỳ.</li>
+</ul>
+<p>Muốn đổi tông màu nhanh mà không cần biết hậu kỳ? Dùng thử <a href="/chinh-mau">web chỉnh màu miễn phí</a> của A Chề: tải ảnh lên, chọn tông màu mẫu là xong. Đọc thêm <a href="/bai-viet/yeu-to-quyet-dinh-chat-luong-hinh-anh">những yếu tố quyết định chất lượng hình ảnh</a>.</p>
+''',
+        faq=[
+            ('Màu ảnh là gì?', 'Màu ảnh là cách máy ảnh ghi lại và tái hiện màu sắc của ánh sáng trong bức ảnh, chịu ảnh hưởng của cảm biến, chip xử lý, cân bằng trắng, Picture Style, ống kính, ánh sáng môi trường và hậu kỳ.'),
+            ('Vì sao cùng một cảnh mà mỗi máy cho màu khác nhau?', 'Vì màu ảnh phụ thuộc vào cảm biến, chip xử lý và cài đặt như cân bằng trắng, Picture Style. Máy khác hoặc cài đặt khác thì màu có thể khác nhau.'),
+            ('Có nên chọn máy ảnh theo "màu hãng" không?', 'Không nên quá chú trọng. Phần lớn màu ảnh hiện nay có thể chỉnh lại bằng hậu kỳ; ánh sáng, bố cục và kỹ thuật chụp quan trọng hơn.'),
+        ],
+    ),
+    dict(
         slug='can-test-gi-khi-mua-may-anh-cu',
         title='Cần test gì khi mua máy ảnh cũ? Checklist từ A Chề Camera',
         desc='Checklist test máy ảnh cũ trước khi mua: ngoại hình, shutter count, cảm biến, màn hình, pin, lấy nét, ISO, nút bấm, flash, thẻ nhớ. Kinh nghiệm thật từ A Chề.',
