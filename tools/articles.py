@@ -13,6 +13,145 @@
 
 ARTICLES = [
     dict(
+        slug='canon-70d-co-dang-mua-khong',
+        title='Canon 70D có đáng mua không? Thông số và lưu ý khi mua cũ',
+        desc='Canon 70D cũ có đáng mua? Thông số chuẩn theo Canon: 20.2MP, Dual Pixel AF, 19 điểm cross-type, 7 fps, màn cảm ứng lật xoay, Wi-Fi. Lỗi hay gặp khi mua cũ.',
+        date='2026-12-03', ig='https://www.instagram.com/ache.canonlibrary/p/DehYEh8En7A/',
+        hero_kw=['canon 70d', 'canon 80d', 'canon 60d'], rel_kw=['canon 70d', 'canon 80d', 'canon 60d', 'lens 55-250 is', '50f1.8'],
+        answer='<b>Canon 70D</b> là máy crop APS-C bán chuyên (dòng 2 số) ra mắt năm 2013, cảm biến <b>20.2MP</b>, <b>19 điểm lấy nét đều cross-type</b>, chụp liên tiếp <b>7 khung/giây</b>, màn hình <b>cảm ứng lật xoay</b> và có <b>Wi-Fi</b>. Điểm đáng giá nhất là <b>Dual Pixel CMOS AF</b> giúp lấy nét mượt khi quay video và chụp bằng màn hình. Hợp với người muốn vừa chụp vừa quay, cần máy cầm chắc tay hơn dòng 3 số.',
+        body='''
+<h2>Thông số chính của Canon 70D</h2>
+<ul>
+<li><b>Ra mắt:</b> 2/7/2013.</li>
+<li><b>Cảm biến:</b> CMOS APS-C khoảng 22.5 × 15.0 mm, <b>20.2 MP</b>, ảnh lớn nhất 5472 × 3648. Hệ số crop 1.6x.</li>
+<li><b>Chip xử lý:</b> DIGIC 5+.</li>
+<li><b>ISO:</b> 100 – 12800, mở rộng đến 25600.</li>
+<li><b>Lấy nét qua kính ngắm:</b> 19 điểm, tất cả đều cross-type.</li>
+<li><b>Lấy nét khi dùng màn hình (Live View) và quay phim:</b> Dual Pixel CMOS AF.</li>
+<li><b>Tốc độ màn trập:</b> 30 giây – 1/8000 giây; đồng bộ đèn 1/250 giây.</li>
+<li><b>Chụp liên tiếp:</b> khoảng 7 khung/giây.</li>
+<li><b>Màn hình:</b> 3.0 inch, khoảng 1.04 triệu điểm, cảm ứng, lật xoay đa hướng.</li>
+<li><b>Video:</b> Full HD 1920 × 1080 (30p/25p/24p), HD 720 ở 60p/50p; định dạng MOV (H.264).</li>
+<li><b>Kết nối:</b> Wi-Fi tích hợp (điều khiển từ xa bằng app EOS Remote trên điện thoại), cổng mic 3.5mm, Mini HDMI. Không có cổng tai nghe.</li>
+<li><b>Đèn flash:</b> có flash trong (GN khoảng 12 ở ISO 100) và hotshoe gắn đèn ngoài.</li>
+<li><b>Ngàm:</b> Canon EF / EF-S. Thẻ nhớ SD / SDHC / SDXC.</li>
+<li><b>Pin:</b> LP-E6, khoảng 920 ảnh qua kính ngắm (chuẩn CIPA).</li>
+<li><b>Trọng lượng:</b> khoảng 755 g kèm pin và thẻ; kích thước khoảng 139 × 104 × 79 mm.</li>
+</ul>
+<p>Lưu ý: ở một số thị trường Canon có bán bản <b>70D (N) không có Wi-Fi</b>. Khi mua cũ nên vào menu kiểm tra có mục Wi-Fi hay không.</p>
+<h2>70D mạnh ở điểm nào?</h2>
+<ul>
+<li><b>Dual Pixel CMOS AF:</b> 70D là máy đầu tiên của Canon có công nghệ này. Lấy nét bằng màn hình nhanh và mượt hơn hẳn các đời trước, rất hợp quay video, vlog, quay sản phẩm.</li>
+<li><b>Màn hình cảm ứng lật xoay:</b> chạm để chọn điểm nét, xoay màn để tự quay hoặc chụp góc thấp, góc cao.</li>
+<li><b>19 điểm cross-type, 7 fps:</b> đủ để chụp chuyển động, trẻ con chạy nhảy, thể thao nhẹ.</li>
+<li><b>Có cổng mic:</b> gắn mic rời để thu tiếng tốt hơn khi quay.</li>
+<li><b>Dùng pin LP-E6</b> giống 60D, 80D, 5D Mark II/III, 6D: dễ tìm, dùng chung được.</li>
+</ul>
+<h2>So với 60D và 80D thì sao?</h2>
+<ul>
+<li><b>60D:</b> 18MP, 9 điểm lấy nét cross-type, khoảng 5.3 fps, màn hình lật xoay nhưng <b>không cảm ứng</b>, không Wi-Fi, không có Dual Pixel AF. Rẻ hơn, hợp người chủ yếu chụp ảnh.</li>
+<li><b>70D:</b> thêm Dual Pixel AF, màn cảm ứng, Wi-Fi, lấy nét nhiều điểm hơn. Hợp người vừa chụp vừa quay.</li>
+<li><b>80D:</b> 24.2MP, 45 điểm cross-type, DIGIC 6, có thêm cổng tai nghe. Mạnh hơn nhưng giá cao hơn.</li>
+</ul>
+<p>Muốn hiểu thứ tự các dòng 2 số, 3 số, 4 số của Canon, xem bài <a href="/bai-viet/canon-d-map-cac-dong-may-anh-canon-dslr">Canon D Map</a>.</p>
+<h2>Lỗi hay gặp khi mua 70D cũ</h2>
+<p>Theo kinh nghiệm A Chề kiểm máy, 70D đời này hay gặp:</p>
+<ul>
+<li>Cao su grip bong sau thời gian dài.</li>
+<li>Pin LP-E6 chai.</li>
+<li>Bụi cảm biến.</li>
+<li>Màn hình trầy xước.</li>
+<li>Bánh xe xoay mòn, nút chụp mòn.</li>
+<li>Khe thẻ SD tiếp xúc kém.</li>
+<li>Flash bật lên yếu.</li>
+</ul>
+<p>Khi đi xem máy nên thử hết các mục trên, thêm phần cảm ứng màn hình và Wi-Fi. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cần test gì khi mua máy ảnh cũ</a>.</p>
+<h2>Lens nên dùng với 70D</h2>
+<ul>
+<li>Canon EF-S 17-55mm f/2.8 IS USM</li>
+<li>Canon EF 50mm f/1.8 STM</li>
+<li>Canon EF-S 24mm f/2.8 STM</li>
+<li>Canon EF-S 55-250mm IS STM</li>
+<li>Canon EF-S 10-18mm IS STM</li>
+</ul>
+<p>Lens có motor <b>STM</b> lấy nét êm, đi với Dual Pixel AF khi quay video rất hợp.</p>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>70D hợp người muốn một máy crop vừa chụp ảnh vừa quay video, cần lấy nét bằng màn hình mượt.</li>
+<li>Nếu chỉ chụp ảnh và muốn tiết kiệm, 60D vẫn dùng tốt; nếu cần cảm biến và lấy nét mạnh hơn thì lên 80D.</li>
+<li>Mua cũ nên ưu tiên máy còn màn cảm ứng nhạy, grip chưa bong và pin còn tốt.</li>
+</ul>
+<p>Hỏi A Chề xem hôm nay shop có 70D không, hoặc nhờ tư vấn chọn giữa 60D, 70D, 80D qua trang <a href="/tu-van">tư vấn chọn máy</a>. Ghé shop ở 65/12 Trần Văn Dư, P.13, Tân Bình để cầm thử. Máy mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Canon 70D có quay video được không?', 'Có. 70D quay Full HD 1920 × 1080 (30p/25p/24p), có Dual Pixel CMOS AF để lấy nét mượt khi quay, có cổng mic 3.5mm và màn hình cảm ứng lật xoay.'),
+            ('Canon 70D có Wi-Fi không?', 'Bản 70D thường có Wi-Fi tích hợp, điều khiển được bằng app EOS Remote. Ở một số thị trường có bản 70D (N) không có Wi-Fi, nên kiểm tra menu khi mua cũ.'),
+            ('Canon 70D khác 60D thế nào?', '70D có cảm biến 20.2MP (60D là 18MP), 19 điểm lấy nét cross-type (60D là 9 điểm), chụp khoảng 7 fps, thêm Dual Pixel AF, màn hình cảm ứng và Wi-Fi.'),
+        ],
+    ),
+    dict(
+        slug='lens-canon-ef-55-200mm-co-nen-mua',
+        title='Lens Canon EF 55-200mm II USM: thông số, có nên mua?',
+        desc='Lens tele Canon EF 55-200mm f/4.5-5.6 II USM: thông số chuẩn theo Canon, dùng được cả fullframe và crop, khác gì 55-250 IS, lỗi hay gặp khi mua cũ.',
+        date='2026-12-03', ig='https://www.instagram.com/ache.canonlibrary/p/DemDuEDG82c/',
+        hero_kw=['lens 55-200'], rel_kw=['lens 55-200', 'lens 55-250 is ii', 'lens 55-250 is', 'canon 60d', 'canon 80d'],
+        answer='<b>Canon EF 55-200mm f/4.5-5.6 II USM</b> là lens tele zoom ngàm EF, gắn được cả máy <b>fullframe lẫn crop</b>, nặng chỉ khoảng <b>310 g</b>, lấy nét bằng motor Micro USM. Lens <b>không có chống rung</b> nên cần chụp tốc độ nhanh. Hợp người mới muốn có lens tele giá rẻ để chụp chân dung xa, động vật, phong cảnh xa.',
+        body='''
+<h2>Thông số Canon EF 55-200mm f/4.5-5.6 II USM</h2>
+<ul>
+<li><b>Ra mắt:</b> tháng 9/2003 (theo Canon Camera Museum).</li>
+<li><b>Ngàm:</b> Canon EF, dùng được cho máy <b>Full Frame và APS-C</b>.</li>
+<li><b>Tiêu cự:</b> 55-200mm; trên máy crop 1.6x tương đương khoảng <b>88-320mm</b>.</li>
+<li><b>Khẩu độ:</b> tối đa f/4.5–5.6, nhỏ nhất f/22–27.</li>
+<li><b>Cấu trúc:</b> 13 thấu kính / 13 nhóm.</li>
+<li><b>Số lá khẩu:</b> 6.</li>
+<li><b>Lấy nét gần nhất:</b> 1.2 m; độ phóng đại tối đa 0.21x.</li>
+<li><b>Motor lấy nét:</b> Micro USM.</li>
+<li><b>Chống rung:</b> không có.</li>
+<li><b>Filter:</b> 52 mm.</li>
+<li><b>Kích thước:</b> khoảng 70.4 × 97.3 mm; <b>trọng lượng:</b> khoảng 310 g.</li>
+<li><b>Zoom:</b> ống kính thò ra khi zoom.</li>
+</ul>
+<h2>Lens 55-200 hợp chụp gì?</h2>
+<ul>
+<li>Chân dung xa, tách nền nhờ tiêu cự dài.</li>
+<li>Động vật, thú cưng, chim ở khoảng cách vừa.</li>
+<li>Thể thao nhẹ, sự kiện ngoài trời đủ sáng.</li>
+<li>Phong cảnh xa, chụp nén hậu cảnh.</li>
+</ul>
+<h2>Lưu ý khi dùng</h2>
+<ul>
+<li><b>Không có chống rung:</b> ở 200mm nên để tốc độ màn trập nhanh (ví dụ 1/250 trở lên với máy crop) để ảnh không bị rung tay. Thiếu sáng thì tăng ISO.</li>
+<li><b>Khẩu độ f/4.5–5.6:</b> chụp trong nhà tối sẽ khó; lens này hợp nhất khi chụp ngoài trời.</li>
+<li>Nhẹ, gọn, dễ mang theo đi du lịch làm lens tele phụ.</li>
+</ul>
+<h2>55-200 khác 55-250 IS thế nào?</h2>
+<ul>
+<li><b>EF 55-200:</b> ngàm EF nên gắn được cả máy fullframe (5D, 6D…) lẫn crop. Không chống rung.</li>
+<li><b>EF-S 55-250 IS:</b> ngàm EF-S, <b>chỉ dùng cho máy crop</b>. Có chống rung IS và tiêu cự dài hơn, dễ chụp tay hơn.</li>
+<li>Dùng máy crop và hay chụp tay → 55-250 IS dễ dùng hơn. Có hoặc sắp lên máy fullframe → 55-200 dùng được cho cả hai.</li>
+</ul>
+<h2>Lỗi hay gặp khi mua 55-200 cũ</h2>
+<ul>
+<li>Theo kinh nghiệm A Chề: <b>motor AF yếu hoặc kẹt cơ chế lấy nét</b> sau thời gian dài sử dụng.</li>
+<li>Khi thử nên zoom hết dải 55 → 200, lấy nét gần xa nhiều lần, nghe tiếng motor và xem có lúc nào khựng không.</li>
+<li>Soi kính xem có mốc, bụi, trầy. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cần test gì khi mua máy ảnh cũ</a>.</li>
+</ul>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>Đây là lens tele nhập môn gọn nhẹ, hợp người mới muốn thử tiêu cự dài mà không tốn nhiều.</li>
+<li>Ưu điểm lớn là ngàm EF: sau này lên máy fullframe vẫn dùng tiếp được.</li>
+<li>Muốn hiểu vì sao lens quan trọng, đọc thêm <a href="/bai-viet/lens-va-body-cai-nao-quan-trong-hon">Lens và body: cái nào quan trọng hơn?</a></li>
+</ul>
+<p>Lens 55-200 và các lens tele khác đang bán ở bên dưới. Cần tư vấn ghép lens với máy, nhắn A Chề qua trang <a href="/tu-van">tư vấn</a> hoặc ghé 65/12 Trần Văn Dư, P.13, Tân Bình để gắn thử. Đồ mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Lens Canon EF 55-200mm có dùng cho máy fullframe được không?', 'Được. EF 55-200mm f/4.5-5.6 II USM là ngàm EF nên gắn được cả máy fullframe và máy crop APS-C.'),
+            ('Lens 55-200 có chống rung không?', 'Không. Lens không có chống rung, nên khi chụp ở 200mm cần để tốc độ màn trập nhanh để tránh rung tay.'),
+            ('Nên mua 55-200 hay 55-250 IS?', 'Dùng máy crop và hay chụp tay thì 55-250 IS dễ dùng hơn vì có chống rung và dài hơn, nhưng chỉ gắn được máy crop. Có hoặc sắp lên fullframe thì 55-200 dùng được cho cả hai.'),
+        ],
+    ),
+    dict(
         slug='canon-d-map-cac-dong-may-anh-canon-dslr',
         title='Canon D Map: phân biệt các dòng máy ảnh Canon DSLR',
         desc='Bản đồ Canon D: phân biệt dòng 4 số, 3 số, 2 số, 7D, 5D, 6D, 1D. Đọc tên model là biết máy nhập môn hay bán chuyên. Giải thích dễ hiểu từ A Chề Camera.',
