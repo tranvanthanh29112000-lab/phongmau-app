@@ -36,5 +36,347 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/san-pham/canon-30d-kem-lens-35-80-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-60d-kem-lens-18-55-man-dep-may-dep",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-17-50f2-8-vc-tamron-99",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-600d-kem-lens-35-80mm-man-toi-nhe-khong-loi",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-6d-man-dep-khong-loi",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-80d-man-sang-khong-loi-phan-da-hoi-xau",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-55-200-ef-97",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-5d-kem-lens-35-80mm-man-dep-hoat-dong-tot",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-5d-mark-ii-man-dep-hoat-dong-tot",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/flash-khong-kem-pin-sac-85",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-5d-mark-ii-man-dep-hoat-dong-tot-ngoai-hinh-90",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-40d-man-dep-may-dep",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-50d-mat-nut-cao-su-che-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-tamron-28-75f2-8-ef-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-50d-dep",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-50d-kem-lens-18-55-man-sang-mat-nut-cao-su-che-cong-usb",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-30d-97",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-40d-man-dep-mat-nut-cao-su-che-cong-usb",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-40d-kem-lens-18-55-man-dep-may-dep",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-60d-man-dep-may-dep",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-400d-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-400d-kem-lens-35-80mm-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-5d-mark-ii-kem-lens-28-80mm-man-dep-hoat-dong-tot",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-5d-man-dep-hoat-dong-tot",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-5d-mark-iii-may-dep-man-dep",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-5d-mark-iii-kem-lens-28-80mm-may-dep-man-dep",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-7d-may-dep-man-dep",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-7d-kem-lens-18-55-may-dep-man-dep",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-500d-kiss-x3-97",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-500d-kiss-x3-kem-lens-35-80mm-97",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-600d-man-toi-nhe-khong-loi",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-6d-kem-lens-28-80-man-dep-khong-loi",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-7d-mark-ii-93",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-7d-mark-ii-kem-lens-18-55stm-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-80d-kem-lens-18-55stm-man-sang-khong-loi-phan-da-hoi-xau",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-18-55-efs-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-sigma-18-125mm-os-chong-rung-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-sigma-30art-f1-4-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-24-105f4-l-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-35-135mm-ef-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-50f1-8-ii-97",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-50f1-4-usm-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-28-105mm-ef-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-28-70mm-f3-5-4-5-ef-97",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-55-250-is-ii-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-55-250-is-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-18-200-is-90",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-18-125-sigma-97",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-18-200-tamron-ef-97",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-18-135-is-96",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-28-80mm-ef-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-20-35mm-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-28-200-ef-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-24f2-8-ef-97",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-1d-mark-iv-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/canon-1d-mark-iv-kem-lens-28-80mm-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-90-300mm-ef-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-70-210f4-ef-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-75-300-ef-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-tamron-75-300mm-ef-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-100-200f4-5-canon-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/flash-860ii-kem-pin-sac-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/lens-70-200f4-non-is-l-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/flash-it32-kem-sac-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/flash-430ez-khong-kem-pin-sac-95",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/trigger-xt1-98",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/gopro-8-2pin-80",
+      "destination": "/hang-con",
+      "permanent": false
+    },
+    {
+      "source": "/san-pham/trigger-xt2-80",
+      "destination": "/hang-con",
+      "permanent": false
+    }
   ]
 }

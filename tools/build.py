@@ -35,7 +35,8 @@ def BRAND(name):
     return 'Canon' if 'canon' in n or re.search(r'\b(eos|ef|ef-s)\b', n) else None
 MAPS = 'https://www.google.com/maps/place/A+Ch%E1%BB%81+Camera/@10.8050833,106.6412525,17z/data=!3m1!4b1!4m6!3m5!1s0x3175295e9f98fb3d:0xecae566cdbcb6761!8m2!3d10.805078!4d106.6438274!16s%2Fg%2F11whr62788'
 GROUP = 'https://www.facebook.com/share/g/1E3NZUEn2M/'
-IMG = lambda i, w: f'https://lh3.googleusercontent.com/d/{i}=w{w}'
+IMG = lambda i, w: i if i.startswith('/') else f'https://lh3.googleusercontent.com/d/{i}=w{w}'
+ABS = lambda u: SITE_URL + u if u.startswith('/') else u  # ảnh nội bộ (assets/sp) cần đường dẫn tuyệt đối cho schema/og
 
 # ---------- thông số body (nguồn: Canon, DPReview, Imaging Resource, Wikipedia) ----------
 F = ['Cảm biến', 'Bộ xử lý', 'ISO', 'Lấy nét', 'Chụp liên tiếp', 'Quay phim', 'Màn hình', 'Thẻ nhớ', 'Pin', 'Trọng lượng', 'Ra mắt']
@@ -52,11 +53,13 @@ SPECS = {
  '50D': ['APS-C CMOS 15,1 MP (crop 1.6x)', 'DIGIC 4', '100 – 3200, mở rộng 12800', '9 điểm chữ thập', '6,3 ảnh/giây', 'Không quay phim', '3 inch, 920.000 điểm', 'CF', 'BP-511A', 'Khoảng 730 g', '2008'],
  '40D': ['APS-C CMOS 10,1 MP (crop 1.6x)', 'DIGIC III', '100 – 1600, mở rộng 3200', '9 điểm chữ thập', '6,5 ảnh/giây', 'Không quay phim', '3 inch, 230.000 điểm, có Live View', 'CF', 'BP-511A', 'Khoảng 740 g', '2007'],
  '30D': ['APS-C CMOS 8,2 MP (crop 1.6x)', 'DIGIC II', '100 – 1600, mở rộng 3200', '9 điểm', '5 ảnh/giây', 'Không quay phim', '2,5 inch, 230.000 điểm', 'CF', 'BP-511A', 'Khoảng 700 g', '2006'],
+ '700D': ['APS-C CMOS 18 MP (crop 1.6x)', 'DIGIC 5', '100 – 12800, mở rộng 25600', '9 điểm cross-type', '5 ảnh/giây', 'Full HD 1080p 30/25/24 hình/giây', '3 inch cảm ứng xoay lật, 1,04 triệu điểm', 'SD', 'LP-E8', 'Khoảng 580 g', '2013'],
  '600D': ['APS-C CMOS 18 MP (crop 1.6x)', 'DIGIC 4', '100 – 6400, mở rộng 12800', '9 điểm', '3,7 ảnh/giây', 'Full HD 1080p 30/25/24 hình/giây', '3 inch xoay lật, 1,04 triệu điểm', 'SD', 'LP-E8', 'Khoảng 570 g', '2011'],
  '500D': ['APS-C CMOS 15,1 MP (crop 1.6x)', 'DIGIC 4', '100 – 3200, mở rộng 12800', '9 điểm', '3,4 ảnh/giây', 'Full HD 1080p 20 hình/giây, HD 720p 30 hình/giây', '3 inch, 920.000 điểm', 'SD', 'LP-E5', 'Khoảng 480 g', '2009'],
+ '450D': ['APS-C CMOS 12,2 MP (crop 1.6x)', 'DIGIC III', '100 – 1600', '9 điểm', '3,5 ảnh/giây', 'Không quay phim', '3 inch, 230.000 điểm', 'SD', 'LP-E5', 'Khoảng 475 g', '2008'],
  '400D': ['APS-C CMOS 10,1 MP (crop 1.6x)', 'DIGIC II', '100 – 1600', '9 điểm', '3 ảnh/giây', 'Không quay phim', '2,5 inch, 230.000 điểm', 'CF', 'NB-2LH', 'Khoảng 510 g', '2006'],
 }
-ORDER = ['1D Mark IV', '5D Mark III', '5D Mark II', '7D Mark II', '5D', '6D', '7D', '80D', '60D', '50D', '40D', '30D', '600D', '500D', '400D']
+ORDER = ['1D Mark IV', '5D Mark III', '5D Mark II', '7D Mark II', '5D', '6D', '7D', '80D', '60D', '50D', '40D', '30D', '700D', '600D', '500D', '450D', '400D']
 
 
 # Thông số lens: CHỈ thêm khi chắc chắn đúng phiên bản (theo hãng). Lens mơ hồ thì bỏ trống.
@@ -83,6 +86,8 @@ def slugify(s):
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 
 def money(s):
+    if re.fullmatch(r'[\d.]+', s.strip()) and len(s.strip()) >= 5:
+        return int(s.strip().replace('.', ''))
     m = re.search(r'(\d+)\s*tr\s*(\d*)', s)
     if m:
         v = int(m.group(1)) * 1_000_000 + (int(m.group(2)[0]) * 100_000 if m.group(2) else 0)
@@ -211,6 +216,12 @@ try: EDGE = json.load(open(EDGE_FILE))
 except Exception: EDGE = {}
 def edge(img_id):
     if img_id in EDGE: return EDGE[img_id]
+    if img_id.startswith('/'):
+        from PIL import Image
+        im = Image.open(T(img_id.lstrip('/'))).convert('RGB').resize((60, 40))
+        avg = lambda box: '#%02x%02x%02x' % im.crop(box).resize((1, 1), Image.BOX).getpixel((0, 0))
+        EDGE[img_id] = [avg((0, 8, 60, 13)), avg((0, 32, 60, 40))]
+        return EDGE[img_id]
     try:
         import urllib.request, io
         from PIL import Image
@@ -298,7 +309,7 @@ hang = f'''
 <div class="pad" style="display:flex;flex-direction:column;gap:12px">
 <div><h1>Hàng còn</h1><p class="sub"><span id="count">{len(P)} món</span> · ảnh thật từng chiếc tại shop</p></div>
 <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" aria-label="Tìm máy hoặc lens" placeholder="Tìm 60D, 5D Mark III, 50mm…"></label>
-<div class="chips" id="kinds" role="group" aria-label="Lọc loại hàng"><button class="chip" data-k="Tất cả" aria-pressed="true">Tất cả {len(P)}</button>''' + ''.join(f'<button class="chip" data-k="{k}" aria-pressed="false">{k} {n}</button>' for k, n in counts.items()) + '''</div>
+<div class="chips" id="kinds" role="group" aria-label="Lọc loại hàng"><button class="chip" data-k="Tất cả" aria-pressed="true">Tất cả {len(P)}</button>''' + ''.join(f'<button class="chip" data-k="{k}" aria-pressed="false">{k} {n}</button>' for k, n in counts.items() if n) + '''</div>
 <div class="chips" id="sorts" role="group" aria-label="Sắp xếp"><button class="chip" data-s="new" aria-pressed="true">Mới nhất</button><button class="chip" data-s="up" aria-pressed="false">Giá thấp → cao</button><button class="chip" data-s="down" aria-pressed="false">Giá cao → thấp</button></div>
 </div>
 <section class="sec" style="padding-top:14px"><div class="grid" id="list"></div>
@@ -390,7 +401,7 @@ for p in P:
     purl = f"{SITE_URL}/san-pham/{p['slug']}"
     pdesc = f'{p["name"]}, {p["cond"]}, giá {p["price"]}. Ảnh thật tại shop A Chề Camera, bao test 3 ngày, ship COD toàn quốc.'
     prod = {'@type': 'Product', '@id': purl + '#product', 'name': p['name'], 'url': purl, 'sku': p['slug'],
-            'image': [IMG(i, 1200) for i in imgs[:3]], 'description': ' '.join(dparas), 'category': p['kind'],
+            'image': [ABS(IMG(i, 1200)) for i in imgs[:3]], 'description': ' '.join(dparas), 'category': p['kind'],
             'offers': {'@type': 'Offer', 'url': purl, 'price': p['v'], 'priceCurrency': 'VND',
                        'availability': 'https://schema.org/InStock', 'itemCondition': 'https://schema.org/UsedCondition',
                        'seller': {'@id': SITE_URL + '/#store'}}}
@@ -400,7 +411,7 @@ for p in P:
         {'@type': 'ListItem', 'position': 2, 'name': 'Hàng còn', 'item': SITE_URL + '/hang-con'},
         {'@type': 'ListItem', 'position': 3, 'name': p['name'], 'item': purl}]}
     write(f'/san-pham/{p["slug"]}', page(f'{p["name"]} · {p["price"]} · A Chề Camera', pdesc, '/hang-con', 'Hàng còn', body,
-          extra_head=LD(prod, crumbs, STORE), ogimg=IMG(p['img'], 1200)))
+          extra_head=LD(prod, crumbs, STORE), ogimg=ABS(IMG(p['img'], 1200))))
 
 # ---------- Bài viết (SEO) ----------
 import sys as _sys
@@ -418,7 +429,7 @@ def _vndate(d):
 for a in ARTICLES:
     aurl = f"{SITE_URL}/bai-viet/{a['slug']}"
     hero = _match(a['hero_kw'], 1)
-    himg = IMG(hero[0]['img'], 1200) if hero else SITE_URL + '/assets/portrait.jpg'
+    himg = ABS(IMG(hero[0]['img'], 1200)) if hero else SITE_URL + '/assets/portrait.jpg'
     rel = _match(a['rel_kw'], 4)
     others = [b for b in ARTICLES if b is not a][:3]
     faq_html = ''.join(f'<details class="box art-q"><summary>{E(q)}</summary><p>{E(ans)}</p></details>' for q, ans in a['faq'])

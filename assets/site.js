@@ -2,9 +2,9 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var IMG = function (id, w) { return 'https://lh3.googleusercontent.com/d/' + id + '=w' + w; };
+  var IMG = function (id, w) { return id.charAt(0) === '/' ? id : 'https://lh3.googleusercontent.com/d/' + id + '=w' + w; };
   window.acheImgFallback = function (el) {
-    if (el.dataset.fb) return; el.dataset.fb = 1;
+    if (el.dataset.fb || el.dataset.id.charAt(0) === '/') return; el.dataset.fb = 1;
     el.src = 'https://drive.google.com/thumbnail?id=' + el.dataset.id + '&sz=w' + (el.dataset.w || 800);
   };
 
