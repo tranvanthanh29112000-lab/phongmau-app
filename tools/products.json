@@ -607,8 +607,8 @@
   ]
  },
  {
-  "slug": "lens-canon-ef-100-300mm-f-4-5-5-6-usm-97-binh-thuong-khong-loi",
-  "name": "Lens Canon EF 100-300mm f/4.5-5.6 USM",
+  "slug": "lens-canon-ef-100-300mm-f-4-5-5-6-97-binh-thuong-khong-loi",
+  "name": "Lens Canon EF 100-300mm f/4.5-5.6",
   "kind": "Lens",
   "cond": "97%, bình thường, không lỗi",
   "price": "1.000.000đ",
@@ -637,8 +637,8 @@
   ]
  },
  {
-  "slug": "lens-canon-ef-100-300mm-f-4-5-5-6-usm-lens-moc-nhe-2",
-  "name": "Lens Canon EF 100-300mm f/4.5-5.6 USM",
+  "slug": "lens-canon-ef-100-300mm-f-4-5-5-6-lens-moc-nhe",
+  "name": "Lens Canon EF 100-300mm f/4.5-5.6",
   "kind": "Lens",
   "cond": "Lens mốc nhẹ",
   "price": "1.200.000đ",
@@ -652,8 +652,8 @@
   ]
  },
  {
-  "slug": "lens-canon-ef-100-300mm-f-4-5-5-6-usm-moc-xuoc-kinh-truoc",
-  "name": "Lens Canon EF 100-300mm f/4.5-5.6 USM",
+  "slug": "lens-canon-ef-100-300mm-f-4-5-5-6-moc-xuoc-kinh-truoc",
+  "name": "Lens Canon EF 100-300mm f/4.5-5.6",
   "kind": "Lens",
   "cond": "Mốc + xước kính trước",
   "price": "1.100.000đ",
@@ -1190,10 +1190,10 @@
   ]
  },
  {
-  "slug": "lens-tamron-18-270mm-di-ii-vc-sua-seri-016128-lens-dep-khong-loi",
+  "slug": "lens-tamron-18-270mm-di-ii-vc-lens-dep-khong-loi",
   "name": "Lens Tamron 18-270mm Di II VC",
   "kind": "Lens",
-  "cond": "Sửa seri #016128, Lens đẹp, không lỗi",
+  "cond": "Lens đẹp, không lỗi",
   "price": "2.800.000đ",
   "model": null,
   "folder": "1_3EYO7_KhvQHz368UNWHVaTsHreObJX4",
