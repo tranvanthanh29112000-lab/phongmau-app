@@ -65,7 +65,7 @@ ARTICLES = [
 <li>Khe thẻ SD tiếp xúc kém.</li>
 <li>Flash bật lên yếu.</li>
 </ul>
-<p>Khi đi xem máy nên thử hết các mục trên, thêm phần cảm ứng màn hình và Wi-Fi. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cần test gì khi mua máy ảnh cũ</a>.</p>
+<p>Khi đi xem máy nên thử hết các mục trên, thêm phần cảm ứng màn hình và Wi-Fi. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ trước khi mua</a>.</p>
 <h2>Lens nên dùng với 70D</h2>
 <ul>
 <li>Canon EF-S 17-55mm f/2.8 IS USM</li>
@@ -135,7 +135,7 @@ ARTICLES = [
 <ul>
 <li>Theo kinh nghiệm A Chề: <b>motor AF yếu hoặc kẹt cơ chế lấy nét</b> sau thời gian dài sử dụng.</li>
 <li>Khi thử nên zoom hết dải 55 → 200, lấy nét gần xa nhiều lần, nghe tiếng motor và xem có lúc nào khựng không.</li>
-<li>Soi kính xem có mốc, bụi, trầy. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cần test gì khi mua máy ảnh cũ</a>.</li>
+<li>Soi kính xem có mốc, bụi, trầy. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ trước khi mua</a>.</li>
 </ul>
 <h2>Ý kiến của A Chề</h2>
 <ul>
@@ -257,46 +257,70 @@ ARTICLES = [
     ),
     dict(
         slug='can-test-gi-khi-mua-may-anh-cu',
-        title='Cần test gì khi mua máy ảnh cũ? Checklist từ A Chề Camera',
-        desc='Checklist test máy ảnh cũ trước khi mua: ngoại hình, shutter count, cảm biến, màn hình, pin, lấy nét, ISO, nút bấm, flash, thẻ nhớ. Kinh nghiệm thật từ A Chề.',
-        date='2026-11-27', ig='https://www.instagram.com/ache.canonlibrary/p/DV8lB0yjsIL/',
-        hero_kw=['5d mark iii', '6d', '5d mark ii'], rel_kw=['6d', '5d mark ii', '60d', '70d'],
-        answer='Khi mua máy ảnh cũ, cần kiểm tra 2 nhóm: <b>ngoại quan</b> (thân máy, shutter count, cảm biến, màn hình, pin sạc) và <b>chức năng</b> (lấy nét, chụp nhiều mức ISO, nút bấm, flash, thẻ nhớ). Theo A Chề, <b>cảm biến và khả năng lấy nét</b> là hai bước quan trọng nhất.',
+        title='Cách test máy ảnh cũ trước khi mua',
+        desc='Cách test máy ảnh cũ DSLR từng bước: ngoại hình, cảm biến, lens, lấy nét, màn hình, pin, thẻ nhớ, nút bấm, shutter count. Kinh nghiệm từ A Chề Camera.',
+        date='2026-11-27', updated='2026-12-05', ig='https://www.instagram.com/ache.canonlibrary/p/DV8lB0yjsIL/',
+        hero_kw=['5d mark iii', '6d', '5d mark ii'], rel_kw=['6d', '5d mark ii', '60d', '70d', '80d', '7d', '600d', '50f1.8'], rel_n=6,
+        answer='Test máy ảnh cũ gồm 2 phần: <b>nhìn ngoại quan</b> (thân máy, cảm biến, lens, màn hình, pin) và <b>chụp thử</b> (lấy nét, nhiều mức ISO, nút bấm, flash, thẻ nhớ). Theo A Chề, <b>cảm biến và khả năng lấy nét</b> là hai bước quan trọng nhất.',
         body='''
-<h2>1. Kiểm tra ngoại quan</h2>
-<p>Kiểm tra kỹ ngay từ đầu giúp bạn giảm rủi ro gặp lỗi sau khi dùng. Những mục cần xem:</p>
+<h2>Đi xem máy cũ nên mang theo gì?</h2>
 <ul>
-<li><b>Ngoại hình:</b> xem thân máy có móp, nứt, dấu hiệu rơi hoặc va đập không.</li>
-<li><b>Shutter count:</b> số lần chụp của màn trập, giúp ước lượng máy đã dùng nhiều hay ít.</li>
-<li><b>Cảm biến:</b> kiểm tra bụi, điểm chết, vết xước trên cảm biến.</li>
-<li><b>Màn hình:</b> kiểm tra điểm chết, ám màu hoặc lỗi hiển thị.</li>
-<li><b>Pin và sạc:</b> kiểm tra pin còn giữ điện tốt không, sạc có vào không.</li>
+<li>Thẻ nhớ đúng loại máy dùng (SD hoặc CF tuỳ đời máy).</li>
+<li>Điện thoại hoặc laptop để phóng to ảnh vừa chụp thử.</li>
+<li>Lens của bạn, nếu đã có, để thử gắn với máy.</li>
 </ul>
-<h2>2. Kiểm tra chức năng</h2>
-<p>Ngoài nhìn bên ngoài, nên <b>chụp thử trực tiếp</b> để chắc các chức năng còn chạy đúng:</p>
+<h2>1. Xem ngoại hình thân máy</h2>
 <ul>
-<li><b>Lấy nét:</b> thử lấy nét ở nhiều khoảng cách để xem có chính xác không.</li>
-<li><b>Chụp thử nhiều mức ISO:</b> để kiểm tra nhiễu (noise) và hoạt động của cảm biến.</li>
-<li><b>Nút bấm:</b> bấm thử tất cả các nút, vòng xoay trên thân máy.</li>
-<li><b>Flash:</b> bật đèn flash xem có nháy bình thường không.</li>
-<li><b>Thẻ nhớ:</b> gắn thẻ vào chụp để kiểm tra máy ghi dữ liệu được không.</li>
+<li>Tìm dấu móp, nứt, rơi, va đập ở các góc và đáy máy.</li>
+<li>Xem cửa thẻ nhớ, nắp pin, các cổng cắm có đóng chắc không.</li>
+<li>Xem cao su tay cầm có bong, mất không.</li>
+<li>Xem chân tiếp xúc ở ngàm lens và chân đèn có gỉ, mòn bất thường không.</li>
 </ul>
-<p>Những bước này giúp phát hiện sớm các lỗi hay gặp trên máy ảnh đã qua sử dụng.</p>
-<h2>3. Kinh nghiệm riêng của A Chề</h2>
+<h2>2. Test cảm biến máy ảnh thế nào?</h2>
+<ul>
+<li><b>Bụi, vết trên cảm biến:</b> chỉnh khẩu nhỏ (khoảng f/16 đến f/22), chụp một mảng tường trắng hoặc trời sáng đều, rồi phóng to ảnh tìm chấm đen, vệt.</li>
+<li><b>Điểm chết, điểm sáng:</b> đậy nắp lens, chụp một tấm tối hoàn toàn rồi phóng to tìm chấm sáng hoặc chấm màu.</li>
+<li><b>Nhiễu:</b> chụp cùng một cảnh ở nhiều mức ISO để xem ảnh có sọc hay mảng màu lạ không.</li>
+</ul>
+<p>Đừng dùng tay hay khăn chạm vào cảm biến để lau thử.</p>
+<h2>3. Test lens đi kèm</h2>
+<ul>
+<li>Soi đèn qua hai đầu lens để tìm mốc, rễ tre, bụi nhiều, trầy kính.</li>
+<li>Xoay vòng zoom và vòng nét xem có sượng, kẹt không.</li>
+<li>Chụp ở nhiều mức khẩu để chắc lá khẩu đóng mở bình thường.</li>
+<li>Bật lấy nét tự động (và chống rung nếu lens có) để nghe tiếng và xem phản hồi.</li>
+</ul>
+<h2>4. Test lấy nét</h2>
+<ul>
+<li>Lấy nét gần, vừa, xa và phóng to ảnh xem có nét đúng chỗ đã chọn không.</li>
+<li>Thử từng điểm lấy nét qua ống ngắm, nhất là các điểm ngoài rìa.</li>
+<li>Nếu máy có Live View thì thử lấy nét cả trên màn hình.</li>
+</ul>
+<h2>5. Màn hình, pin, thẻ nhớ, nút bấm</h2>
+<ul>
+<li><b>Màn hình:</b> tìm điểm chết, ám màu, lỗi hiển thị. Màn xoay lật thì xoay thử nhiều góc, màn cảm ứng thì chạm thử.</li>
+<li><b>Pin và sạc:</b> cắm sạc xem có vào điện không, dùng thử xem pin có tụt nhanh bất thường không.</li>
+<li><b>Thẻ nhớ:</b> gắn thẻ, chụp vài tấm, xem lại để chắc máy ghi và đọc được.</li>
+<li><b>Nút bấm, vòng xoay:</b> bấm hết các nút, xoay các vòng chỉnh thông số.</li>
+<li><b>Flash và quay phim:</b> bật flash cóc nếu máy có, quay thử một đoạn nếu máy hỗ trợ quay.</li>
+</ul>
+<h2>6. Shutter count bao nhiêu thì ổn?</h2>
+<p>Shutter count là số lần màn trập đã chụp, giúp ước lượng máy dùng nhiều hay ít. Nhiều máy Canon DSLR không hiện số này trong menu, phải dùng phần mềm để đọc. Con số này <b>chỉ để tham khảo</b>, vì màn trập có thể đã được thay mới. Nên xem cùng tình trạng thực tế của máy.</p>
+<h2>Kinh nghiệm riêng của A Chề</h2>
 <ul>
 <li>Kiểm tra kỹ người bán trước khi cọc tiền, ưu tiên giao dịch trực tiếp.</li>
 <li>Cảm biến và khả năng lấy nét là hai bước rất quan trọng khi test máy.</li>
-<li>Shutter count chỉ mang tính tham khảo, vì màn trập vẫn có thể đã được thay mới.</li>
 <li>Bấm thử kỹ các nút để tránh lỗi do dùng lâu năm.</li>
 <li>Ngoại hình đẹp chưa chắc bên trong còn hoạt động tốt.</li>
 <li>Mua máy từ nơi bán uy tín giúp giảm rủi ro khi chọn máy cũ.</li>
 </ul>
 <h2>Mua máy cũ ở A Chề thì sao?</h2>
-<p>Mỗi máy ở A Chề Camera đều được chụp ảnh thật và test trước khi đăng. Bạn được <b>bao test 3 ngày</b> kể từ ngày nhận, hết 3 ngày còn <b>bảo hành thêm 1 tháng</b>. Ở xa thì ship COD toàn quốc, mở hàng kiểm tra với shipper. Xem đầy đủ ở trang <a href="/chinh-sach">chính sách mua hàng</a>.</p>
+<p>Mỗi máy ở A Chề Camera đều được chụp ảnh thật và test trước khi đăng. Bạn được <b>bao test 3 ngày</b> kể từ ngày nhận, hết 3 ngày còn <b>bảo hành thêm 1 tháng</b>. Ở xa thì ship COD toàn quốc, mở hàng kiểm tra với shipper. Xem <a href="/chinh-sach">chính sách mua hàng</a>, <a href="/hang-con">máy ảnh đang còn tại shop</a> hoặc <a href="/tu-van">nhờ A Chề chọn máy</a>.</p>
 ''',
         faq=[
-            ('Mua máy ảnh cũ cần kiểm tra những gì?', 'Kiểm tra ngoại quan (thân máy có móp nứt không, shutter count, cảm biến, màn hình, pin sạc) và chức năng (lấy nét ở nhiều khoảng cách, chụp thử nhiều mức ISO, bấm thử các nút, flash, thẻ nhớ).'),
-            ('Shutter count thấp có chắc là máy ít dùng không?', 'Không chắc. Shutter count chỉ mang tính tham khảo vì màn trập có thể đã được thay mới.'),
+            ('Cách test máy ảnh cũ gồm những bước nào?', 'Xem ngoại hình, test cảm biến, test lens, test lấy nét, kiểm tra màn hình, pin, thẻ nhớ, nút bấm, flash và xem shutter count để tham khảo.'),
+            ('Làm sao biết cảm biến máy ảnh có bụi?', 'Chỉnh khẩu nhỏ khoảng f/16 đến f/22, chụp mảng tường trắng hoặc trời sáng đều rồi phóng to ảnh tìm chấm đen, vệt.'),
+            ('Shutter count thấp có chắc là máy ít dùng không?', 'Không chắc. Shutter count chỉ để tham khảo vì màn trập có thể đã được thay mới.'),
             ('Bước nào quan trọng nhất khi test máy ảnh cũ?', 'Theo kinh nghiệm của A Chề, kiểm tra cảm biến và khả năng lấy nét là hai bước quan trọng nhất.'),
         ],
     ),

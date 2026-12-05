@@ -357,7 +357,7 @@ def DESCRIBE(p):
         art = ('lens-va-body-cai-nao-quan-trong-hon', 'Lens và body, cái nào quan trọng hơn?')
     paras.append(f'Tình trạng: {p["cond"]}. Ảnh trong trang là ảnh chụp chiếc này tại shop A Chề Camera (65/12 Trần Văn Dư, Tân Bình).')
     paras.append('Bao test 3 ngày kể từ ngày nhận, hết bao test được bảo hành thêm 1 tháng. Ship COD toàn quốc, cọc trước 500.000đ.')
-    if not art: art = ('can-test-gi-khi-mua-may-anh-cu', 'Cần test gì khi mua máy ảnh cũ?')
+    if not art: art = ('can-test-gi-khi-mua-may-anh-cu', 'Cách test máy ảnh cũ trước khi mua')
     return paras, art
 
 # ---------- Từng sản phẩm ----------
@@ -376,7 +376,7 @@ for p in P:
         spec = f'<section class="sec"><div class="box"><h2 style="margin-bottom:10px">Thông số lens</h2><dl class="spec" style="margin:0">{rows}</dl><p class="note" style="margin:12px 0 0">Thông số theo hãng sản xuất.</p></div></section>'
     note = f'<p class="box" style="margin:12px 0 0;font-size:14px">{E(p["note"])}</p>' if p['note'] else ''
     dparas, dart = DESCRIBE(p)
-    dhtml = '<section class="sec art"><h2 style="margin:0 0 8px">Giới thiệu</h2>' + ''.join(f'<p>{E(x)}</p>' for x in dparas) + f'<p>Đọc thêm: <a href="/bai-viet/{dart[0]}">{E(dart[1])}</a></p></section>'
+    dhtml = '<section class="sec art"><h2 style="margin:0 0 8px">Giới thiệu</h2>' + ''.join(f'<p>{E(x)}</p>' for x in dparas) + f'<p>Đọc thêm: <a href="/bai-viet/{dart[0]}">{E(dart[1])}</a></p>' + ('' if dart[0] == 'can-test-gi-khi-mua-may-anh-cu' else '<p>Trước khi mua đồ cũ: <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ</a></p>') + '</section>'
     rel = [q for q in P if q['kind'] == p['kind'] and q is not p][:4]
     body = f'''
 <div class="pad"><a class="back" href="/hang-con">‹ Quay lại hàng còn</a></div>
@@ -430,7 +430,7 @@ for a in ARTICLES:
     aurl = f"{SITE_URL}/bai-viet/{a['slug']}"
     hero = _match(a['hero_kw'], 1)
     himg = ABS(IMG(hero[0]['img'], 1200)) if hero else SITE_URL + '/assets/portrait.jpg'
-    rel = _match(a['rel_kw'], 4)
+    rel = _match(a['rel_kw'], a.get('rel_n', 4))
     others = [b for b in ARTICLES if b is not a][:3]
     faq_html = ''.join(f'<details class="box art-q"><summary>{E(q)}</summary><p>{E(ans)}</p></details>' for q, ans in a['faq'])
     hero_html = (f'<a href="/san-pham/{hero[0]["slug"]}" class="art-hero"><img src="{IMG(hero[0]["img"], 1200)}" data-id="{hero[0]["img"]}" data-w="1200" onerror="acheImgFallback(this)" alt="{E(hero[0]["name"])} tại A Chề Camera"><span>{E(hero[0]["name"])} · {hero[0]["price"]} ›</span></a>' if hero else '')
@@ -439,7 +439,7 @@ for a in ARTICLES:
 <div class="pad"><a class="back" href="/bai-viet">‹ Tất cả bài viết</a></div>
 <article class="art pad">
 <h1>{E(a['title'])}</h1>
-<p class="note">A Chề Camera · {_vndate(a['date'])}</p>
+<p class="note">A Chề Camera · {_vndate(a['date'])}{' · cập nhật ' + _vndate(a['updated']) if a.get('updated') else ''}</p>
 {hero_html}
 <div class="box art-ans"><b>Trả lời nhanh</b><p>{a['answer']}</p></div>
 {a['body']}
@@ -452,7 +452,7 @@ for a in ARTICLES:
 <section class="sec" style="padding-bottom:22px"><h2 style="margin-bottom:10px">Bài viết khác</h2>{''.join(f'<a class="box art-link" href="/bai-viet/{b["slug"]}">{E(b["title"])} ›</a>' for b in others)}</section>
 """
     art = {'@type': 'Article', '@id': aurl + '#article', 'headline': a['title'], 'description': a['desc'], 'image': [himg],
-           'datePublished': a['date'], 'dateModified': a['date'], 'inLanguage': 'vi', 'mainEntityOfPage': aurl,
+           'datePublished': a['date'], 'dateModified': a.get('updated', a['date']), 'inLanguage': 'vi', 'mainEntityOfPage': aurl,
            'author': {'@type': 'Organization', 'name': 'A Chề Camera', 'url': SITE_URL + '/'}, 'publisher': {'@id': SITE_URL + '/#store'}}
     faq = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in a['faq']]}
     crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
