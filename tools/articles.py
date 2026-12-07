@@ -13,6 +13,161 @@
 
 ARTICLES = [
     dict(
+        slug='canon-60d-co-dang-mua-khong',
+        title='Canon 60D có đáng mua không? Có hợp người mới không?',
+        desc='Canon 60D cũ có đáng mua cho người mới? Thông số chuẩn theo Canon, điểm mạnh, điểm yếu, so sánh 60D với 600D và các lỗi hay gặp khi mua máy cũ.',
+        date='2026-12-07', ig='https://www.instagram.com/ache.canonlibrary/p/Dbng6E-kZCF/',
+        hero_kw=['canon 60d'], rel_kw=['canon 60d', 'canon 600d', 'canon 700d', '55-250mm', '50mm f/1.4'],
+        answer='<b>Canon 60D đáng mua</b> nếu bạn chủ yếu chụp ảnh và muốn một máy crop bán chuyên cầm chắc tay: cảm biến <b>18MP</b>, <b>9 điểm lấy nét đều cross-type</b>, màn trập tới <b>1/8000 giây</b>, màn hình <b>lật xoay</b>, pin khoảng <b>1100 ảnh</b>. Máy hợp người mới muốn lên từ dòng nhập môn. Nếu cần Wi-Fi, màn cảm ứng hoặc lấy nét mượt khi quay video thì nên xem 70D.',
+        body='''
+<h2>Thông số chính của Canon 60D</h2>
+<ul>
+<li><b>Ra mắt:</b> 26/8/2010.</li>
+<li><b>Cảm biến:</b> CMOS APS-C 22.3 × 14.9 mm, <b>18 MP</b>, ảnh lớn nhất 5184 × 3456. Hệ số crop 1.6x.</li>
+<li><b>Chip xử lý:</b> DIGIC 4.</li>
+<li><b>ISO:</b> 100 – 6400, mở rộng đến 12800.</li>
+<li><b>Lấy nét:</b> 9 điểm, tất cả đều cross-type.</li>
+<li><b>Tốc độ màn trập:</b> 30 giây – 1/8000 giây; đồng bộ đèn 1/250 giây.</li>
+<li><b>Chụp liên tiếp:</b> khoảng 5.3 khung/giây.</li>
+<li><b>Kính ngắm:</b> lăng kính pentaprism, độ phủ khoảng 96%.</li>
+<li><b>Màn hình:</b> 3.0 inch, khoảng 1.04 triệu điểm, lật xoay đa hướng, không cảm ứng.</li>
+<li><b>Video:</b> Full HD 1920 × 1080 (30p/25p/24p), định dạng MOV (H.264).</li>
+<li><b>Đèn flash:</b> có flash trong (GN 13 ở ISO 100) và hotshoe gắn đèn ngoài.</li>
+<li><b>Kết nối:</b> cổng mic 3.5mm, Mini HDMI, USB 2.0. Không có Wi-Fi, không có cổng tai nghe.</li>
+<li><b>Ngàm:</b> Canon EF / EF-S. Thẻ nhớ SD / SDHC / SDXC.</li>
+<li><b>Pin:</b> LP-E6, khoảng 1100 ảnh qua kính ngắm ở 23°C.</li>
+<li><b>Trọng lượng:</b> khoảng 755 g kèm pin và thẻ; kích thước 144.5 × 105.8 × 78.6 mm.</li>
+</ul>
+<h2>Canon 60D mạnh ở điểm nào?</h2>
+<ul>
+<li><b>9 điểm lấy nét đều cross-type:</b> điểm ở rìa khung cũng bắt được cả chi tiết ngang lẫn dọc, không chỉ riêng điểm giữa.</li>
+<li><b>Màn hình lật xoay:</b> chụp góc thấp, góc cao hay tự quay đều tiện.</li>
+<li><b>Màn trập 1/8000 giây:</b> chụp ngoài nắng với khẩu độ lớn dễ hơn.</li>
+<li><b>Pin trâu:</b> đi chơi cả ngày đỡ lo hết pin.</li>
+<li><b>Body cầm chắc tay</b>, hợp gắn lens zoom, lens tele.</li>
+</ul>
+<h2>Điểm yếu cần biết trước khi mua</h2>
+<ul>
+<li>Đẩy ISO cao ảnh nhiễu hạt, dải sáng tối ở mức trung bình.</li>
+<li>Lấy nét bằng màn hình (Live View) chậm. Chụp ảnh nên nhìn qua kính ngắm.</li>
+<li>Không Wi-Fi, không màn cảm ứng.</li>
+<li>Không quay 4K, không có cổng tai nghe.</li>
+<li>Vỏ nhựa, không phải hợp kim magiê.</li>
+</ul>
+<h2>Canon 60D hay 600D: chọn máy nào?</h2>
+<p>Hai máy có cùng độ phân giải 18MP, cùng chip DIGIC 4 và cùng kiểu màn hình lật xoay 3 inch. Khác nhau chủ yếu ở cách cầm và tốc độ:</p>
+<ul>
+<li><b>Lấy nét:</b> 60D có 9 điểm đều cross-type; 600D cũng 9 điểm nhưng chỉ điểm giữa là cross-type.</li>
+<li><b>Chụp liên tiếp:</b> 60D khoảng 5.3 khung/giây; 600D khoảng 3.7 khung/giây.</li>
+<li><b>Màn trập nhanh nhất:</b> 60D 1/8000 giây; 600D 1/4000 giây.</li>
+<li><b>Pin:</b> 60D dùng LP-E6, khoảng 1100 ảnh; 600D dùng LP-E8, khoảng 440 ảnh.</li>
+<li><b>Trọng lượng:</b> 60D khoảng 755 g; 600D khoảng 570 g.</li>
+</ul>
+<p>Muốn gọn nhẹ, mang đi hằng ngày → 600D. Muốn cầm chắc, chụp nhanh và pin lâu → 60D. Cùng lens, cùng ánh sáng thì ảnh hai máy không chênh nhiều.</p>
+<p>Đang phân vân lên đời cao hơn, xem thêm bài <a href="/bai-viet/canon-70d-co-dang-mua-khong">Canon 70D có đáng mua không?</a></p>
+<h2>Lỗi hay gặp khi mua 60D cũ</h2>
+<ul>
+<li>Cao su grip bong sau thời gian dài.</li>
+<li>Pin LP-E6 chai.</li>
+<li>Bụi cảm biến, màn hình trầy xước.</li>
+<li>Bánh xe xoay mòn, nút chụp mòn.</li>
+<li>Khe thẻ SD tiếp xúc kém.</li>
+<li>Flash bật lên yếu.</li>
+</ul>
+<p>Đi xem máy nhớ lật xoay màn hình hết các góc xem hình có chớp, tắt không. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ trước khi mua</a>.</p>
+<h2>Lens nên dùng với 60D</h2>
+<ul>
+<li>Canon EF 50mm f/1.8 STM: chụp chân dung, xoá phông.</li>
+<li>Canon EF-S 24mm f/2.8 STM: nhỏ gọn, chụp hằng ngày.</li>
+<li>Canon EF-S 17-55mm f/2.8 IS USM: zoom đa dụng khẩu lớn.</li>
+<li>Canon EF-S 55-250mm IS STM: chụp xa.</li>
+<li>Canon EF-S 10-18mm IS STM: chụp góc rộng.</li>
+</ul>
+<p>60D là máy crop nên góc nhìn của lens hẹp hơn trên fullframe, xem cách tính ở bài <a href="/bai-viet/lens-fullframe-gan-may-crop-nhan-tieu-cu">Lens fullframe gắn máy crop</a>.</p>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>60D là một trong những máy bán chuyên phổ biến của Canon.</li>
+<li>Màn hình lật rất tiện khi quay video, dù lấy nét khi quay không mượt như 70D.</li>
+<li>Hợp nhất với người mới muốn nâng cấp từ dòng nhập môn.</li>
+</ul>
+<p>Xem giá và tình trạng từng máy 60D ở mục <a href="/hang-con">Hàng còn</a>, hoặc nhờ A Chề chọn giúp qua trang <a href="/tu-van">tư vấn chọn máy</a>. Ghé shop ở 65/12 Trần Văn Dư, P.13, Tân Bình để cầm thử. Máy mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Canon 60D có hợp cho người mới không?', 'Có. 60D hợp người mới muốn một máy cầm chắc tay hoặc nâng cấp từ dòng nhập môn: 18MP, 9 điểm lấy nét đều cross-type, màn hình lật xoay, pin khoảng 1100 ảnh. Nếu thích máy nhẹ hơn thì xem 600D.'),
+            ('Nên mua Canon 60D hay 600D?', 'Muốn gọn nhẹ thì chọn 600D (khoảng 570 g). Muốn cầm chắc, chụp nhanh và pin lâu thì chọn 60D: khoảng 5.3 khung/giây, màn trập 1/8000 giây, pin khoảng 1100 ảnh. Cả hai đều 18MP và dùng chip DIGIC 4.'),
+            ('Canon 60D có Wi-Fi và màn hình cảm ứng không?', 'Không. 60D không có Wi-Fi và màn hình không cảm ứng, nhưng màn hình lật xoay đa hướng. Cần hai tính năng này thì nên xem 70D.'),
+        ],
+    ),
+    dict(
+        slug='lens-fullframe-gan-may-crop-nhan-tieu-cu',
+        title='Lens fullframe gắn máy crop được không? Cách nhân tiêu cự',
+        desc='Lens fullframe Canon EF gắn máy crop được không, 50mm trên crop thành bao nhiêu? Cách nhân tiêu cự 1.6x, bảng quy đổi và cách chọn lens cho máy crop.',
+        date='2026-12-07', ig='https://www.instagram.com/ache.canonlibrary/p/Dbx7CHLDNAO/',
+        hero_kw=['50mm f/1.4'], rel_kw=['50mm f/1.4', '30mm f/1.4', '17-50mm', '20-35mm', 'canon 60d'], rel_n=5,
+        answer='<b>Được.</b> Lens fullframe Canon ngàm <b>EF</b> gắn thẳng lên máy crop Canon DSLR (60D, 600D, 7D…). Tiêu cự thật của lens không đổi, nhưng góc nhìn hẹp lại, tính bằng <b>tiêu cự × 1.6</b>: lens 50mm trên máy crop Canon cho góc nhìn như khoảng <b>80mm</b> trên fullframe. Chiều ngược lại thì không: lens <b>EF-S</b> không gắn được lên máy fullframe Canon.',
+        body='''
+<h2>Vì sao 50mm trên máy crop trông như bị zoom?</h2>
+<p>Cùng là lens 50mm, gắn máy fullframe thì vừa vặn, gắn máy crop lại thấy sát vào mặt chủ thể. Lens không hề thay đổi. Cảm biến crop nhỏ hơn fullframe nên chỉ lấy <b>phần giữa</b> của hình mà lens chiếu xuống, phần rìa bị cắt đi.</p>
+<ul>
+<li>Tiêu cự thật của lens không đổi.</li>
+<li>Góc nhìn hẹp lại, tạo cảm giác như tiêu cự dài ra.</li>
+<li>Người ta gọi đó là <b>hiệu ứng nhân tiêu cự</b>, hay crop factor.</li>
+</ul>
+<h2>Cách tính tiêu cự quy đổi</h2>
+<p><b>Tiêu cự quy đổi = tiêu cự ghi trên lens × hệ số crop.</b></p>
+<ul>
+<li>Canon APS-C (60D, 70D, 600D, 700D, 7D…): <b>1.6x</b></li>
+<li>Nikon, Sony APS-C: <b>1.5x</b></li>
+<li>Máy fullframe (5D, 6D…): 1x, không cần nhân.</li>
+</ul>
+<h2>Bảng quy đổi trên máy crop Canon (1.6x)</h2>
+<ul>
+<li>20-35mm → khoảng 32-56mm</li>
+<li>24mm → khoảng 38mm</li>
+<li>30mm → khoảng 48mm</li>
+<li>35mm → khoảng 56mm</li>
+<li><b>50mm → khoảng 80mm</b></li>
+<li>85mm → khoảng 136mm</li>
+<li>70-200mm → khoảng 112-320mm</li>
+<li>75-300mm → khoảng 120-480mm</li>
+</ul>
+<h2>Lens EF-S có phải nhân 1.6 không?</h2>
+<p>Có. Số ghi trên lens luôn là tiêu cự thật, kể cả lens làm riêng cho máy crop. Ví dụ lens kit EF-S 18-55mm cho góc nhìn như khoảng 29-88mm trên fullframe. Vì vậy 50mm của lens EF và 50mm của lens EF-S gắn trên cùng một máy crop cho góc nhìn như nhau.</p>
+<h2>Lens nào gắn được máy nào?</h2>
+<ul>
+<li><b>Lens EF</b> (chấm đỏ ở ngàm): gắn được cả máy fullframe và máy crop Canon DSLR.</li>
+<li><b>Lens EF-S</b> (ô vuông trắng ở ngàm): chỉ gắn máy crop Canon.</li>
+<li><b>Lens hãng khác làm cho máy crop</b> như Sigma DC, Tamron Di II: nên dùng với máy crop, vì vùng hình của lens không phủ hết cảm biến fullframe.</li>
+</ul>
+<h2>Nhân tiêu cự lợi hay hại?</h2>
+<ul>
+<li><b>Lợi khi chụp xa:</b> lens tele trên máy crop cho khung hình chặt hơn, dễ chụp chim, thể thao, sân khấu khi chưa có lens dài.</li>
+<li><b>Bất lợi khi chụp góc rộng:</b> lens 24mm trên máy crop chỉ còn góc nhìn như khoảng 38mm, khó lấy hết khung cảnh hay phòng hẹp.</li>
+</ul>
+<h2>Chọn lens cho máy crop thế nào?</h2>
+<ul>
+<li><b>Chân dung:</b> 50mm, góc nhìn như khoảng 80mm. Chụp trong phòng nhỏ sẽ phải lùi ra xa.</li>
+<li><b>Hằng ngày, gần với góc nhìn 50mm trên fullframe:</b> lens 30mm hoặc 35mm.</li>
+<li><b>Đa dụng:</b> zoom bắt đầu từ 17mm hoặc 18mm, như 17-50mm, 18-55mm.</li>
+<li><b>Phong cảnh, kiến trúc:</b> cần lens siêu rộng cho crop như EF-S 10-18mm.</li>
+</ul>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>Không có chuyện "zoom thật", chỉ là góc nhìn thay đổi. Đừng nhầm giữa tiêu cự và góc nhìn.</li>
+<li>Crop rất lợi khi chụp tele, nhất là với người chưa có lens dài.</li>
+<li>Góc rộng là điểm yếu rõ của crop.</li>
+<li>Hiểu cách quy đổi giúp chọn lens chính xác hơn.</li>
+<li>Quan trọng là dùng đúng mục đích, không phải fullframe hay crop tốt hơn. Đọc thêm: <a href="/bai-viet/fullframe-co-giup-anh-dep-hon">Fullframe có giúp ảnh đẹp hơn không?</a></li>
+</ul>
+<p>Chưa chắc lens nào hợp máy mình, nhắn A Chề qua trang <a href="/tu-van">tư vấn</a> hoặc mang máy tới 65/12 Trần Văn Dư, P.13, Tân Bình để gắn thử. Các lens đang có nằm ở mục <a href="/hang-con?loai=Lens">Hàng còn → Lens</a>; đồ mua ở A Chề có bao test và bảo hành theo <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Lens 50mm gắn máy crop Canon thành bao nhiêu?', 'Tiêu cự thật vẫn là 50mm, nhưng góc nhìn tương đương khoảng 80mm trên fullframe, vì máy crop Canon có hệ số 1.6x (50 × 1.6 = 80).'),
+            ('Lens EF-S có gắn được máy fullframe Canon không?', 'Không. Lens EF-S chỉ gắn máy crop Canon. Lens EF thì gắn được cả máy fullframe và máy crop Canon DSLR.'),
+            ('Lens EF-S có phải nhân 1.6 không?', 'Có. Số ghi trên lens luôn là tiêu cự thật, nên lens EF-S 18-55mm trên máy crop Canon cho góc nhìn như khoảng 29-88mm trên fullframe.'),
+        ],
+    ),
+    dict(
         slug='canon-70d-co-dang-mua-khong',
         title='Canon 70D có đáng mua không? Thông số và lưu ý khi mua cũ',
         desc='Canon 70D cũ có đáng mua? Thông số chuẩn theo Canon: 20.2MP, Dual Pixel AF, 19 điểm cross-type, 7 fps, màn cảm ứng lật xoay, Wi-Fi. Lỗi hay gặp khi mua cũ.',
