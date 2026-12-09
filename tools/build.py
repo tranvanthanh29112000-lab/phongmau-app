@@ -142,6 +142,8 @@ for p in P:
     if s in seen: seen[s] += 1; s += f'-{seen[s]}'
     else: seen[s] = 1
     p['slug'] = s
+    mc = re.search(r'/(\d+)-\d+\.jpg$', p['img'] or '')
+    p['code'] = mc.group(1) if mc else ''
 
 # ---------- khung trang ----------
 ZSVG = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0068ff"/><text x="12" y="15.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.6" font-weight="700" fill="#fff">Zalo</text></svg>'
@@ -355,10 +357,34 @@ def DESCRIBE(p):
             bits = [f'dùng cho {ls[1].lower()}' if ls[1] else '', f'chống rung: {ls[2].lower()}' if ls[2] else '', f'filter {ls[5]}' if ls[5] else '', f'nặng {ls[6]}' if ls[6] else '']
             paras.append(f'{ls[0]}: ' + ', '.join(x for x in bits if x) + '.')
         art = ('lens-va-body-cai-nao-quan-trong-hon', 'Lens và body, cái nào quan trọng hơn?')
+    if p['model'] and p['model'] in SPECS:
+        sp = SPECS[p['model']]
+        paras.append(f'Điểm chính của Canon {p["model"]}: lấy nét {sp[3]}, màn hình {sp[6]}, dùng thẻ {sp[7]}, pin {sp[8]}, thân máy nặng {sp[9].lower()}.')
+        same = [q for q in P if q['model'] == p['model'] and q['kind'] == p['kind'] and q['v']]
+        if len(same) > 1:
+            lo, hi = min(q['v'] for q in same), max(q['v'] for q in same)
+            kind_txt = 'combo ' if p['kind'] == 'Combo' else 'body '
+            rng = f'giá từ {fmt(lo)} đến {fmt(hi)} tuỳ tình trạng' if lo != hi else f'cùng giá {fmt(lo)}'
+            paras.append(f'Hiện shop có {len(same)} chiếc {kind_txt}Canon {p["model"]}, {rng}. Chiếc này giá {p["price"]}; so ảnh và tình trạng từng chiếc ở trang Hàng còn để chọn chiếc hợp túi tiền.')
     paras.append(f'Tình trạng: {p["cond"]}. Ảnh trong trang là ảnh chụp chiếc này tại shop A Chề Camera (65/12 Trần Văn Dư, Tân Bình).')
+    if p.get('code'):
+        paras.append(f'Mã hàng: {p["code"]}. Nhắn mã này qua Zalo 033.992.0370 để A Chề kiểm tra đúng chiếc này còn hay đã bán.')
     paras.append('Bao test 3 ngày kể từ ngày nhận, hết bao test được bảo hành thêm 1 tháng. Ship COD toàn quốc, cọc trước 500.000đ.')
+    MODEL_ART = {'700D': ('canon-700d-cu-gia-bao-nhieu-co-dang-mua', 'Canon 700D cũ giá bao nhiêu, còn đáng mua không?'),
+                 '60D': ('canon-60d-co-dang-mua-khong', 'Canon 60D có đáng mua không?'),
+                 '70D': ('canon-70d-co-dang-mua-khong', 'Canon 70D có đáng mua không?')}
+    if p['model'] in MODEL_ART: art = MODEL_ART[p['model']]
+    elif p['model'] and not art: art = ('canon-d-map-cac-dong-may-anh-canon-dslr', 'Canon D Map: các dòng máy ảnh Canon DSLR')
     if not art: art = ('can-test-gi-khi-mua-may-anh-cu', 'Cách test máy ảnh cũ trước khi mua')
     return paras, art
+
+def ptitle(p):
+    short = (p['cond'] or '').split(',')[0].strip()
+    base = f'{p["name"]} cũ'
+    t = f'{base}, {short.lower()} · {p["price"]}' if short and len(f'{base}, {short} · {p["price"]}') <= 44 else f'{base} · {p["price"]}'
+    if sum(1 for q in P if q['name'] == p['name'] and q['cond'] == p['cond']) > 1 and p.get('code'):
+        t += f' · mã {p["code"]}'
+    return t + ' · A Chề Camera'
 
 # ---------- Từng sản phẩm ----------
 for p in P:
@@ -377,7 +403,7 @@ for p in P:
     note = f'<p class="box" style="margin:12px 0 0;font-size:14px">{E(p["note"])}</p>' if p['note'] else ''
     dparas, dart = DESCRIBE(p)
     dhtml = '<section class="sec art"><h2 style="margin:0 0 8px">Giới thiệu</h2>' + ''.join(f'<p>{E(x)}</p>' for x in dparas) + f'<p>Đọc thêm: <a href="/bai-viet/{dart[0]}">{E(dart[1])}</a></p>' + ('' if dart[0] == 'can-test-gi-khi-mua-may-anh-cu' else '<p>Trước khi mua đồ cũ: <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ</a></p>') + '</section>'
-    rel = [q for q in P if q['kind'] == p['kind'] and q is not p][:4]
+    rel = ([q for q in P if q['model'] and q['model'] == p['model'] and q is not p] + [q for q in P if q['kind'] == p['kind'] and q is not p and not (q['model'] and q['model'] == p['model'])])[:4]
     body = f'''
 <div class="pad"><a class="back" href="/hang-con">‹ Quay lại hàng còn</a></div>
 <section class="pad">
@@ -399,7 +425,7 @@ for p in P:
 <section class="sec" style="padding-bottom:20px"><div class="row"><h2>Món tương tự</h2><a href="/hang-con">Tất cả</a></div><div class="grid">{''.join(card(q) for q in rel)}</div></section>
 '''
     purl = f"{SITE_URL}/san-pham/{p['slug']}"
-    pdesc = f'{p["name"]}, {p["cond"]}, giá {p["price"]}. Ảnh thật tại shop A Chề Camera, bao test 3 ngày, ship COD toàn quốc.'
+    pdesc = f'{p["name"]} cũ, {p["cond"]}, giá {p["price"]}' + (f', mã {p["code"]}' if p.get('code') else '') + '. Ảnh thật tại shop A Chề Camera Tân Bình, bao test 3 ngày, ship COD toàn quốc.'
     prod = {'@type': 'Product', '@id': purl + '#product', 'name': p['name'], 'url': purl, 'sku': p['slug'],
             'image': [ABS(IMG(i, 1200)) for i in imgs[:3]], 'description': ' '.join(dparas), 'category': p['kind'],
             'offers': {'@type': 'Offer', 'url': purl, 'price': p['v'], 'priceCurrency': 'VND',
@@ -410,7 +436,7 @@ for p in P:
         {'@type': 'ListItem', 'position': 1, 'name': 'Trang chủ', 'item': SITE_URL + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Hàng còn', 'item': SITE_URL + '/hang-con'},
         {'@type': 'ListItem', 'position': 3, 'name': p['name'], 'item': purl}]}
-    write(f'/san-pham/{p["slug"]}', page(f'{p["name"]} · {p["price"]} · A Chề Camera', pdesc, '/hang-con', 'Hàng còn', body,
+    write(f'/san-pham/{p["slug"]}', page(ptitle(p), pdesc, '/hang-con', 'Hàng còn', body,
           extra_head=LD(prod, crumbs, STORE), ogimg=ABS(IMG(p['img'], 1200))))
 
 # ---------- Bài viết (SEO) ----------
@@ -426,6 +452,16 @@ def _match(kws, n):
     return out
 def _vndate(d):
     y, m, dd = d.split('-'); return f'{int(dd)}/{int(m)}/{y}'
+def _gia(m):
+    model, kind = m.group(1), ('Combo' if m.group(2) == 'COMBO' else 'Máy')
+    vs = [q['v'] for q in P if q['model'] == model and q['kind'] == kind and q['v']]
+    if not vs: return 'đang tạm hết hàng, nhắn Zalo để A Chề báo khi có máy'
+    lo, hi = min(vs), max(vs)
+    return (f'từ {fmt(lo)} đến {fmt(hi)}' if lo != hi else f'{fmt(lo)}') + f' ({len(vs)} chiếc đang có)'
+def _fill(t):
+    return re.sub(r'\{\{GIA:([^:}]+):(BODY|COMBO)\}\}', _gia, t)
+for a in ARTICLES:
+    a['answer'] = _fill(a['answer']); a['body'] = _fill(a['body']); a['faq'] = [(_fill(q), _fill(x)) for q, x in a['faq']]
 for a in ARTICLES:
     aurl = f"{SITE_URL}/bai-viet/{a['slug']}"
     hero = _match(a['hero_kw'], 1)
@@ -646,3 +682,16 @@ json.dump([dict(slug=p['slug'], name=p['name'], kind=p['kind'], cond=p['cond'], 
 print(f'Đã dựng {len(P)} sản phẩm:', counts)
 print('Body không có thông số:', sorted({p['name'] for p in P if p['kind'] in ('Máy', 'Combo') and not p['model']}))
 json.dump(EDGE, open(EDGE_FILE, 'w'), ensure_ascii=False, indent=0)
+
+# ---------- Dọn trang sản phẩm đã bán: xoá thư mục cũ, chuyển hướng về /hang-con ----------
+import shutil as _sh
+_live = {p['slug'] for p in P}
+_vj = json.load(open(T('vercel.json')))
+_red = _vj.setdefault('redirects', [])
+_have = {r['source'] for r in _red}
+for _d in sorted(os.listdir(T('san-pham'))):
+    if _d not in _live and os.path.isdir(T('san-pham', _d)):
+        _sh.rmtree(T('san-pham', _d))
+        if f'/san-pham/{_d}' not in _have:
+            _red.append({'source': f'/san-pham/{_d}', 'destination': '/hang-con', 'permanent': False})
+json.dump(_vj, open(T('vercel.json'), 'w'), ensure_ascii=False, indent=2)

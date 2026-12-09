@@ -13,6 +13,59 @@
 
 ARTICLES = [
     dict(
+        slug='canon-700d-cu-gia-bao-nhieu-co-dang-mua',
+        title='Canon 700D cũ giá bao nhiêu, còn đáng mua không?',
+        desc='Canon 700D cũ giá bao nhiêu năm 2026? Thông số theo Canon, khác gì 600D, 650D, lỗi hay gặp khi mua cũ và có nên mua 700D cho người mới. Giá thật tại A Chề.',
+        date='2026-12-09',
+        hero_kw=['canon 700d'], rel_kw=['canon 700d', 'canon 600d', '50f1.8', '55-250'],
+        answer='<b>Canon 700D</b> cũ tại A Chề Camera hiện có giá <b>{{GIA:700D:BODY}}</b> cho body, tuỳ tình trạng. 700D ra mắt năm 2013, cảm biến <b>APS-C 18MP</b>, <b>9 điểm lấy nét cross-type</b>, <b>màn hình cảm ứng xoay lật</b> và quay <b>Full HD</b>. Vẫn đáng mua cho người mới học chụp, chụp du lịch và quay vlog nhẹ nhờ màn cảm ứng xoay lật.',
+        body='''
+<h2>Canon 700D cũ giá bao nhiêu?</h2>
+<p>Giá body Canon 700D đang có tại A Chề: <b>{{GIA:700D:BODY}}</b>. Máy giá cao hơn thường là máy đẹp hơn, màn hình sáng hơn. Mỗi chiếc đều có ảnh thật và ghi rõ tình trạng ở trang <a href="/hang-con">Hàng còn</a>.</p>
+<p>Canon đã ra đời kế nhiệm 750D vào năm 2015, nên 700D trên thị trường giờ chủ yếu là máy cũ. Thấy rao "700D mới" thì nên hỏi kỹ là máy tồn kho hay máy đã qua sử dụng.</p>
+<h2>Thông số chính của Canon 700D</h2>
+<ul>
+<li><b>Ra mắt:</b> năm 2013. Tên khác: Rebel T5i (Mỹ), Kiss X7i (Nhật).</li>
+<li><b>Cảm biến:</b> CMOS APS-C 18MP, hệ số crop 1.6x.</li>
+<li><b>Chip xử lý:</b> DIGIC 5.</li>
+<li><b>ISO:</b> 100 – 12800, mở rộng 25600.</li>
+<li><b>Lấy nét qua kính ngắm:</b> 9 điểm, tất cả đều cross-type.</li>
+<li><b>Lấy nét khi dùng màn hình và quay phim:</b> Hybrid CMOS AF.</li>
+<li><b>Chụp liên tiếp:</b> khoảng 5 ảnh/giây. Tốc độ màn trập nhanh nhất 1/4000 giây.</li>
+<li><b>Màn hình:</b> 3 inch, khoảng 1,04 triệu điểm, cảm ứng, xoay lật.</li>
+<li><b>Quay phim:</b> Full HD 1080p 30/25/24 hình/giây, có cổng mic 3.5mm.</li>
+<li><b>Thẻ nhớ:</b> SD. <b>Pin:</b> LP-E8. <b>Trọng lượng:</b> khoảng 580 g kèm pin và thẻ.</li>
+<li><b>Không có Wi-Fi.</b></li>
+</ul>
+<h2>700D khác 600D và 650D thế nào?</h2>
+<ul>
+<li><b>So với 600D:</b> 700D có màn hình <b>cảm ứng</b> (600D không cảm ứng), cả 9 điểm lấy nét đều cross-type, chụp nhanh hơn (5 ảnh/giây so với 3,7), chip DIGIC 5 mới hơn và có lấy nét Hybrid CMOS AF khi quay phim.</li>
+<li><b>So với 650D:</b> hai máy gần như giống nhau về cảm biến, lấy nét và màn hình. Chọn máy nào đẹp hơn, giá tốt hơn là được.</li>
+<li><b>So với 60D, 70D (dòng 2 số):</b> dòng 2 số cầm chắc tay hơn, có màn hình phụ trên đỉnh máy, dùng pin LP-E6. 700D nhỏ nhẹ hơn, dễ mang theo. Xem thêm <a href="/bai-viet/canon-60d-co-dang-mua-khong">Canon 60D có đáng mua không</a> và <a href="/bai-viet/canon-70d-co-dang-mua-khong">Canon 70D có đáng mua không</a>.</li>
+</ul>
+<h2>Lỗi hay gặp khi mua 700D cũ</h2>
+<p>Theo các máy 700D về shop A Chề, hai lỗi hay gặp nhất là:</p>
+<ul>
+<li><b>Màn hình tối:</b> màn hiển thị tối hơn bình thường. Chụp vẫn được, ảnh không bị ảnh hưởng, nhưng xem ảnh ngoài nắng khó hơn.</li>
+<li><b>Mất cao su bên hông máy:</b> miếng cao su ở hông máy bị bong hoặc mất. Lỗi này chủ yếu là ngoại hình, không ảnh hưởng chất lượng ảnh.</li>
+</ul>
+<p>Khi xem máy nên thử thêm cảm ứng màn hình, bản lề xoay lật, cổng mic, lấy nét khi quay phim. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ trước khi mua</a>.</p>
+<h2>Có nên mua Canon 700D không?</h2>
+<ul>
+<li><b>Nên mua</b> nếu bạn mới học chụp, muốn máy nhẹ để đi chơi, du lịch, hoặc cần màn cảm ứng xoay lật để tự quay.</li>
+<li><b>Cân nhắc máy khác</b> nếu bạn cần chụp thể thao nhanh (xem 7D, 80D) hoặc muốn ảnh thiếu sáng đẹp hơn, xoá phông mạnh hơn (xem máy fullframe như 6D).</li>
+</ul>
+<p>Lens nên đi kèm: Canon EF 50mm f/1.8 để chụp chân dung xoá phông, EF-S 55-250mm để chụp xa. Lens motor STM lấy nét êm, hợp quay video trên 700D.</p>
+<p>Xem các máy <a href="/hang-con">700D đang có tại A Chề</a>, hoặc <a href="/tu-van">nhờ A Chề chọn máy</a>. Ghé shop ở 65/12 Trần Văn Dư, P.13, Tân Bình để cầm thử. Máy mua ở A Chề được bao test 3 ngày, bảo hành thêm 1 tháng, ship COD toàn quốc. Xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Canon 700D cũ giá bao nhiêu?', 'Tại A Chề Camera, body Canon 700D cũ hiện có giá {{GIA:700D:BODY}}, tuỳ tình trạng từng chiếc.'),
+            ('Canon 700D có Wi-Fi không?', 'Không. Canon 700D không có Wi-Fi.'),
+            ('Canon 700D khác 600D thế nào?', '700D có màn hình cảm ứng, 9 điểm lấy nét đều cross-type, chụp khoảng 5 ảnh/giây, chip DIGIC 5 và Hybrid CMOS AF. 600D không có màn cảm ứng và chụp khoảng 3,7 ảnh/giây.'),
+            ('Canon 700D cũ hay bị lỗi gì?', 'Theo các máy 700D về shop A Chề, lỗi hay gặp là màn hình tối và mất cao su bên hông máy. Cả hai không ảnh hưởng chất lượng ảnh chụp.'),
+        ],
+    ),
+    dict(
         slug='canon-60d-co-dang-mua-khong',
         title='Canon 60D có đáng mua không? Có hợp người mới không?',
         desc='Canon 60D cũ có đáng mua cho người mới? Thông số chuẩn theo Canon, điểm mạnh, điểm yếu, so sánh 60D với 600D và các lỗi hay gặp khi mua máy cũ.',
@@ -413,11 +466,20 @@ ARTICLES = [
     dict(
         slug='can-test-gi-khi-mua-may-anh-cu',
         title='Cách test máy ảnh cũ trước khi mua',
-        desc='Cách test máy ảnh cũ DSLR từng bước: ngoại hình, cảm biến, lens, lấy nét, màn hình, pin, thẻ nhớ, nút bấm, shutter count. Kinh nghiệm từ A Chề Camera.',
-        date='2026-11-27', updated='2026-12-05', ig='https://www.instagram.com/ache.canonlibrary/p/DV8lB0yjsIL/',
+        desc='Cách test, check máy ảnh cũ trước khi mua: checklist nhanh 5 phút và từng bước test cảm biến, lens, lấy nét, màn hình, pin, shutter count. Từ A Chề Camera.',
+        date='2026-11-27', updated='2026-12-09', ig='https://www.instagram.com/ache.canonlibrary/p/DV8lB0yjsIL/',
         hero_kw=['5d mark iii', '6d', '5d mark ii'], rel_kw=['6d', '5d mark ii', '60d', '70d', '80d', '7d', '600d', '50f1.8'], rel_n=6,
         answer='Test máy ảnh cũ gồm 2 phần: <b>nhìn ngoại quan</b> (thân máy, cảm biến, lens, màn hình, pin) và <b>chụp thử</b> (lấy nét, nhiều mức ISO, nút bấm, flash, thẻ nhớ). Theo A Chề, <b>cảm biến và khả năng lấy nét</b> là hai bước quan trọng nhất.',
         body='''
+<h2>Check nhanh máy ảnh cũ trong 5 phút</h2>
+<p>Không có nhiều thời gian thì làm đủ 5 bước này trước, rồi mới test kỹ theo các mục bên dưới:</p>
+<ol>
+<li><b>Bật máy, nhìn tổng thể:</b> máy lên nguồn bình thường, không báo lỗi, thân máy không móp nứt.</li>
+<li><b>Test cảm biến:</b> chỉnh khẩu f/16 đến f/22, chụp tường trắng, phóng to ảnh tìm chấm đen hoặc vệt.</li>
+<li><b>Test lấy nét:</b> lấy nét gần và xa vài lần, phóng to ảnh xem nét đúng chỗ.</li>
+<li><b>Bấm hết nút, xoay hết vòng:</b> nút nào sượng, không ăn là dấu hiệu máy dùng nhiều.</li>
+<li><b>Xem màn hình và thẻ nhớ:</b> chụp vài tấm, xem lại ảnh trên màn, kiểm tra màn có tối, ám màu không.</li>
+</ol>
 <h2>Đi xem máy cũ nên mang theo gì?</h2>
 <ul>
 <li>Thẻ nhớ đúng loại máy dùng (SD hoặc CF tuỳ đời máy).</li>
@@ -473,6 +535,7 @@ ARTICLES = [
 <p>Mỗi máy ở A Chề Camera đều được chụp ảnh thật và test trước khi đăng. Bạn được <b>bao test 3 ngày</b> kể từ ngày nhận, hết 3 ngày còn <b>bảo hành thêm 1 tháng</b>. Ở xa thì ship COD toàn quốc, mở hàng kiểm tra với shipper. Xem <a href="/chinh-sach">chính sách mua hàng</a>, <a href="/hang-con">máy ảnh đang còn tại shop</a> hoặc <a href="/tu-van">nhờ A Chề chọn máy</a>.</p>
 ''',
         faq=[
+            ('Check nhanh máy ảnh cũ trong 5 phút thế nào?', 'Bật máy xem tổng thể, test cảm biến bằng cách chụp tường trắng ở khẩu f/16 đến f/22, test lấy nét gần và xa, bấm hết nút và xoay hết vòng, rồi chụp vài tấm xem lại trên màn hình.'),
             ('Cách test máy ảnh cũ gồm những bước nào?', 'Xem ngoại hình, test cảm biến, test lens, test lấy nét, kiểm tra màn hình, pin, thẻ nhớ, nút bấm, flash và xem shutter count để tham khảo.'),
             ('Làm sao biết cảm biến máy ảnh có bụi?', 'Chỉnh khẩu nhỏ khoảng f/16 đến f/22, chụp mảng tường trắng hoặc trời sáng đều rồi phóng to ảnh tìm chấm đen, vệt.'),
             ('Shutter count thấp có chắc là máy ít dùng không?', 'Không chắc. Shutter count chỉ để tham khảo vì màn trập có thể đã được thay mới.'),
