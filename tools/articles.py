@@ -13,6 +13,178 @@
 
 ARTICLES = [
     dict(
+        slug='canon-5d-mark-ii-cu-co-dang-mua',
+        title='Canon 5D Mark II cũ có đáng mua không?',
+        desc='Canon 5D Mark II cũ có đáng mua năm 2026? Thông số chuẩn theo Canon, điểm mạnh yếu, so với 6D và 5D Mark III, lỗi hay gặp khi mua cũ. Giá thật tại A Chề.',
+        date='2026-12-10', ig='https://www.instagram.com/ache.canonlibrary/p/DZl1DH5oK5p/',
+        hero_kw=['canon 5d mark ii'], rel_kw=['canon 5d mark ii', 'canon 6d', 'canon 5d mark iii', '50mm f/1.4', '28-105mm'],
+        answer='<b>Canon 5D Mark II</b> vẫn đáng mua nếu bạn muốn lên <b>máy fullframe</b> với chi phí thấp: cảm biến <b>Full Frame 21,1MP</b>, màn trập tới <b>1/8000 giây</b>, quay <b>Full HD</b>, dùng pin LP-E6. Đổi lại máy chỉ có <b>9 điểm lấy nét</b> (thêm 6 điểm hỗ trợ ẩn) và chụp liên tiếp khoảng <b>3,9 ảnh/giây</b>, hợp chụp chân dung, phong cảnh, sản phẩm hơn là thể thao. Giá body tại A Chề hiện <b>{{GIA:5D Mark II:BODY}}</b>.',
+        body='''
+<h2>Canon 5D Mark II cũ giá bao nhiêu?</h2>
+<p>Body Canon 5D Mark II đang có tại A Chề: <b>{{GIA:5D Mark II:BODY}}</b>. Chênh giá chủ yếu do ngoại hình và màn hình. Mỗi máy đều có ảnh thật và ghi rõ tình trạng ở trang <a href="/hang-con">Hàng còn</a>.</p>
+<h2>Thông số chính của Canon 5D Mark II</h2>
+<ul>
+<li><b>Ra mắt:</b> tháng 9/2008.</li>
+<li><b>Cảm biến:</b> CMOS Full Frame khoảng 36 × 24 mm, <b>21,1 MP</b>, ảnh lớn nhất 5616 × 3744. Hệ số crop 1.0x.</li>
+<li><b>Chip xử lý:</b> DIGIC 4.</li>
+<li><b>ISO:</b> 100 – 6400, mở rộng 50, 12800 và 25600.</li>
+<li><b>Lấy nét:</b> 9 điểm, thêm 6 điểm hỗ trợ (ẩn).</li>
+<li><b>Tốc độ màn trập:</b> 30 giây – 1/8000 giây; đồng bộ đèn 1/200 giây.</li>
+<li><b>Chụp liên tiếp:</b> khoảng 3,9 ảnh/giây.</li>
+<li><b>Màn hình:</b> 3 inch, khoảng 920.000 điểm, cố định, không cảm ứng.</li>
+<li><b>Video:</b> Full HD 1920 × 1080, định dạng MOV (H.264), có cổng mic 3.5mm.</li>
+<li><b>Đèn flash:</b> không có flash trong, gắn đèn ngoài qua hotshoe.</li>
+<li><b>Ngàm:</b> Canon EF (không gắn được lens EF-S). <b>Thẻ nhớ:</b> CF.</li>
+<li><b>Pin:</b> LP-E6, khoảng 850 ảnh qua kính ngắm ở 23°C.</li>
+<li><b>Trọng lượng:</b> khoảng 810 g (chỉ thân máy); kích thước 152 × 113,5 × 75 mm.</li>
+<li><b>Không có Wi-Fi.</b></li>
+</ul>
+<h2>5D Mark II mạnh ở điểm nào?</h2>
+<ul>
+<li><b>Cảm biến fullframe giá mềm:</b> cùng tiêu cự, cùng khẩu độ thì xoá phông mạnh hơn máy crop, góc rộng đúng như số ghi trên lens.</li>
+<li><b>21,1MP:</b> đủ chi tiết để in lớn hoặc crop lại ảnh.</li>
+<li><b>Màn trập 1/8000 giây:</b> mở khẩu lớn ngoài nắng vẫn dễ chụp.</li>
+<li><b>Pin LP-E6:</b> dùng chung pin với 60D, 70D, 7D, 6D, 5D Mark III.</li>
+<li><b>Có cổng mic</b> và quay Full HD, quay video phỏng vấn, sự kiện đơn giản được.</li>
+</ul>
+<h2>Điểm yếu cần biết trước khi mua</h2>
+<ul>
+<li>Chỉ 9 điểm lấy nét, điểm giữa bắt nét tốt nhất; chụp chủ thể chạy nhanh khó theo.</li>
+<li>Chụp liên tiếp khoảng 3,9 ảnh/giây, chậm cho thể thao, chim bay.</li>
+<li>Dùng thẻ CF, phải mua thêm thẻ và đầu đọc nếu đang chỉ có thẻ SD.</li>
+<li>Màn hình cố định, không lật, không cảm ứng; không Wi-Fi.</li>
+<li>Không có flash trong.</li>
+<li>Chỉ gắn lens EF. Lens EF-S của máy crop không gắn được.</li>
+</ul>
+<h2>5D Mark II, 6D hay 5D Mark III?</h2>
+<ul>
+<li><b>5D Mark II:</b> rẻ nhất trong ba máy để có ảnh fullframe. Hợp chụp chậm rãi: chân dung, phong cảnh, sản phẩm.</li>
+<li><b>6D:</b> nhỏ nhẹ hơn, dùng thẻ SD, có Wi-Fi, chụp thiếu sáng tốt hơn. Đáng cân nhắc nếu chụp đêm, chụp tiệc nhiều.</li>
+<li><b>5D Mark III:</b> hệ thống lấy nét 61 điểm và chụp nhanh hơn rõ rệt, hợp chụp sự kiện, cưới hỏi, chủ thể chuyển động.</li>
+</ul>
+<p>Cả ba đều đang có ở <a href="/hang-con">Hàng còn</a>. Chưa chắc có cần fullframe không, đọc thêm <a href="/bai-viet/fullframe-co-giup-anh-dep-hon">Fullframe có giúp ảnh đẹp hơn không?</a></p>
+<h2>Lỗi hay gặp khi mua 5D Mark II cũ</h2>
+<ul>
+<li>Màn trập mòn sau thời gian dài sử dụng.</li>
+<li>Khe thẻ CF tiếp xúc kém.</li>
+<li>Cao su grip bong.</li>
+<li>Pin LP-E6 chai.</li>
+<li>Bụi cảm biến.</li>
+<li>Nút joystick mòn.</li>
+<li>Màn hình LCD xuống màu.</li>
+<li>Cổng HDMI lỏng.</li>
+</ul>
+<p>Khi xem máy nên cắm thẻ CF chụp thử nhiều tấm, chụp khẩu nhỏ (f/16) lên nền trời để soi bụi cảm biến, bấm joystick đủ các hướng. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ trước khi mua</a>.</p>
+<h2>Lens nên dùng với 5D Mark II</h2>
+<ul>
+<li>Canon EF 50mm f/1.8 hoặc 50mm f/1.4: chân dung, xoá phông, giá dễ chịu.</li>
+<li>Canon EF 85mm f/1.8: chân dung chuyên dụng.</li>
+<li>Canon EF 35mm f/2: chụp đời thường, du lịch.</li>
+<li>Canon EF 24-70mm f/2.8L: zoom đa dụng chuyên nghiệp.</li>
+<li>Canon EF 70-200mm f/2.8L: chụp xa, sân khấu, chân dung nén hậu cảnh.</li>
+</ul>
+<p>Muốn tiết kiệm có thể bắt đầu với lens zoom EF đời cũ như 28-105mm, 28-80mm rồi lên lens fix sau.</p>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>5D Mark II là cách rẻ để làm quen ảnh fullframe với ngàm EF.</li>
+<li>Hợp người chụp chân dung, phong cảnh, sản phẩm, chụp chậm và chắc.</li>
+<li>Cần lấy nét nhanh, chụp liên tiếp nhiều thì nên nâng ngân sách lên 6D hoặc 5D Mark III.</li>
+</ul>
+<p>Nhờ A Chề chọn máy theo nhu cầu ở trang <a href="/tu-van">tư vấn chọn máy</a>, hoặc ghé 65/12 Trần Văn Dư, P.13, Tân Bình để cầm thử. Máy mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, ship COD toàn quốc. Xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Canon 5D Mark II có phải máy fullframe không?', 'Có. 5D Mark II dùng cảm biến CMOS Full Frame khoảng 36 × 24 mm, 21,1MP, hệ số crop 1.0x. Máy dùng ngàm EF nên không gắn được lens EF-S.'),
+            ('Canon 5D Mark II có hợp chụp thể thao không?', 'Không hợp lắm. Máy có 9 điểm lấy nét (thêm 6 điểm hỗ trợ ẩn) và chụp liên tiếp khoảng 3,9 ảnh/giây. Máy hợp chụp chân dung, phong cảnh, sản phẩm hơn; chụp chuyển động nên xem 5D Mark III hoặc 7D.'),
+            ('Canon 5D Mark II dùng thẻ nhớ và pin gì?', 'Máy dùng thẻ CF và pin LP-E6, khoảng 850 ảnh mỗi lần sạc khi chụp qua kính ngắm ở 23°C. Pin LP-E6 dùng chung với 60D, 70D, 7D, 6D và 5D Mark III.'),
+        ],
+    ),
+    dict(
+        slug='canon-7d-cu-co-dang-mua-khong',
+        title='Canon 7D cũ có đáng mua không? Lưu ý khi mua',
+        desc='Canon 7D cũ có đáng mua năm 2026? Thông số theo Canon: 18MP, 19 điểm cross-type, 8 ảnh/giây. So với 60D, 50D, lỗi hay gặp khi mua cũ và giá thật tại A Chề.',
+        date='2026-12-10', ig='https://www.instagram.com/ache.canonlibrary/p/DWggIHfjw2d/',
+        hero_kw=['canon 7d'], rel_kw=['canon 7d', 'canon 60d', 'canon 50d', '55-250mm', '75-300mm'],
+        answer='<b>Canon 7D</b> cũ đáng mua nếu bạn cần máy crop chụp <b>nhanh</b> với giá thấp: <b>19 điểm lấy nét đều cross-type</b>, chụp liên tiếp <b>8 ảnh/giây</b>, kính ngắm phủ khoảng <b>100%</b>, màn trập tới <b>1/8000 giây</b>, cảm biến <b>APS-C 18MP</b>. Hợp chụp thể thao, chim, trẻ con chạy nhảy. Giá body tại A Chề hiện <b>{{GIA:7D:BODY}}</b>.',
+        body='''
+<h2>Canon 7D cũ giá bao nhiêu?</h2>
+<p>Body Canon 7D đang có tại A Chề: <b>{{GIA:7D:BODY}}</b>. Máy giá thấp hơn thường có lỗi ngoại hình (màn ố, mất cao su), ghi rõ ở trang <a href="/hang-con">Hàng còn</a>.</p>
+<h2>Thông số chính của Canon 7D</h2>
+<ul>
+<li><b>Ra mắt:</b> tháng 9/2009.</li>
+<li><b>Cảm biến:</b> CMOS APS-C 22,3 × 14,9 mm, <b>18 MP</b>, ảnh lớn nhất 5184 × 3456. Hệ số crop 1.6x.</li>
+<li><b>Chip xử lý:</b> Dual DIGIC 4 (hai chip).</li>
+<li><b>ISO:</b> 100 – 6400, mở rộng 12800.</li>
+<li><b>Lấy nét:</b> 19 điểm, tất cả đều cross-type.</li>
+<li><b>Tốc độ màn trập:</b> 30 giây – 1/8000 giây; đồng bộ đèn 1/250 giây.</li>
+<li><b>Chụp liên tiếp:</b> tối đa khoảng 8 ảnh/giây.</li>
+<li><b>Kính ngắm:</b> độ phủ khoảng 100%.</li>
+<li><b>Màn hình:</b> 3 inch, khoảng 920.000 điểm, cố định, không cảm ứng.</li>
+<li><b>Video:</b> Full HD 1920 × 1080 (30p/25p/24p), HD 720p 60p/50p, có cổng mic 3.5mm.</li>
+<li><b>Đèn flash:</b> có flash trong (GN 12 ở ISO 100) và hotshoe.</li>
+<li><b>Ngàm:</b> Canon EF / EF-S. <b>Thẻ nhớ:</b> CF.</li>
+<li><b>Pin:</b> LP-E6, khoảng 800 ảnh qua kính ngắm ở 23°C.</li>
+<li><b>Trọng lượng:</b> khoảng 820 g (chỉ thân máy); kích thước 148,2 × 110,7 × 73,5 mm.</li>
+<li><b>Không có Wi-Fi.</b></li>
+</ul>
+<h2>Canon 7D mạnh ở điểm nào?</h2>
+<ul>
+<li><b>Lấy nét 19 điểm cross-type:</b> nhiều điểm hơn hẳn dòng 2 số đời cùng thời, bám chủ thể di chuyển tốt hơn.</li>
+<li><b>8 ảnh/giây:</b> bắt khoảnh khắc thể thao, chim bay, trẻ con chạy nhảy.</li>
+<li><b>Kính ngắm phủ khoảng 100%:</b> nhìn thấy gì thì ảnh ra đúng khung đó.</li>
+<li><b>Thân hợp kim magiê</b>, cầm đầm tay, hợp gắn lens tele.</li>
+<li><b>Quay Full HD 24/25/30p</b> và có cổng mic.</li>
+</ul>
+<h2>Điểm yếu cần biết trước khi mua</h2>
+<ul>
+<li>Ảnh ISO cao nhiễu hạt như các máy crop 18MP cùng đời.</li>
+<li>Màn hình cố định, không cảm ứng; không Wi-Fi.</li>
+<li>Dùng thẻ CF, không dùng thẻ SD.</li>
+<li>Khá nặng so với máy nhập môn như 600D, 700D.</li>
+<li>Lấy nét khi quay video không mượt như 70D, 80D.</li>
+</ul>
+<h2>Canon 7D, 60D hay 50D?</h2>
+<ul>
+<li><b>7D:</b> 19 điểm cross-type, 8 ảnh/giây, kính ngắm khoảng 100%, thân magiê. Chọn khi chụp chuyển động nhiều.</li>
+<li><b>60D:</b> 9 điểm cross-type, khoảng 5,3 ảnh/giây, màn hình lật xoay, dùng thẻ SD. Chọn khi cần màn lật để quay, chụp góc khó. Xem <a href="/bai-viet/canon-60d-co-dang-mua-khong">Canon 60D có đáng mua không</a>.</li>
+<li><b>50D:</b> rẻ hơn, cũng dùng thẻ CF và pin khác (BP-511A). Hợp ngân sách thấp, chụp ảnh tĩnh là chính.</li>
+</ul>
+<p>Vị trí của 7D trong các dòng Canon xem ở bài <a href="/bai-viet/canon-d-map-cac-dong-may-anh-canon-dslr">Canon D Map</a>.</p>
+<h2>Lỗi hay gặp khi mua 7D cũ</h2>
+<ul>
+<li>Màn trập mòn sau thời gian dài (máy hay được dùng chụp liên tiếp).</li>
+<li>Khe thẻ CF tiếp xúc kém.</li>
+<li>Cao su grip bong.</li>
+<li>Pin LP-E6 chai.</li>
+<li>Nút joystick mòn.</li>
+<li>Bụi cảm biến.</li>
+<li>Flash bật lên yếu.</li>
+<li>Màn hình LCD xuống màu.</li>
+</ul>
+<p>Đi xem máy nhớ chụp liên tiếp một loạt dài, bấm joystick đủ hướng, bật flash vài lần. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ trước khi mua</a>.</p>
+<h2>Lens nên dùng với 7D</h2>
+<ul>
+<li>Canon EF-S 17-55mm f/2.8 IS: zoom đa dụng khẩu lớn.</li>
+<li>Canon EF 50mm f/1.8: chân dung, xoá phông.</li>
+<li>Canon EF 85mm f/1.8: chân dung, sân khấu.</li>
+<li>Canon EF 70-200mm: thể thao, chụp xa.</li>
+<li>Ngân sách thấp: EF-S 55-250mm IS hoặc EF 75-300mm để tập chụp xa.</li>
+</ul>
+<p>7D là máy crop nên lens 50mm cho góc nhìn như khoảng 80mm trên fullframe, xem bài <a href="/bai-viet/lens-fullframe-gan-may-crop-nhan-tieu-cu">Lens fullframe gắn máy crop</a>.</p>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>7D là máy crop cao cấp của Canon đời 2009, giờ giá cũ rất mềm so với khả năng chụp nhanh.</li>
+<li>Hợp người chụp thể thao, chim, đá banh, trẻ con, hoặc muốn máy cầm chắc tay.</li>
+<li>Cần màn lật, Wi-Fi thì nên xem 70D hoặc 80D.</li>
+</ul>
+<p>Nhờ A Chề chọn máy theo nhu cầu ở trang <a href="/tu-van">tư vấn chọn máy</a>, hoặc ghé 65/12 Trần Văn Dư, P.13, Tân Bình để cầm thử. Máy mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, ship COD toàn quốc. Xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Canon 7D có hợp chụp thể thao không?', 'Có. 7D có 19 điểm lấy nét đều cross-type, chụp liên tiếp tối đa khoảng 8 ảnh/giây và màn trập tới 1/8000 giây, hợp chụp thể thao, chim, trẻ con chạy nhảy.'),
+            ('Nên mua Canon 7D hay 60D?', 'Chụp chuyển động nhiều thì chọn 7D (19 điểm cross-type, 8 ảnh/giây, kính ngắm khoảng 100%). Cần màn hình lật xoay và dùng thẻ SD thì chọn 60D. Hai máy cùng 18MP, cùng pin LP-E6.'),
+            ('Canon 7D dùng thẻ nhớ và pin gì?', 'Canon 7D dùng thẻ CF và pin LP-E6, khoảng 800 ảnh mỗi lần sạc khi chụp qua kính ngắm ở 23°C.'),
+        ],
+    ),
+    dict(
         slug='canon-700d-cu-gia-bao-nhieu-co-dang-mua',
         title='Canon 700D cũ giá bao nhiêu, còn đáng mua không?',
         desc='Canon 700D cũ giá bao nhiêu năm 2026? Thông số theo Canon, khác gì 600D, 650D, lỗi hay gặp khi mua cũ và có nên mua 700D cho người mới. Giá thật tại A Chề.',

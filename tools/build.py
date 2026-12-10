@@ -372,7 +372,9 @@ def DESCRIBE(p):
     paras.append('Bao test 3 ngày kể từ ngày nhận, hết bao test được bảo hành thêm 1 tháng. Ship COD toàn quốc, cọc trước 500.000đ.')
     MODEL_ART = {'700D': ('canon-700d-cu-gia-bao-nhieu-co-dang-mua', 'Canon 700D cũ giá bao nhiêu, còn đáng mua không?'),
                  '60D': ('canon-60d-co-dang-mua-khong', 'Canon 60D có đáng mua không?'),
-                 '70D': ('canon-70d-co-dang-mua-khong', 'Canon 70D có đáng mua không?')}
+                 '70D': ('canon-70d-co-dang-mua-khong', 'Canon 70D có đáng mua không?'),
+                 '5D Mark II': ('canon-5d-mark-ii-cu-co-dang-mua', 'Canon 5D Mark II cũ có đáng mua không?'),
+                 '7D': ('canon-7d-cu-co-dang-mua-khong', 'Canon 7D cũ có đáng mua không?')}
     if p['model'] in MODEL_ART: art = MODEL_ART[p['model']]
     elif p['model'] and not art: art = ('canon-d-map-cac-dong-may-anh-canon-dslr', 'Canon D Map: các dòng máy ảnh Canon DSLR')
     if not art: art = ('can-test-gi-khi-mua-may-anh-cu', 'Cách test máy ảnh cũ trước khi mua')
