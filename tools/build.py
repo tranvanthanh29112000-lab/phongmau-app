@@ -5,6 +5,8 @@ Cập nhật hàng: làm mới tools/folders.json rồi chạy `python3 tools/bu
 Mỗi thư mục Drive đặt tên theo mẫu: "Tên máy - tình trạng - giá" (vd: "Body 60d - màn đẹp - 4tr").
 """
 import json, re, os, html, unicodedata, shutil, hashlib
+sys_path_fix = __import__("sys").path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from advice import advice, lens_advice, advice_struct, lens_struct, body_payload, lens_payload
 VER = lambda f: hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', f), 'rb').read()).hexdigest()[:8]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -49,6 +51,7 @@ SPECS = {
  '7D Mark II': ['APS-C CMOS 20,2 MP (crop 1.6x)', 'Dual DIGIC 6', '100 – 16000, mở rộng 51200', '65 điểm chữ thập + Dual Pixel AF', '10 ảnh/giây', 'Full HD 1080p 60 hình/giây', '3 inch, 1,04 triệu điểm', 'CF + SD (2 khe)', 'LP-E6N', 'Khoảng 910 g', '2014 · có GPS'],
  '7D': ['APS-C CMOS 18 MP (crop 1.6x)', 'Dual DIGIC 4', '100 – 6400, mở rộng 12800', '19 điểm chữ thập', '8 ảnh/giây', 'Full HD 1080p 30/25/24 hình/giây', '3 inch, 920.000 điểm', 'CF', 'LP-E6', 'Khoảng 820 g', '2009'],
  '80D': ['APS-C CMOS 24,2 MP (crop 1.6x)', 'DIGIC 6', '100 – 16000, mở rộng 25600', '45 điểm chữ thập + Dual Pixel AF', '7 ảnh/giây', 'Full HD 1080p 60 hình/giây', '3 inch xoay lật cảm ứng, 1,04 triệu điểm', 'SD', 'LP-E6N', 'Khoảng 730 g', '2016 · có Wi-Fi, NFC'],
+ '70D': ['APS-C CMOS 20,2 MP (crop 1.6x)', 'DIGIC 5+', '100 – 12800, mở rộng 25600', '19 điểm cross-type + Dual Pixel AF', '7 ảnh/giây', 'Full HD 1080p 30/25/24 hình/giây', '3 inch cảm ứng xoay lật, 1,04 triệu điểm', 'SD', 'LP-E6', 'Khoảng 755 g (kèm pin, thẻ)', '2013 · có Wi-Fi'],
  '60D': ['APS-C CMOS 18 MP (crop 1.6x)', 'DIGIC 4', '100 – 6400, mở rộng 12800', '9 điểm chữ thập', '5,3 ảnh/giây', 'Full HD 1080p 30/25/24 hình/giây', '3 inch xoay lật, 1,04 triệu điểm', 'SD', 'LP-E6', 'Khoảng 755 g (kèm pin, thẻ)', '2010'],
  '50D': ['APS-C CMOS 15,1 MP (crop 1.6x)', 'DIGIC 4', '100 – 3200, mở rộng 12800', '9 điểm chữ thập', '6,3 ảnh/giây', 'Không quay phim', '3 inch, 920.000 điểm', 'CF', 'BP-511A', 'Khoảng 730 g', '2008'],
  '40D': ['APS-C CMOS 10,1 MP (crop 1.6x)', 'DIGIC III', '100 – 1600, mở rộng 3200', '9 điểm chữ thập', '6,5 ảnh/giây', 'Không quay phim', '3 inch, 230.000 điểm, có Live View', 'CF', 'BP-511A', 'Khoảng 740 g', '2007'],
@@ -59,7 +62,7 @@ SPECS = {
  '450D': ['APS-C CMOS 12,2 MP (crop 1.6x)', 'DIGIC III', '100 – 1600', '9 điểm', '3,5 ảnh/giây', 'Không quay phim', '3 inch, 230.000 điểm', 'SD', 'LP-E5', 'Khoảng 475 g', '2008'],
  '400D': ['APS-C CMOS 10,1 MP (crop 1.6x)', 'DIGIC II', '100 – 1600', '9 điểm', '3 ảnh/giây', 'Không quay phim', '2,5 inch, 230.000 điểm', 'CF', 'NB-2LH', 'Khoảng 510 g', '2006'],
 }
-ORDER = ['1D Mark IV', '5D Mark III', '5D Mark II', '7D Mark II', '5D', '6D', '7D', '80D', '60D', '50D', '40D', '30D', '700D', '600D', '500D', '450D', '400D']
+ORDER = ['1D Mark IV', '5D Mark III', '5D Mark II', '7D Mark II', '5D', '6D', '7D', '80D', '70D', '60D', '50D', '40D', '30D', '700D', '600D', '500D', '450D', '400D']
 
 
 # Thông số lens: CHỈ thêm khi chắc chắn đúng phiên bản (theo hãng). Lens mơ hồ thì bỏ trống.
@@ -403,6 +406,35 @@ for p in P:
         rows = ''.join(f'<dt>{a}</dt><dd>{E(b)}</dd>' for a, b in zip(LF, ls) if b)
         spec = f'<section class="sec"><div class="box"><h2 style="margin-bottom:10px">Thông số lens</h2><dl class="spec" style="margin:0">{rows}</dl><p class="note" style="margin:12px 0 0">Thông số theo hãng sản xuất.</p></div></section>'
     note = f'<p class="box" style="margin:12px 0 0;font-size:14px">{E(p["note"])}</p>' if p['note'] else ''
+    cmp_html = ''
+    def _cmp(p, pool, key, specs, rows, what, extra=None, ak=None, short=None):
+        _oth = [q for q in pool if q is not p]
+        if not _oth: return ''
+        _it = lambda q: dict(slug=q['slug'], name=q['name'], short=short(q), cond=q['cond'], price=q['price'], key=key(q), ak=ak(q), img=q['img'])
+        _d = dict(cur=_it(p), items=[_it(q) for q in _oth], rows=rows, specs={key(q): specs(q) for q in [p] + _oth}, what=what)
+        _d.update(extra or {})
+        _cd = json.dumps(_d, ensure_ascii=False).replace('<', '\\u003c')
+        return f'<section class="sec" id="cmp" style="padding-top:12px"><button type="button" class="btn line cmp-btn" data-open aria-expanded="false">So sánh với {what} khác</button><div class="cmp-panel" hidden><select class="cmp-s1" aria-label="Chọn {what} để so sánh"></select><button type="button" class="cmp-add" data-add>+ Thêm {what} thứ 3 để so sánh (tối đa 3)</button><select class="cmp-s2" aria-label="Chọn {what} thứ 3" hidden></select><div class="cmp-out"></div><p class="cmp-note">Ô nền xám là chỗ các {what} khác nhau. {'Thông số theo hãng Canon.' if what == 'máy' else 'Chỉ ghi thông tin có trong tên lens; chỗ có dấu — là chưa có thông tin chắc chắn.'}</p></div><script type="application/json" id="cmp-data">{_cd}</script></section>'
+    _BR = [['Megapixel', 0, 'mp'], ['Cảm biến', 0], ['ISO (độ nhạy sáng)', 2], ['Lấy nét', 3], ['Chụp liên tiếp', 4], ['Quay phim', 5], ['Màn hình', 6], ['Thẻ nhớ', 7], ['Trọng lượng', 9], ['Ra mắt', 10]]
+    _LR = [['Tên đầy đủ', 0], ['Dùng cho', 1], ['Chống rung', 2], ['Motor lấy nét', 3], ['Lấy nét gần nhất', 4], ['Filter', 5], ['Trọng lượng', 6], ['Ra mắt', 7]]
+    if p['kind'] in ('Máy', 'Combo') and p['model'] in SPECS:
+        _pool = [q for q in P if q['kind'] in ('Máy', 'Combo') and q['model'] in SPECS]
+        _pool.sort(key=lambda q: (q['model'] == p['model'], ORDER.index(q['model'])))
+        cmp_html = _cmp(p, _pool, lambda q: q['model'], lambda q: SPECS[q['model']], _BR, 'máy', extra=body_payload(p['model'], {q['model'] for q in _pool}), ak=lambda q: q['model'], short=lambda q: q['name'].replace('Canon ', ''))
+    elif p['kind'] == 'Lens':
+        # Chỉ rút từ chính tên lens (chắc chắn); không bịa thông số
+        def _lsp(q):
+            n = q['name']
+            brand = 'Canon' if 'Canon' in n else 'Sigma' if 'Sigma' in n else 'Tamron' if 'Tamron' in n else None
+            fl = re.search(r'(\d+(?:-\d+)?)\s*mm', n)
+            ap = re.search(r'f/([\d.]+(?:-[\d.]+)?)', n)
+            mount = 'EF-S (chỉ máy crop APS-C)' if 'EF-S' in n else ('EF (full-frame và crop)' if re.search(r'\bEF\b', n) else None)
+            stab = 'Có (IS)' if re.search(r'\bIS\b', n) else 'Có (VC)' if re.search(r'\bVC\b', n) else 'Có (OS)' if re.search(r'\bOS\b', n) else None
+            mot = 'USM' if 'USM' in n else 'HSM' if 'HSM' in n else None
+            return [brand, (fl.group(1) + ' mm') if fl else None, ('f/' + ap.group(1)) if ap else None, mount, stab, mot]
+        _LN = [['Hãng', 0], ['Tiêu cự', 1], ['Khẩu độ', 2], ['Ngàm', 3], ['Chống rung', 4], ['Motor lấy nét (USM/HSM)', 5]]
+        _pool = [q for q in P if q['kind'] == 'Lens']
+        cmp_html = _cmp(p, _pool, lambda q: q['slug'], _lsp, _LN, 'lens', extra=lens_payload({q['name'] for q in _pool}), ak=lambda q: q['name'].strip().lower(), short=lambda q: re.sub(r'^Lens\s+', '', q['name']).replace('Canon ', ''))
     dparas, dart = DESCRIBE(p)
     dhtml = '<section class="sec art"><h2 style="margin:0 0 8px">Giới thiệu</h2>' + ''.join(f'<p>{E(x)}</p>' for x in dparas) + f'<p>Đọc thêm: <a href="/bai-viet/{dart[0]}">{E(dart[1])}</a></p>' + ('' if dart[0] == 'can-test-gi-khi-mua-may-anh-cu' else '<p>Trước khi mua đồ cũ: <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ</a></p>') + '</section>'
     rel = ([q for q in P if q['model'] and q['model'] == p['model'] and q is not p] + [q for q in P if q['kind'] == p['kind'] and q is not p and not (q['model'] and q['model'] == p['model'])])[:4]
@@ -418,7 +450,8 @@ for p in P:
 <b style="font-size:28px">{p['price']}</b>
 <div class="tags">{''.join(f'<span>{E(t)}</span>' for t in tags)}</div>{note}
 </section>
-<section class="sec two" style="padding-top:14px"><a class="btn zalo" href="{ZALO}">{ZSVG}Hỏi Zalo</a><a class="btn fb" href="{FB}">{FSVG}Hỏi Facebook</a></section>
+<section class="sec two" style="padding-top:14px"><a class="btn zalo" href="{ZALO}">{ZSVG}Đặt hàng qua Zalo</a><a class="btn fb" href="{FB}">{FSVG}Đặt hàng qua Facebook</a></section>
+{cmp_html}
 {dhtml}
 <section class="sec" style="padding-top:12px"><a href="/chinh-sach" style="display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surf);border:1px solid var(--acc);color:var(--ink);text-decoration:none">
 <span style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:12px;color:var(--mut)"><span><b style="display:block;font-size:15px;color:var(--ink)">Bao test 3 ngày</b>từ ngày nhận</span><span><b style="display:block;font-size:15px;color:var(--ink)">BH +1 tháng</b>sau bao test</span><span><b style="display:block;font-size:15px;color:var(--ink)">Ship COD</b>cọc 500.000đ</span></span>
@@ -439,7 +472,8 @@ for p in P:
         {'@type': 'ListItem', 'position': 2, 'name': 'Hàng còn', 'item': SITE_URL + '/hang-con'},
         {'@type': 'ListItem', 'position': 3, 'name': p['name'], 'item': purl}]}
     write(f'/san-pham/{p["slug"]}', page(ptitle(p), pdesc, '/hang-con', 'Hàng còn', body,
-          extra_head=LD(prod, crumbs, STORE), ogimg=ABS(IMG(p['img'], 1200))))
+          extra_head=LD(prod, crumbs, STORE), ogimg=ABS(IMG(p['img'], 1200)),
+          extra_js=(f'<script src="/assets/compare.js?v={VER("compare.js")}" defer></script>' if cmp_html else '')))
 
 # ---------- Bài viết (SEO) ----------
 import sys as _sys
