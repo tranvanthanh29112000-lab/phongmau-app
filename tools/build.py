@@ -18,7 +18,7 @@ SITE_URL = 'https://www.achecamera.com'
 # Dữ liệu cấu trúc (schema.org) — CHỈ ghi thông tin chắc chắn.
 STORE = {
     '@type': 'Store', '@id': SITE_URL + '/#store', 'name': 'A Chề Camera',
-    'description': 'Cửa hàng máy ảnh Canon DSLR cũ: ảnh thật, bao test 3 ngày, bảo hành thêm 1 tháng, ship COD toàn quốc.',
+    'description': 'Cửa hàng máy ảnh Canon DSLR cũ và máy ảnh film SLR cũ: ảnh thật, máy DSLR bao test 3 ngày + bảo hành thêm 1 tháng, máy film SLR bao test 14 ngày, ship COD toàn quốc.',
     'url': SITE_URL + '/', 'image': SITE_URL + '/assets/portrait.jpg', 'logo': SITE_URL + '/icon-512.png',
     'telephone': '+84339920370', 'foundingDate': '2024-06',
     'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens': '00:00', 'closes': '23:59'}], 'currenciesAccepted': 'VND',
@@ -606,7 +606,8 @@ chinhsach = f'''
 <div class="tiles"><div class="tile hl"><b>3 ngày</b><span>bao test</span></div><div class="tile"><b>+1 tháng</b><span>bảo hành</span></div><div class="tile"><b>COD</b><span>ship toàn quốc</span></div></div></section>
 <section class="sec" style="display:flex;flex-direction:column;gap:10px">
 {pol('<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>', 'Mua combo máy + lens, nhận đủ 8 món', '<div class="tags">' + ''.join(f'<span>{c}</span>' for c in combo) + '</div>')}
-{pol('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', 'Bao test 3 ngày, bảo hành thêm 1 tháng', '<p>Bao test 3 ngày kể từ ngày bạn nhận máy. Hết 3 ngày, máy được bảo hành thêm 1 tháng nữa.</p>')}
+{pol('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', 'Máy ảnh số DSLR: bao test 3 ngày, bảo hành thêm 1 tháng', '<p>Bao test 3 ngày kể từ ngày bạn nhận máy. Hết 3 ngày, máy được bảo hành thêm 1 tháng nữa.</p>')}
+{pol('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', 'Máy ảnh film SLR (mọi hãng, kể cả Canon): bao test 14 ngày', '<p>Máy film bao test 14 ngày kể từ ngày nhận máy, không kèm pin và film. Máy film không áp dụng bảo hành thêm 1 tháng. <a href="/may-film">Xem máy film</a></p>')}
 {pol('<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>', 'Ship COD toàn quốc', '<ul><li>Mọi đơn ship cần cọc trước 500.000đ thì shop mới lên đơn.</li><li>Phần còn lại trả khi nhận hàng (COD).</li></ul>')}
 {pol('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>', 'Kiểm tra khi nhận hàng', '<ul><li>Mở hàng kiểm tra ngay với shipper xem có bể vỡ gì không.</li><li>Nếu bể vỡ: trả lại luôn cho shipper. A Chề tự làm việc và đòi đền bù với đơn vị vận chuyển.</li><li>Nếu hàng bình thường: cứ nhận, bạn vẫn được bao test 3 ngày như trên.</li></ul>')}
 {pol('<path d="M4 5h16v11H9l-5 4z"/>', 'Hướng dẫn đầy đủ, hỏi gì cũng được', '<ul><li>Được hướng dẫn cách dùng máy đầy đủ.</li><li>Không biết gì cứ nhắn Zalo cho A Chề để hỏi.</li><li>Được dùng miễn phí web chỉnh màu ảnh của shop.</li></ul>')}
