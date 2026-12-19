@@ -283,7 +283,7 @@ def gcol(items, cls):
     return '<div class="' + cls + '">' + one + dup + '</div>'
 home = f"""
 <section class="hero" id="hero" data-f="{fj}">
-<div class="chips"><a class="chip" aria-pressed="true" href="/">Trang chủ</a><a class="chip" href="/hang-con" style="border:1px solid #d6d6d1">Hàng còn {len(P)}</a><a class="chip" href="/chinh-mau" style="border:1px solid #d6d6d1">Chỉnh màu</a></div>
+<div class="chips"><a class="chip" aria-pressed="true" href="/">Trang chủ</a><a class="chip" href="/hang-con" style="border:1px solid #d6d6d1">Hàng còn {len(P)}</a><a class="chip" href="/may-film" style="border:1px solid #d6d6d1">Máy film</a><a class="chip" href="/chinh-mau" style="border:1px solid #d6d6d1">Chỉnh màu</a></div>
 <div class="stage">
 <div class="pic"><img src="/assets/portrait.jpg" alt="A Chề cầm máy ảnh Canon tại shop" width="660" height="600"></div>
 <div class="sw" role="group" aria-label="Máy nổi bật">""" + ''.join(f'<button type="button" data-i="{k}" aria-pressed="{str(k == 0).lower()}" aria-label="{E(p["name"])}"><img src="{IMG(p["img"], 200)}" data-id="{p["img"]}" data-w="200" onerror="acheImgFallback(this)" alt=""></button>' for k, p in enumerate(FEAT)) + f"""</div>
@@ -315,6 +315,7 @@ hang = f'''
 <div><h1>Hàng còn</h1><p class="sub"><span id="count">{len(P)} món</span> · ảnh thật từng chiếc tại shop</p></div>
 <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" aria-label="Tìm máy hoặc lens" placeholder="Tìm 60D, 5D Mark III, 50mm…"></label>
 <div class="chips" id="kinds" role="group" aria-label="Lọc loại hàng"><button class="chip" data-k="Tất cả" aria-pressed="true">Tất cả {len(P)}</button>''' + ''.join(f'<button class="chip" data-k="{k}" aria-pressed="false">{k} {n}</button>' for k, n in counts.items() if n) + '''</div>
+<a class="box" href="/may-film" style="display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink)"><span><b>Máy ảnh film SLR cũ</b><br><span style="font-size:13px;color:var(--mut)">Combo máy + lens Canon, Minolta, Nikon, Pentax</span></span><span style="font-size:22px">›</span></a>
 <div class="chips" id="sorts" role="group" aria-label="Sắp xếp"><button class="chip" data-s="new" aria-pressed="true">Mới nhất</button><button class="chip" data-s="up" aria-pressed="false">Giá thấp → cao</button><button class="chip" data-s="down" aria-pressed="false">Giá cao → thấp</button></div>
 </div>
 <section class="sec" style="padding-top:14px"><div class="grid" id="list"></div>
@@ -711,6 +712,7 @@ src = src.replace('<link rel="manifest" href="/manifest.json">', '<link rel="man
 os.makedirs(T('chinh-mau'), exist_ok=True)
 open(T('chinh-mau', 'index.html'), 'w').write(src)
 PATHS.append(SITE + '/chinh-mau')
+exec(open(T('tools', 'slr.py'), encoding='utf-8').read())
 open(T('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in PATHS) + '</urlset>\n')
 open(T('robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n')
 
