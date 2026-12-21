@@ -13,6 +13,149 @@
 
 ARTICLES = [
     dict(
+        slug='canon-600d-co-dang-mua-khong',
+        title='Canon 600D cũ có đáng mua không? Có hợp người mới?',
+        desc='Canon 600D cũ có đáng mua cho người mới? Thông số chuẩn theo Canon: 18MP, màn hình lật xoay, quay Full HD, cổng mic. So với 700D, 60D và lỗi hay gặp khi mua cũ.',
+        date='2026-12-21', ig='https://www.instagram.com/ache.canonlibrary/p/DWHDy3fjnId/',
+        hero_kw=['canon 600d', 'canon 700d'], rel_kw=['canon 600d', 'canon 700d', 'canon 60d', 'lens canon ef-s 55-250mm', 'lens canon ef 50mm f/1.4'],
+        answer='<b>Canon 600D</b> vẫn là máy DSLR cũ hợp cho <b>người mới</b>: cảm biến crop APS-C <b>18MP</b>, màn hình <b>3 inch lật xoay</b>, quay <b>Full HD 1080p</b>, có <b>cổng mic 3.5mm</b>, thân máy chỉ khoảng <b>570 g</b> kèm pin. Đổi lại máy chỉ có <b>9 điểm lấy nét</b> (1 điểm giữa cross-type) và chụp liên tiếp khoảng <b>3,7 ảnh/giây</b>, hợp chụp đời thường, chân dung, du lịch hơn là thể thao. Giá body tại A Chề hiện <b>{{GIA:600D:BODY}}</b>.',
+        body='''
+<h2>Canon 600D cũ giá bao nhiêu?</h2>
+<p>Body Canon 600D đang có tại A Chề: <b>{{GIA:600D:BODY}}</b>. Mỗi máy đều có ảnh thật và ghi rõ tình trạng (màn hình, cao su, ngoại hình) ở trang <a href="/hang-con">Hàng còn</a>.</p>
+<h2>Thông số chính của Canon 600D</h2>
+<ul>
+<li><b>Tên khác:</b> EOS Rebel T3i (thị trường Mỹ), EOS Kiss X5 (Nhật).</li>
+<li><b>Ra mắt:</b> 7/2/2011.</li>
+<li><b>Cảm biến:</b> CMOS APS-C khoảng 22.3 × 14.9 mm, <b>18 MP</b>, ảnh lớn nhất 5184 × 3456. Hệ số crop 1.6x.</li>
+<li><b>Chip xử lý:</b> DIGIC 4.</li>
+<li><b>ISO:</b> 100 – 6400, mở rộng đến 12800.</li>
+<li><b>Lấy nét qua kính ngắm:</b> 9 điểm, điểm giữa cross-type. Có nhận diện khuôn mặt khi chụp bằng màn hình (Live View).</li>
+<li><b>Tốc độ màn trập:</b> 30 giây – 1/4000 giây; đồng bộ đèn 1/200 giây.</li>
+<li><b>Chụp liên tiếp:</b> khoảng 3,7 ảnh/giây.</li>
+<li><b>Màn hình:</b> 3 inch, khoảng 1,04 triệu điểm, <b>lật xoay</b>, không cảm ứng.</li>
+<li><b>Video:</b> Full HD 1920 × 1080 (30p/25p/24p), định dạng MOV (H.264); có cổng mic 3.5mm, mic trong thu mono.</li>
+<li><b>Đèn flash:</b> có flash trong (GN khoảng 13 ở ISO 100) và hotshoe gắn đèn ngoài.</li>
+<li><b>Ngàm:</b> Canon EF / EF-S (gắn được cả lens crop lẫn lens fullframe). <b>Thẻ nhớ:</b> SD / SDHC / SDXC.</li>
+<li><b>Cổng:</b> USB 2.0, Mini HDMI. Không có Wi-Fi.</li>
+<li><b>Pin:</b> LP-E8, khoảng 440 ảnh qua kính ngắm (chuẩn CIPA).</li>
+<li><b>Trọng lượng:</b> khoảng 570 g kèm pin và thẻ; kích thước khoảng 133 × 100 × 80 mm.</li>
+</ul>
+<h2>Vì sao 600D hợp người mới?</h2>
+<ul>
+<li><b>Màn hình lật xoay:</b> chụp góc thấp, góc cao, tự quay mình dễ hơn hẳn màn cố định.</li>
+<li><b>Nhẹ, gọn:</b> khoảng 570 g kèm pin, đeo đi chơi cả ngày không mỏi.</li>
+<li><b>Dùng thẻ SD</b> phổ biến, không phải mua thẻ CF như các máy đời cũ.</li>
+<li><b>Có cổng mic và quay Full HD:</b> quay vlog, quay sản phẩm đơn giản được.</li>
+<li><b>Ngàm EF / EF-S:</b> gắn được rất nhiều lens Canon cũ giá mềm, từ lens kit 18-55 tới lens fix 50mm.</li>
+</ul>
+<h2>Điểm yếu cần biết trước khi mua</h2>
+<ul>
+<li>Chỉ 9 điểm lấy nét, chỉ điểm giữa là cross-type; chụp chủ thể chạy nhanh khó bám.</li>
+<li>Chụp liên tiếp khoảng 3,7 ảnh/giây, chậm cho thể thao.</li>
+<li>Lấy nét khi quay video và Live View chậm (chưa có Dual Pixel AF như 70D trở lên).</li>
+<li>Màn trập tối đa 1/4000 giây, chụp mở khẩu lớn ngoài nắng gắt đôi khi bị cháy sáng.</li>
+<li>Màn hình không cảm ứng, không Wi-Fi.</li>
+</ul>
+<h2>600D, 700D hay 60D?</h2>
+<ul>
+<li><b>600D:</b> 18MP, 9 điểm (1 cross-type), 3,7 ảnh/giây, màn lật xoay, pin LP-E8. Rẻ nhất trong ba máy.</li>
+<li><b>700D:</b> cùng 18MP nhưng chip DIGIC 5, 9 điểm đều cross-type, khoảng 5 ảnh/giây, màn hình <b>cảm ứng</b> lật xoay. Xem bài <a href="/bai-viet/canon-700d-cu-gia-bao-nhieu-co-dang-mua">Canon 700D cũ</a>.</li>
+<li><b>60D:</b> cùng 18MP, 9 điểm đều cross-type, khoảng 5,3 ảnh/giây, màn trập 1/8000 giây, có màn hình phụ trên đỉnh, pin LP-E6 bền hơn; thân to và nặng hơn. Xem bài <a href="/bai-viet/canon-60d-co-dang-mua-khong">Canon 60D có đáng mua không</a>.</li>
+</ul>
+<p>Muốn hiểu thứ tự dòng 2 số, 3 số, 4 số của Canon, đọc bài <a href="/bai-viet/canon-d-map-cac-dong-may-anh-canon-dslr">Canon D Map</a>.</p>
+<h2>Lỗi hay gặp khi mua 600D cũ</h2>
+<p>Theo kinh nghiệm A Chề kiểm máy, 600D đời này hay gặp:</p>
+<ul>
+<li>Màn hình tối hoặc ám màu; bản lề màn hình lật bị lỏng.</li>
+<li>Cao su grip bong.</li>
+<li>Pin LP-E8 chai.</li>
+<li>Bụi cảm biến.</li>
+<li>Nút xoay chế độ mòn.</li>
+<li>Flash bật lên bị kẹt.</li>
+<li>Khe thẻ SD tiếp xúc kém.</li>
+<li>Màn trập mòn sau thời gian dài sử dụng.</li>
+</ul>
+<p>Khi xem máy nên lật xoay màn hình nhiều góc, bật flash, chụp thử vài chục tấm. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ trước khi mua</a>.</p>
+<h2>Lens nên dùng với 600D</h2>
+<ul>
+<li>Canon EF-S 18-55mm IS: lens kit, đa dụng cho người mới.</li>
+<li>Canon EF 50mm f/1.8 hoặc <a href="/bai-viet/lens-canon-ef-50mm-f1-4-usm-co-dang-mua">EF 50mm f/1.4 USM</a>: chụp chân dung xoá phông.</li>
+<li>Canon EF-S 24mm f/2.8 STM: gọn nhẹ, chụp đường phố.</li>
+<li>Canon EF-S 55-250mm IS: lens tele có chống rung.</li>
+<li>Tamron 17-50mm f/2.8: zoom khẩu lớn, chụp thiếu sáng tốt hơn lens kit.</li>
+</ul>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>600D hợp người mới muốn một chiếc DSLR nhẹ, có màn lật, chủ yếu chụp đời thường, chân dung, du lịch.</li>
+<li>Cần màn cảm ứng và lấy nét nhanh hơn thì lên 700D; cần thân máy chắc, pin trâu thì chọn 60D.</li>
+<li>Mua cũ nên ưu tiên máy màn hình còn sáng, bản lề chắc, grip chưa bong.</li>
+</ul>
+<p>Hỏi A Chề xem hôm nay shop có 600D không, hoặc nhờ tư vấn chọn máy theo nhu cầu qua trang <a href="/tu-van">tư vấn chọn máy</a>. Ghé shop ở 65/12 Trần Văn Dư, P.13, Tân Bình để cầm thử. Máy mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Canon 600D có hợp người mới không?', 'Hợp. 600D nhẹ khoảng 570 g kèm pin, màn hình lật xoay, dùng thẻ SD, quay Full HD và có cổng mic. Điểm yếu là chỉ 9 điểm lấy nét và chụp liên tiếp khoảng 3,7 ảnh/giây.'),
+            ('Canon 600D có quay video được không?', 'Có. 600D quay Full HD 1920 × 1080 (30p/25p/24p), định dạng MOV, có cổng mic 3.5mm. Lấy nét khi quay chậm vì chưa có Dual Pixel AF.'),
+            ('Canon 600D khác 700D thế nào?', '700D dùng chip DIGIC 5, 9 điểm lấy nét đều cross-type, chụp khoảng 5 ảnh/giây và có màn hình cảm ứng. 600D dùng DIGIC 4, chỉ điểm giữa cross-type, khoảng 3,7 ảnh/giây, màn lật xoay nhưng không cảm ứng.'),
+        ],
+    ),
+    dict(
+        slug='lens-canon-ef-50mm-f1-4-usm-co-dang-mua',
+        title='Lens Canon EF 50mm f/1.4 USM có đáng mua không?',
+        desc='Lens Canon EF 50mm f/1.4 USM: thông số chuẩn theo Canon, dùng được fullframe và crop (~80mm), xoá phông, chụp thiếu sáng. So với 50mm f/1.8, lỗi hay gặp khi mua cũ.',
+        date='2026-12-21', ig='https://www.instagram.com/ache.canonlibrary/p/DWRKT9-iGcp/',
+        hero_kw=['lens canon ef 50mm f/1.4'], rel_kw=['lens canon ef 50mm f/1.4', 'lens sigma 30mm f/1.4', 'canon 6d', 'canon 5d mark ii', 'canon 60d'],
+        answer='<b>Canon EF 50mm f/1.4 USM</b> là lens fix khẩu lớn ngàm EF, gắn được cả <b>máy fullframe</b> lẫn <b>máy crop</b> (trên crop tương đương khoảng <b>80mm</b>, rất hợp chụp chân dung). Khẩu <b>f/1.4</b> giúp xoá phông mạnh và chụp thiếu sáng tốt, motor <b>Micro USM</b> có chỉnh nét tay toàn thời gian, nặng khoảng <b>290 g</b>. Điểm cần lưu ý khi mua cũ là cơ chế lấy nét dễ hỏng nếu lens từng bị va đập phần đầu.',
+        body='''
+<h2>Thông số Canon EF 50mm f/1.4 USM</h2>
+<ul>
+<li><b>Ra mắt:</b> năm 1993.</li>
+<li><b>Ngàm:</b> Canon EF, dùng được cho máy <b>Full Frame và APS-C</b>.</li>
+<li><b>Tiêu cự:</b> 50mm; trên máy crop 1.6x tương đương khoảng <b>80mm</b>.</li>
+<li><b>Khẩu độ:</b> lớn nhất f/1.4, nhỏ nhất f/22.</li>
+<li><b>Cấu trúc:</b> 7 thấu kính / 6 nhóm.</li>
+<li><b>Số lá khẩu:</b> 8.</li>
+<li><b>Lấy nét gần nhất:</b> 0.45 m; độ phóng đại tối đa 0.15x.</li>
+<li><b>Motor lấy nét:</b> Micro USM, có chỉnh nét tay toàn thời gian (xoay vòng nét khi đang ở chế độ AF).</li>
+<li><b>Chống rung:</b> không có.</li>
+<li><b>Filter:</b> 58 mm. <b>Loa che nắng:</b> ES-71 II.</li>
+<li><b>Kích thước:</b> khoảng 73.8 × 50.5 mm; <b>trọng lượng:</b> khoảng 290 g.</li>
+</ul>
+<h2>Lens 50mm f/1.4 hợp chụp gì?</h2>
+<ul>
+<li><b>Chân dung:</b> mở f/1.4 – f/2 để xoá phông, tách chủ thể khỏi nền. Trên máy crop (~80mm) là tiêu cự chân dung kinh điển.</li>
+<li><b>Thiếu sáng:</b> quán cà phê, trong nhà, đường phố buổi tối mà không cần đẩy ISO quá cao.</li>
+<li><b>Đời thường, street:</b> trên máy fullframe, 50mm cho góc nhìn gần với mắt người.</li>
+<li><b>Sản phẩm nhỏ:</b> chụp đồ vật, món ăn (lấy nét gần nhất 0.45 m).</li>
+</ul>
+<p>Muốn hiểu vì sao cùng lens mà gắn máy crop lại "dài" hơn, đọc bài <a href="/bai-viet/lens-fullframe-gan-may-crop-nhan-tieu-cu">Lens fullframe gắn máy crop</a>.</p>
+<h2>50mm f/1.4 hay 50mm f/1.8?</h2>
+<ul>
+<li><b>EF 50mm f/1.4 USM:</b> sáng hơn khoảng 2/3 khẩu, 8 lá khẩu, motor USM có chỉnh nét tay toàn thời gian, thân chắc hơn.</li>
+<li><b>EF 50mm f/1.8 STM:</b> nhẹ hơn, rẻ hơn, 7 lá khẩu, lấy nét gần hơn (0.35 m), motor STM êm hợp quay video.</li>
+<li>Chụp ảnh là chính, hay chụp thiếu sáng và thích chỉnh nét tay → 50mm f/1.4. Mới chơi, cần lens xoá phông giá rẻ hoặc hay quay video → 50mm f/1.8 STM.</li>
+</ul>
+<h2>Lỗi hay gặp khi mua 50mm f/1.4 cũ</h2>
+<ul>
+<li>Theo kinh nghiệm A Chề: <b>hỏng motor AF hoặc kẹt cơ chế lấy nét</b>, thường do lens từng bị va đập phần đầu (khi lấy nét, cụm thấu kính trước di chuyển ra vào).</li>
+<li>Khi thử nên lấy nét gần – xa nhiều lần, nghe tiếng motor, xem có khựng hoặc kẹt không; xoay vòng nét tay xem có trơn đều không.</li>
+<li>Soi kính xem có mốc, bụi, trầy. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ trước khi mua</a>.</li>
+<li>Dùng lâu dài nên gắn loa che nắng để đỡ va đập phần đầu lens.</li>
+</ul>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>Đây là lens fix khẩu lớn đáng tiền cho cả máy crop lẫn fullframe, hợp người muốn nâng cấp từ lens kit để chụp chân dung, chụp tối.</li>
+<li>Ngàm EF nên sau này lên fullframe (5D Mark II, 6D…) vẫn dùng tiếp được.</li>
+<li>Đọc thêm <a href="/bai-viet/lens-va-body-cai-nao-quan-trong-hon">Lens và body: cái nào quan trọng hơn?</a></li>
+</ul>
+<p>Lens 50mm f/1.4 và các lens khác đang có ở bên dưới, mỗi món đều ghi rõ tình trạng kính. Cần tư vấn ghép lens với máy, nhắn A Chề qua trang <a href="/tu-van">tư vấn</a> hoặc ghé 65/12 Trần Văn Dư, P.13, Tân Bình để gắn thử. Đồ mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Lens Canon EF 50mm f/1.4 USM có gắn được máy crop không?', 'Được. Lens ngàm EF gắn được cả máy fullframe và máy crop APS-C; trên máy crop 1.6x tiêu cự tương đương khoảng 80mm, hợp chụp chân dung.'),
+            ('Lens 50mm f/1.4 có chống rung không?', 'Không. EF 50mm f/1.4 USM không có chống rung, nhưng khẩu f/1.4 cho phép dùng tốc độ màn trập nhanh hơn khi chụp thiếu sáng.'),
+            ('Mua lens 50mm f/1.4 cũ cần kiểm tra gì?', 'Kiểm tra lấy nét gần – xa nhiều lần xem motor có khựng, kẹt không, vì lỗi hay gặp là hỏng motor AF hoặc kẹt cơ chế lấy nét do va đập phần đầu lens. Soi kính xem có mốc, bụi, trầy.'),
+        ],
+    ),
+    dict(
         slug='canon-5d-mark-ii-cu-co-dang-mua',
         title='Canon 5D Mark II cũ có đáng mua không?',
         desc='Canon 5D Mark II cũ có đáng mua năm 2026? Thông số chuẩn theo Canon, điểm mạnh yếu, so với 6D và 5D Mark III, lỗi hay gặp khi mua cũ. Giá thật tại A Chề.',
