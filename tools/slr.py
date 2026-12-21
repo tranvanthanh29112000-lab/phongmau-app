@@ -21,8 +21,8 @@ SLR_CSS = '''<style>
 .slr-bad{position:absolute;left:8px;bottom:8px;right:8px;text-align:center;padding:4px 8px;border-radius:10px;background:#c62828;color:#fff;font-size:11px;font-weight:800;line-height:1.25;text-transform:uppercase}
 .slr-warn{background:#fdecea;border:2px solid #c62828;border-radius:16px;padding:12px 14px;color:#8e1b1b}
 .slr-warn b{display:block;font-size:20px;line-height:1.25;text-transform:uppercase;color:#c62828}
-.slr-sold{position:absolute;right:10px;top:10px;padding:6px 12px;border-radius:10px;background:#1b1b1b;color:#fff;font-size:13px;font-weight:800;letter-spacing:.5px;z-index:2}
-.zoom .slr-sold{font-size:18px;padding:8px 16px;right:14px;top:14px}
+.slr-sold{position:absolute;right:10px;top:10px;padding:7px 14px;border-radius:10px;background:#e02424;color:#fff;font-size:14px;font-weight:900;letter-spacing:.5px;z-index:2;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.zoom .slr-sold{font-size:22px;padding:10px 20px;right:14px;top:14px}
 .slr-desc p{margin:0 0 8px;font-size:15px;line-height:1.55}
 </style>'''
 
