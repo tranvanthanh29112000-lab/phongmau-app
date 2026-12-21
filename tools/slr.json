@@ -20,7 +20,8 @@
    "/assets/slr/may-anh-film-canon-eos-630-sigma-70-300-ngam-canon/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-00"
+  "sku": "SLR-00",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-3000v-sigma-28-80-ngam-canon",
@@ -43,7 +44,8 @@
    "/assets/slr/may-anh-film-canon-eos-3000v-sigma-28-80-ngam-canon/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-01"
+  "sku": "SLR-01",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-700-qd-canon-35-70",
@@ -66,7 +68,8 @@
    "/assets/slr/may-anh-film-canon-eos-700-qd-canon-35-70/3.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-02"
+  "sku": "SLR-02",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-10-qd-24-70",
@@ -89,7 +92,8 @@
    "/assets/slr/may-anh-film-canon-eos-10-qd-24-70/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-03"
+  "sku": "SLR-03",
+  "sold": true
  },
  {
   "slug": "may-anh-film-canon-eos-10-qd-canon-28-90",
@@ -112,7 +116,8 @@
    "/assets/slr/may-anh-film-canon-eos-10-qd-canon-28-90/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-04"
+  "sku": "SLR-04",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-100-qd-28-80",
@@ -135,7 +140,8 @@
    "/assets/slr/may-anh-film-canon-eos-100-qd-28-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-05"
+  "sku": "SLR-05",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-1000-qd-35-105",
@@ -158,7 +164,8 @@
    "/assets/slr/may-anh-film-canon-eos-1000-qd-35-105/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-06"
+  "sku": "SLR-06",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-1000-qd-canon-70-210",
@@ -181,7 +188,8 @@
    "/assets/slr/may-anh-film-canon-eos-1000-qd-canon-70-210/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-07"
+  "sku": "SLR-07",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-650-70-300",
@@ -204,7 +212,8 @@
    "/assets/slr/may-anh-film-canon-eos-650-70-300/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-08"
+  "sku": "SLR-08",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-700-qd-28-80",
@@ -227,7 +236,8 @@
    "/assets/slr/may-anh-film-canon-eos-700-qd-28-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-09"
+  "sku": "SLR-09",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-750-qd-28-80",
@@ -250,7 +260,8 @@
    "/assets/slr/may-anh-film-canon-eos-750-qd-28-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-10"
+  "sku": "SLR-10",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-750-qd-sigma-100-300-ngam-canon",
@@ -273,7 +284,8 @@
    "/assets/slr/may-anh-film-canon-eos-750-qd-sigma-100-300-ngam-canon/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-11"
+  "sku": "SLR-11",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-850-28-80",
@@ -296,7 +308,8 @@
    "/assets/slr/may-anh-film-canon-eos-850-28-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-12"
+  "sku": "SLR-12",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-kiss-sigma-100-300-ngam-canon",
@@ -319,7 +332,8 @@
    "/assets/slr/may-anh-film-canon-eos-kiss-sigma-100-300-ngam-canon/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-13"
+  "sku": "SLR-13",
+  "sold": true
  },
  {
   "slug": "may-anh-film-canon-eos-kiss-28-80",
@@ -342,7 +356,8 @@
    "/assets/slr/may-anh-film-canon-eos-kiss-28-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-14"
+  "sku": "SLR-14",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-kiss-iii-sigma-35-80-ngam-canon",
@@ -364,7 +379,8 @@
    "/assets/slr/may-anh-film-canon-eos-kiss-iii-sigma-35-80-ngam-canon/4.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-15"
+  "sku": "SLR-15",
+  "sold": true
  },
  {
   "slug": "may-anh-film-canon-eos-rebel-g-28-80",
@@ -387,7 +403,8 @@
    "/assets/slr/may-anh-film-canon-eos-rebel-g-28-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-16"
+  "sku": "SLR-16",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-100-28-80",
@@ -410,7 +427,8 @@
    "/assets/slr/may-anh-film-canon-eos-100-28-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-17"
+  "sku": "SLR-17",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-kiss-iii-70-300",
@@ -433,7 +451,8 @@
    "/assets/slr/may-anh-film-canon-eos-kiss-iii-70-300/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-18"
+  "sku": "SLR-18",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-kiss-70-300",
@@ -456,7 +475,8 @@
    "/assets/slr/may-anh-film-canon-eos-kiss-70-300/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-19"
+  "sku": "SLR-19",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-5xi-35-70",
@@ -479,7 +499,8 @@
    "/assets/slr/may-anh-film-minolta-5xi-35-70/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-20"
+  "sku": "SLR-20",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-5xi-minolta-35-105",
@@ -502,7 +523,8 @@
    "/assets/slr/may-anh-film-minolta-5xi-minolta-35-105/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-21"
+  "sku": "SLR-21",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-750-qd-sigma-75-300-ngam-canon",
@@ -525,7 +547,8 @@
    "/assets/slr/may-anh-film-canon-eos-750-qd-sigma-75-300-ngam-canon/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-22"
+  "sku": "SLR-22",
+  "sold": false
  },
  {
   "slug": "may-anh-film-kyocera-270-kyocera-35-70",
@@ -547,7 +570,8 @@
    "/assets/slr/may-anh-film-kyocera-270-kyocera-35-70/4.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-23"
+  "sku": "SLR-23",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-3000i-tamron-100-300-ngam-minolta",
@@ -570,7 +594,8 @@
    "/assets/slr/may-anh-film-minolta-3000i-tamron-100-300-ngam-minolta/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-24"
+  "sku": "SLR-24",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-303si-minolta-100-300",
@@ -595,7 +620,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-303si-minolta-100-300/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-25"
+  "sku": "SLR-25",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-303si-minolta-35-70-f-4",
@@ -618,7 +644,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-303si-minolta-35-70-f-4/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-26"
+  "sku": "SLR-26",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-303si-minolta-80-200",
@@ -641,7 +668,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-303si-minolta-80-200/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-27"
+  "sku": "SLR-27",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-303si-super-minolta-35-70",
@@ -664,7 +692,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-303si-super-minolta-35-70/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-28"
+  "sku": "SLR-28",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-360si-minolta-28-80",
@@ -687,7 +716,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-360si-minolta-28-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-29"
+  "sku": "SLR-29",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-360si-sigma-100-300-ngam-minolta",
@@ -712,7 +742,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-360si-sigma-100-300-ngam-minolta/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-30"
+  "sku": "SLR-30",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-360si-sigma-60-200-ngam-minolta",
@@ -733,7 +764,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-360si-sigma-60-200-ngam-minolta/3.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-31"
+  "sku": "SLR-31",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-3xi-minolta-70-210",
@@ -754,7 +786,8 @@
    "/assets/slr/may-anh-film-minolta-3xi-minolta-70-210/3.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-32"
+  "sku": "SLR-32",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-5700i-tamron-28-80-ngam-minolta",
@@ -779,7 +812,8 @@
    "/assets/slr/may-anh-film-minolta-5700i-tamron-28-80-ngam-minolta/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-33"
+  "sku": "SLR-33",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-7700i-minolta-28-80",
@@ -804,7 +838,8 @@
    "/assets/slr/may-anh-film-minolta-7700i-minolta-28-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-34"
+  "sku": "SLR-34",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-7700i-minolta-35-105",
@@ -829,7 +864,8 @@
    "/assets/slr/may-anh-film-minolta-7700i-minolta-35-105/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-35"
+  "sku": "SLR-35",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-7700i-tamron-28-80-ngam-minolta",
@@ -854,7 +890,8 @@
    "/assets/slr/may-anh-film-minolta-7700i-tamron-28-80-ngam-minolta/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-36"
+  "sku": "SLR-36",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-7xi-tamron-70-300-ngam-minolta",
@@ -879,7 +916,8 @@
    "/assets/slr/may-anh-film-minolta-7xi-tamron-70-300-ngam-minolta/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-37"
+  "sku": "SLR-37",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-sweet-s-minolta-24-50-f-4",
@@ -902,7 +940,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-sweet-s-minolta-24-50-f-4/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-38"
+  "sku": "SLR-38",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-sweet-s-minolta-35-70",
@@ -925,7 +964,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-sweet-s-minolta-35-70/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-39"
+  "sku": "SLR-39",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-sweet-s-minolta-70-210",
@@ -948,7 +988,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-sweet-s-minolta-70-210/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-40"
+  "sku": "SLR-40",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-sweet-s-minolta-75-300",
@@ -971,7 +1012,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-sweet-s-minolta-75-300/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-41"
+  "sku": "SLR-41",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-sweet-s-sigma-100-300-ngam-minolta",
@@ -992,7 +1034,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-sweet-s-sigma-100-300-ngam-minolta/3.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-42"
+  "sku": "SLR-42",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-sweet-s-tamron-100-300-ngam-minolta",
@@ -1015,7 +1058,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-sweet-s-tamron-100-300-ngam-minolta/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-43"
+  "sku": "SLR-43",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-sweet-minolta-35-105",
@@ -1038,7 +1082,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-sweet-minolta-35-105/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-44"
+  "sku": "SLR-44",
+  "sold": true
  },
  {
   "slug": "may-anh-film-minolta-alpha-101si-minolta-35-105",
@@ -1061,7 +1106,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-101si-minolta-35-105/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-45"
+  "sku": "SLR-45",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-101si-sigma-100-300-ngam-minolta",
@@ -1084,7 +1130,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-101si-sigma-100-300-ngam-minolta/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-46"
+  "sku": "SLR-46",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-f50-28-80",
@@ -1107,7 +1154,8 @@
    "/assets/slr/may-anh-film-nikon-f50-28-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-47"
+  "sku": "SLR-47",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-f50-nikon-18-55-vr",
@@ -1130,7 +1178,8 @@
    "/assets/slr/may-anh-film-nikon-f50-nikon-18-55-vr/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-48"
+  "sku": "SLR-48",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-f50-nikon-28-200",
@@ -1153,7 +1202,8 @@
    "/assets/slr/may-anh-film-nikon-f50-nikon-28-200/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-49"
+  "sku": "SLR-49",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-f601-nikon-28-80",
@@ -1175,7 +1225,8 @@
    "/assets/slr/may-anh-film-nikon-f601-nikon-28-80/4.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-50"
+  "sku": "SLR-50",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-f601-nikon-35-70",
@@ -1197,7 +1248,8 @@
    "/assets/slr/may-anh-film-nikon-f601-nikon-35-70/4.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-51"
+  "sku": "SLR-51",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-f601-sigma-100-300-ngam-nikon",
@@ -1222,7 +1274,8 @@
    "/assets/slr/may-anh-film-nikon-f601-sigma-100-300-ngam-nikon/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-52"
+  "sku": "SLR-52",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-u-28-70",
@@ -1245,7 +1298,8 @@
    "/assets/slr/may-anh-film-nikon-u-28-70/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-53"
+  "sku": "SLR-53",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-u-nikon-35-105",
@@ -1268,7 +1322,8 @@
    "/assets/slr/may-anh-film-nikon-u-nikon-35-105/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-54"
+  "sku": "SLR-54",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-u-nikon-35-70",
@@ -1291,7 +1346,8 @@
    "/assets/slr/may-anh-film-nikon-u-nikon-35-70/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-55"
+  "sku": "SLR-55",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-f601-35-80",
@@ -1316,7 +1372,8 @@
    "/assets/slr/may-anh-film-nikon-f601-35-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-56"
+  "sku": "SLR-56",
+  "sold": false
  },
  {
   "slug": "may-anh-film-pentax-p30-35-105",
@@ -1339,7 +1396,8 @@
    "/assets/slr/may-anh-film-pentax-p30-35-105/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-57"
+  "sku": "SLR-57",
+  "sold": true
  },
  {
   "slug": "may-anh-film-pentax-mz-5-pentax-35-80",
@@ -1364,7 +1422,8 @@
    "/assets/slr/may-anh-film-pentax-mz-5-pentax-35-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-58"
+  "sku": "SLR-58",
+  "sold": false
  },
  {
   "slug": "may-anh-film-pentax-mz-60-pentax-28-80",
@@ -1387,7 +1446,8 @@
    "/assets/slr/may-anh-film-pentax-mz-60-pentax-28-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-59"
+  "sku": "SLR-59",
+  "sold": false
  },
  {
   "slug": "may-anh-film-pentax-mz-60-sigma-28-80-ngam-pentax",
@@ -1408,7 +1468,8 @@
    "/assets/slr/may-anh-film-pentax-mz-60-sigma-28-80-ngam-pentax/3.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-60"
+  "sku": "SLR-60",
+  "sold": false
  },
  {
   "slug": "may-anh-film-pentax-z-10-pentax-35-135",
@@ -1429,7 +1490,8 @@
    "/assets/slr/may-anh-film-pentax-z-10-pentax-35-135/3.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-61"
+  "sku": "SLR-61",
+  "sold": false
  },
  {
   "slug": "may-anh-film-pentax-z-10-sigma-100-300-ngam-pentax",
@@ -1452,7 +1514,8 @@
    "/assets/slr/may-anh-film-pentax-z-10-sigma-100-300-ngam-pentax/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-62"
+  "sku": "SLR-62",
+  "sold": false
  },
  {
   "slug": "may-anh-film-pentax-mz-10-28-70",
@@ -1477,7 +1540,8 @@
    "/assets/slr/may-anh-film-pentax-mz-10-28-70/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-63"
+  "sku": "SLR-63",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-1000s-28-105",
@@ -1500,7 +1564,8 @@
    "/assets/slr/may-anh-film-canon-eos-1000s-28-105/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-64"
+  "sku": "SLR-64",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-1000-qd-sigma-35-80-ngam-canon",
@@ -1524,7 +1589,8 @@
    "/assets/slr/may-anh-film-canon-eos-1000-qd-sigma-35-80-ngam-canon/6.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-65"
+  "sku": "SLR-65",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-888-canon-35-80",
@@ -1546,7 +1612,8 @@
    "/assets/slr/may-anh-film-canon-eos-888-canon-35-80/4.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-66"
+  "sku": "SLR-66",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-kiss-sigma-35-80-ngam-canon",
@@ -1569,7 +1636,8 @@
    "/assets/slr/may-anh-film-canon-eos-kiss-sigma-35-80-ngam-canon/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-67"
+  "sku": "SLR-67",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-kiss-iii-sigma-35-80-ngam-canon-2",
@@ -1592,7 +1660,8 @@
    "/assets/slr/may-anh-film-canon-eos-kiss-iii-sigma-35-80-ngam-canon-2/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-68"
+  "sku": "SLR-68",
+  "sold": false
  },
  {
   "slug": "may-anh-film-canon-eos-kiss-iii-sigma-35-80-ngam-canon-3",
@@ -1615,7 +1684,8 @@
    "/assets/slr/may-anh-film-canon-eos-kiss-iii-sigma-35-80-ngam-canon-3/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-69"
+  "sku": "SLR-69",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-303si-minolta-35-70",
@@ -1638,7 +1708,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-303si-minolta-35-70/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-70"
+  "sku": "SLR-70",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-360si-tamron-90-300-ngam-minolta",
@@ -1661,7 +1732,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-360si-tamron-90-300-ngam-minolta/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-71"
+  "sku": "SLR-71",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-3xi-minolta-100-300",
@@ -1686,7 +1758,8 @@
    "/assets/slr/may-anh-film-minolta-3xi-minolta-100-300/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-72"
+  "sku": "SLR-72",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-7700i-minolta-35-70",
@@ -1711,7 +1784,8 @@
    "/assets/slr/may-anh-film-minolta-7700i-minolta-35-70/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-73"
+  "sku": "SLR-73",
+  "sold": false
  },
  {
   "slug": "may-anh-film-minolta-alpha-sweet-minolta-70-210",
@@ -1734,7 +1808,8 @@
    "/assets/slr/may-anh-film-minolta-alpha-sweet-minolta-70-210/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-74"
+  "sku": "SLR-74",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-f50-nikon-28-80",
@@ -1757,7 +1832,8 @@
    "/assets/slr/may-anh-film-nikon-f50-nikon-28-80/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-75"
+  "sku": "SLR-75",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-f601-nikon-28-300",
@@ -1780,7 +1856,8 @@
    "/assets/slr/may-anh-film-nikon-f601-nikon-28-300/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-76"
+  "sku": "SLR-76",
+  "sold": false
  },
  {
   "slug": "may-anh-film-nikon-u-nikon-35-70-2",
@@ -1803,6 +1880,7 @@
    "/assets/slr/may-anh-film-nikon-u-nikon-35-70-2/5.jpg",
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
-  "sku": "SLR-77"
+  "sku": "SLR-77",
+  "sold": true
  }
 ]
