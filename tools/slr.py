@@ -14,7 +14,7 @@ SLR_STRIP_BODY = SLR_STRIP.replace('pin, film', 'lens, pin, film')
 
 def slr_card(s, lazy=True):
     warn = f'<span class="slr-bad">{E(s["defects"][0])}</span>' if s['defects'] and not s.get('sold') else ''
-    if s.get('noflash') and not s.get('sold'): warn += '<span class="slr-note">Máy không có flash</span>'
+    if s.get('noflash') and not s['defects'] and not s.get('sold'): warn += '<span class="slr-note">Máy không có flash</span>'
     if s.get('sold'): warn += '<span class="slr-sold">ĐÃ BÁN</span>'
     return (f'<a class="card" href="/may-film/{s["slug"]}" data-k="{s["kind"]}" data-b="{E(s["brand"])}" data-v="{s["web"]}"><div class="ph" style="position:relative">'
             f'<img{" loading=lazy" if lazy else ""} alt="{E(s["name"])}, máy ảnh film cũ tại A Chề Camera" src="{s["imgs"][0]}" data-id="{s["imgs"][0]}" style="object-fit:contain;object-position:50% 50%">{warn}</div>'
@@ -77,10 +77,9 @@ for s in SLR:
     if s['defects']:
         warn = '<section class="sec" style="padding-top:12px"><div class="slr-warn">' + ''.join(f'<b>⚠️ {E(d)}</b>' for d in s['defects']) + '<span style="font-size:14px">Bạn xem kỹ ảnh và hỏi shop trước khi đặt.</span></div></section>'
     isb = s['kind'] == 'Body'
-    if isb and not s.get('sold'):
-        info = '<div><b>Chỉ bán thân máy</b>Không kèm lens, không kèm pin, không kèm film.</div>'
-        if s.get('noflash'): info += '<div><b>Máy này không có flash</b>Hãng thiết kế máy không có flash trên thân, không phải bị hư flash. Cần đánh đèn thì bạn gắn flash rời vào chân flash trên đỉnh máy.</div>'
-        if s.get('askflash'): info += '<div><b>Hỏi shop về flash trước khi đặt</b>Trên máy có dán ghi chú về flash (thấy trong ảnh). Bạn nhắn shop để được báo rõ tình trạng flash.</div>'
+    if (isb or s.get('noflash')) and not s.get('sold'):
+        info = '<div><b>Chỉ bán thân máy</b>Không kèm lens, không kèm pin, không kèm film.</div>' if isb else ''
+        if s.get('noflash'): info += '<div><b>Máy này không có flash</b>(Kiểu máy này của hãng vốn không có flash, không phải lỗi hay hư flash.) Cần đánh đèn thì bạn gắn flash rời vào chân flash trên đỉnh máy.</div>'
         warn += '<section class="sec" style="padding-top:12px"><div class="slr-info">' + info + '</div></section>'
     tags = (['Đã bán'] if s.get('sold') else []) + ['Máy film 35mm', 'Ngàm ' + SLR_MOUNT.get(s['brand'], ''), 'Lens MF (lấy nét tay)' if s['mf'] else 'Lấy nét tự động'] + (['Không có flash'] if s.get('noflash') else []) + ['Không kèm lens, pin, film' if isb else 'Không kèm pin, film']
     rel = sorted([q for q in SLR if q is not s and q['brand'] == s['brand'] and not q.get('sold')], key=lambda q: q['kind'] != s['kind'])[:4]
