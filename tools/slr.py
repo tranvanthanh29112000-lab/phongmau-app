@@ -10,15 +10,22 @@ def _vnd(v): return f'{v:,}'.replace(',', '.') + 'đ'
 SLR_STRIP = ('<div class="strip" style="pointer-events:none"><span>Bao test<span>14 ngày</span></span><span>Máy<span>film 35mm</span></span>'
              '<span>Không kèm<span>pin, film</span></span></div>')
 
+SLR_STRIP_BODY = SLR_STRIP.replace('pin, film', 'lens, pin, film')
+
 def slr_card(s, lazy=True):
     warn = f'<span class="slr-bad">{E(s["defects"][0])}</span>' if s['defects'] and not s.get('sold') else ''
+    if s.get('noflash') and not s.get('sold'): warn += '<span class="slr-note">Máy không có flash</span>'
     if s.get('sold'): warn += '<span class="slr-sold">ĐÃ BÁN</span>'
     return (f'<a class="card" href="/may-film/{s["slug"]}" data-k="{s["kind"]}" data-b="{E(s["brand"])}" data-v="{s["web"]}"><div class="ph" style="position:relative">'
             f'<img{" loading=lazy" if lazy else ""} alt="{E(s["name"])}, máy ảnh film cũ tại A Chề Camera" src="{s["imgs"][0]}" data-id="{s["imgs"][0]}" style="object-fit:contain;object-position:50% 50%">{warn}</div>'
-            f'<div class="cap"><span><span class="n">{E(s["name"])}</span><span class="p">{_vnd(s["web"])}</span></span>{GO}</div></a>')
+            f'<div class="cap"><span><span class="n">{E(s["name"].replace("Body Canon ", "Body "))}</span><span class="p">{_vnd(s["web"])}</span></span>{GO}</div></a>')
 
 SLR_CSS = '''<style>
 .slr-bad{position:absolute;left:8px;bottom:8px;right:8px;text-align:center;padding:4px 8px;border-radius:10px;background:#c62828;color:#fff;font-size:11px;font-weight:800;line-height:1.25;text-transform:uppercase}
+.slr-note{position:absolute;left:8px;bottom:8px;right:8px;text-align:center;padding:4px 8px;border-radius:10px;background:#1f2937;color:#fff;font-size:11px;font-weight:800;line-height:1.25}
+.slr-info{background:#fff7e0;border:2px solid #e0a100;border-radius:16px;padding:12px 14px;color:#4a3800;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45}
+.slr-info b{display:block;font-size:18px;line-height:1.25;text-transform:uppercase;color:#1f1a00}
+.card[data-k="Body"] .n{white-space:normal;overflow:visible;line-height:1.2}
 .slr-warn{background:#fdecea;border:2px solid #c62828;border-radius:16px;padding:12px 14px;color:#8e1b1b}
 .slr-warn b{display:block;font-size:20px;line-height:1.25;text-transform:uppercase;color:#c62828}
 .slr-sold{position:absolute;right:10px;top:10px;padding:7px 14px;border-radius:10px;background:#e02424;color:#fff;font-size:14px;font-weight:900;letter-spacing:.5px;z-index:2;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
@@ -54,7 +61,7 @@ grp('slrK','k',function(v){k=v});grp('slrB','b',function(v){b=v});grp('slrS','s'
 '''
 _il = {'@type': 'ItemList', 'name': 'Máy ảnh film SLR cũ tại A Chề Camera', 'numberOfItems': len(SLR),
        'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE_URL}/may-film/{s["slug"]}', 'name': s['name']} for i, s in enumerate(SLR)]}
-write('/may-film', page('Máy ảnh film SLR cũ · A Chề Camera', f'{len(SLR)} combo máy ảnh film SLR 35mm cũ Canon, Minolta, Nikon, Pentax kèm lens. Ảnh thật, lỗi ghi rõ, bao test 14 ngày. Tân Bình, HCM.',
+write('/may-film', page('Máy ảnh film SLR cũ · A Chề Camera', f'{len(SLR)} máy ảnh film SLR 35mm cũ Canon, Minolta, Nikon, Pentax: combo kèm lens và body lẻ. Ảnh thật, lỗi ghi rõ, bao test 14 ngày. Tân Bình, HCM.',
                           '/hang-con', 'Máy ảnh film', slr_list, extra_head=SLR_CSS + LD(_il, STORE), ogimg=SITE_URL + SLR[0]['imgs'][0]))
 
 for s in SLR:
@@ -69,8 +76,14 @@ for s in SLR:
     warn = ''
     if s['defects']:
         warn = '<section class="sec" style="padding-top:12px"><div class="slr-warn">' + ''.join(f'<b>⚠️ {E(d)}</b>' for d in s['defects']) + '<span style="font-size:14px">Bạn xem kỹ ảnh và hỏi shop trước khi đặt.</span></div></section>'
-    tags = (['Đã bán'] if s.get('sold') else []) + ['Máy film 35mm', 'Ngàm ' + SLR_MOUNT.get(s['brand'], ''), 'Lens MF (lấy nét tay)' if s['mf'] else 'Lấy nét tự động', 'Không kèm pin, film']
-    rel = [q for q in SLR if q is not s and q['brand'] == s['brand'] and not q.get('sold')][:4]
+    isb = s['kind'] == 'Body'
+    if isb and not s.get('sold'):
+        info = '<div><b>Chỉ bán thân máy</b>Không kèm lens, không kèm pin, không kèm film.</div>'
+        if s.get('noflash'): info += '<div><b>Máy này không có flash</b>Hãng thiết kế máy không có flash trên thân, không phải bị hư flash. Cần đánh đèn thì bạn gắn flash rời vào chân flash trên đỉnh máy.</div>'
+        if s.get('askflash'): info += '<div><b>Hỏi shop về flash trước khi đặt</b>Trên máy có dán ghi chú về flash (thấy trong ảnh). Bạn nhắn shop để được báo rõ tình trạng flash.</div>'
+        warn += '<section class="sec" style="padding-top:12px"><div class="slr-info">' + info + '</div></section>'
+    tags = (['Đã bán'] if s.get('sold') else []) + ['Máy film 35mm', 'Ngàm ' + SLR_MOUNT.get(s['brand'], ''), 'Lens MF (lấy nét tay)' if s['mf'] else 'Lấy nét tự động'] + (['Không có flash'] if s.get('noflash') else []) + ['Không kèm lens, pin, film' if isb else 'Không kèm pin, film']
+    rel = sorted([q for q in SLR if q is not s and q['brand'] == s['brand'] and not q.get('sold')], key=lambda q: q['kind'] != s['kind'])[:4]
     SOLD_BADGE = '<span class="slr-sold">ĐÃ BÁN</span>' if s.get('sold') else ''
     BUY = (f'<section class="sec" style="padding-top:14px"><div class="box" style="text-align:center"><b style="font-size:17px">Máy này đã bán</b><p style="margin:6px 0 10px;font-size:14px">Nhắn shop để tìm máy film tương tự nhé.</p><div class="two"><a class="btn zalo" href="{ZALO}">{ZSVG}Hỏi qua Zalo</a><a class="btn line" href="/may-film">Xem máy còn hàng</a></div></div></section>' if s.get('sold') else f'<section class="sec two" style="padding-top:14px"><a class="btn zalo" href="{ZALO}">{ZSVG}Đặt hàng qua Zalo</a><a class="btn fb" href="{FB}">{FSVG}Đặt hàng qua Facebook</a></section>')
     body = f'''
@@ -80,13 +93,13 @@ for s in SLR:
 <div class="thumbs">{thumbs}</div>
 </section>{warn}
 <section class="sec" style="display:flex;flex-direction:column;gap:6px;padding-top:16px">
-<span style="font-size:12px;font-weight:700;color:var(--acct)">Combo máy film + lens</span>
+<span style="font-size:12px;font-weight:700;color:var(--acct)">{'Body máy film (chỉ thân máy)' if isb else 'Combo máy film + lens'}</span>
 <h1 style="margin:0">{E(s["name"])}</h1>
 <b style="font-size:28px">{_vnd(s["web"])}</b>
 <div class="tags">{''.join(f'<span>{E(t)}</span>' for t in tags)}</div>
 </section>
 {BUY}
-<section class="sec" style="padding-top:12px">{SLR_STRIP}</section>
+<section class="sec" style="padding-top:12px">{SLR_STRIP_BODY if isb else SLR_STRIP}</section>
 <section class="sec art slr-desc"><h2 style="margin:0 0 8px">Mô tả</h2>{desc_html}
 <p>Shop: A Chề Camera, 65/12 Trần Văn Dư, P.13, Tân Bình, TP.HCM. <a href="/lien-he">Chỉ đường</a></p></section>
 <section class="sec" style="padding-bottom:20px"><div class="row"><h2>Máy film {E(s["brand"])} khác</h2><a href="/may-film">Tất cả</a></div><div class="grid">{''.join(slr_card(q) for q in rel)}</div></section>
@@ -102,7 +115,7 @@ for s in SLR:
         {'@type': 'ListItem', 'position': 3, 'name': s['name'], 'item': url}]}
     short = s['body'] + (' + ' + s['lens'].split(' ngàm')[0] if s['lens'] else '')
     ttl = f'{short} cũ · {_vnd(s["web"])} · A Chề Camera'
-    if len(ttl) > 60: ttl = f'{s["body"]} kèm lens · {_vnd(s["web"])} · A Chề Camera'
-    pdesc = ('Đã bán. ' if s.get('sold') else '') + f'Máy ảnh film {s["name"]} cũ, giá {_vnd(s["web"])}.' + (f' Lưu ý: {", ".join(s["defects"]).lower()}.' if s['defects'] else ' Shop đã test.') + ' Không kèm pin, film. Bao test 14 ngày, Tân Bình HCM.'
+    if len(ttl) > 60: ttl = f'{s["body"]}{"" if isb else " kèm lens"} · {_vnd(s["web"])} · A Chề Camera'
+    pdesc = ('Đã bán. ' if s.get('sold') else '') + f'Máy ảnh film {s["name"]} cũ, giá {_vnd(s["web"])}.' + (f' Lưu ý: {", ".join(s["defects"]).lower()}.' if s['defects'] else ' Bán riêng thân máy.' if isb else ' Shop đã test.') + (' Máy không có flash (thiết kế của hãng).' if s.get('noflash') else '') + (' Không kèm lens, pin, film.' if isb else ' Không kèm pin, film.') + ' Bao test 14 ngày, Tân Bình HCM.'
     write(f'/may-film/{s["slug"]}', page(ttl, pdesc, '/hang-con', 'Máy ảnh film', body, extra_head=SLR_CSS + LD(prod, crumbs, STORE), ogimg=SITE_URL + imgs[0]))
 print('Máy film:', len(SLR), _cnt)
