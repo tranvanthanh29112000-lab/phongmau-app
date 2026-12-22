@@ -357,7 +357,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-14",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-canon-eos-kiss-iii-sigma-35-80-ngam-canon",
@@ -1685,7 +1685,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-69",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-minolta-alpha-303si-minolta-35-70",
