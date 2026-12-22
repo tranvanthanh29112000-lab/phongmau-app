@@ -13,6 +13,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = lambda *p: os.path.join(ROOT, *p)
 E = html.escape
 ZALO = 'https://zalo.me/0339920370'
+# Trang Tư vấn (form để lại số Zalo). False = tạm ẩn: bỏ khỏi menu, trang chủ, bài viết, sitemap; trang /tu-van chỉ còn lời nhắn Zalo.
+# Mở lại: đổi thành True ở đây VÀ đổi OPEN = true trong api/lead.js, rồi build lại.
+TUVAN_ON = False
 FB = 'https://www.facebook.com/tranvanthanh2911'
 SITE_URL = 'https://www.achecamera.com'
 # Dữ liệu cấu trúc (schema.org) — CHỈ ghi thông tin chắc chắn.
@@ -153,7 +156,7 @@ ZSVG = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect
 FSVG = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877f2"/><path d="M13.2 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.2 1.2-1.2h1.2V5.9a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.7h-2V13h2v6z" fill="#fff"/></svg>'
 NAV = [('/', 'Trang chủ', '<path d="M4 11l8-6 8 6v8H4z"/>'), ('/hang-con', 'Hàng còn', '<path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3"/>'),
        ('/chinh-mau', 'Chỉnh màu', '<circle cx="8" cy="9" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="12" cy="15.5" r="4"/>'),
-       ('/tu-van', 'Tư vấn', '<path d="M4 5h16v11H9l-5 4z"/>'), ('/lien-he', 'Liên hệ', '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>')]
+       *([('/tu-van', 'Tư vấn', '<path d="M4 5h16v11H9l-5 4z"/>')] if TUVAN_ON else []), ('/lien-he', 'Liên hệ', '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>')]
 
 def nav_html(cur):
     return '<nav class="nav" aria-label="Thanh điều hướng"><div>' + ''.join(
@@ -264,6 +267,7 @@ def write(path, s):
     open(full, 'w').write(s)
 
 # ---------- Trang chủ ----------
+TUVAN_BOX = '<section class="sec" style="padding-top:20px"><a class="box" href="/tu-van" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1b1b1b;color:#fff;text-decoration:none"><span style="display:flex;flex-direction:column"><b style="font-size:16px">Chưa biết chọn máy nào?</b><span style="font-size:13px;color:#d6d6d1">Để lại số Zalo, A Chề tư vấn</span></span><span style="font-size:22px">›</span></a></section>' if TUVAN_ON else ''
 import sys as _s0; _s0.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from articles import ARTICLES as _ARTS
 ART_SEC = '<section class="sec"><div class="lbl"><span>Kinh nghiệm máy ảnh</span><a href="/bai-viet">Tất cả ›</a></div>' + ''.join(f'<a class="box art-link" href="/bai-viet/{a["slug"]}" style="font-weight:700;line-height:1.35">{E(a["title"])} ›</a>' for a in _ARTS[:4]) + '</section>'
@@ -302,7 +306,7 @@ home = f"""
 <div class="two" style="margin:20px 16px 0"><a class="btn" href="/chinh-mau">Chỉnh màu miễn phí</a><a class="btn line" href="/thu-vien">Xem thư viện ↗</a></div>
 </section>
 <section class="sec" style="padding-top:30px"><div class="lbl"><span>Kinh nghiệm máy ảnh</span><a href="/bai-viet">Tất cả ›</a></div>""" + ''.join(f'<a class="box art-link" href="/bai-viet/{a["slug"]}" style="font-weight:700;line-height:1.35">{E(a["title"])} ›</a>' for a in _ARTS[:3]) + f"""</section>
-<section class="sec" style="padding-top:20px"><a class="box" href="/tu-van" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1b1b1b;color:#fff;text-decoration:none"><span style="display:flex;flex-direction:column"><b style="font-size:16px">Chưa biết chọn máy nào?</b><span style="font-size:13px;color:#d6d6d1">Để lại số Zalo, A Chề tư vấn</span></span><span style="font-size:22px">›</span></a></section>
+{TUVAN_BOX}
 <section class="sec" style="padding-bottom:20px"><button class="btn line" data-install style="width:100%">Thêm A Chề Camera ra màn hình điện thoại</button></section>
 """
 HOMEJS = '<script src="/assets/firebase-config.js?v=' + VER('firebase-config.js') + '"></script><script type="module" src="/assets/home-gallery.js?v=' + VER('home-gallery.js') + '"></script>'
@@ -521,7 +525,7 @@ for a in ARTICLES:
 {faq_html}
 {ig_html}
 </article>
-<section class="sec two"><a class="btn zalo" href="{ZALO}">{ZSVG}Hỏi Zalo A Chề</a><a class="btn line" href="/tu-van">Nhờ chọn máy</a></section>
+<section class="sec{' two' if TUVAN_ON else ''}"><a class="btn zalo" href="{ZALO}">{ZSVG}Hỏi Zalo A Chề</a>{'<a class="btn line" href="/tu-van">Nhờ chọn máy</a>' if TUVAN_ON else ''}</section>
 {'<section class="sec"><div class="row"><h2>Máy, lens liên quan</h2><a href="/hang-con">Tất cả</a></div><div class="grid">' + ''.join(card(q) for q in rel) + '</div></section>' if rel else ''}
 <section class="sec" style="padding-bottom:22px"><h2 style="margin-bottom:10px">Bài viết khác</h2>{''.join(f'<a class="box art-link" href="/bai-viet/{b["slug"]}">{E(b["title"])} ›</a>' for b in others)}</section>
 """
@@ -559,6 +563,11 @@ tuvan = f'''
 <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
 <h2>Đã gửi cho A Chề!</h2><p class="sub" style="font-size:15px">A Chề sẽ nhắn Zalo cho bạn sớm.</p><a class="btn" href="/hang-con">Xem hàng còn</a></div></div>
 <div style="height:20px"></div>
+'''
+if not TUVAN_ON:
+    tuvan = f'''
+<section class="pad"><h1>Hỏi A Chề qua Zalo</h1><p class="sub" style="font-size:15px">Hiện A Chề tạm ngưng nhận tư vấn qua form trên web. Bạn cần hỏi máy nào, nhắn thẳng Zalo cho A Chề, hoặc ghé shop ở 65/12 Trần Văn Dư, P.13, Tân Bình để cầm thử.</p></section>
+<section class="sec" style="display:flex;flex-direction:column;gap:10px;padding-bottom:22px"><a class="btn zalo" href="{ZALO}">{ZSVG}Nhắn Zalo A Chề</a><a class="btn line" href="/hang-con">Xem hàng còn</a></section>
 '''
 write('/tu-van', page('Tư vấn chọn máy · A Chề Camera', 'Để lại số Zalo và nhu cầu chụp, A Chề tư vấn máy ảnh Canon hợp túi tiền.', '/tu-van', 'Tư vấn chọn máy', tuvan))
 
@@ -715,7 +724,7 @@ os.makedirs(T('chinh-mau'), exist_ok=True)
 open(T('chinh-mau', 'index.html'), 'w').write(src)
 PATHS.append(SITE + '/chinh-mau')
 exec(open(T('tools', 'slr.py'), encoding='utf-8').read())
-open(T('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in PATHS) + '</urlset>\n')
+open(T('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in PATHS if TUVAN_ON or not u.endswith('/tu-van')) + '</urlset>\n')
 open(T('robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n')
 
 json.dump([dict(slug=p['slug'], name=p['name'], kind=p['kind'], cond=p['cond'], price=p['price'], model=p['model'], folder=p['folder'], images=p['imgs']) for p in P], open(T('tools', 'products.json'), 'w'), ensure_ascii=False, indent=1)

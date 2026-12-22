@@ -1,6 +1,9 @@
 // Nhận thông tin khách để lại ở trang Tư vấn và báo về Telegram của A Chề.
 // Cần đặt 2 biến môi trường trên Vercel: TELEGRAM_BOT_TOKEN và TELEGRAM_CHAT_ID.
+// OPEN = false: tạm tắt nhận tư vấn (đồng bộ với TUVAN_ON trong tools/build.py).
+const OPEN = false;
 module.exports = async (req, res) => {
+  if (!OPEN) { res.status(503).json({ ok: false, error: 'closed' }); return; }
   if (req.method !== 'POST') { res.status(405).json({ ok: false }); return; }
   let b = req.body || {};
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }

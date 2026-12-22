@@ -21,7 +21,7 @@ button,input,textarea,select{font:inherit}
 .soc a{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid #dcdcd7;display:flex;align-items:center;justify-content:center}
 /* thanh tab dưới: viên thuốc đen nổi */
 .nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;pointer-events:none}
-.nav div{pointer-events:auto;max-width:536px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#1b1b1b;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.nav div{pointer-events:auto;max-width:536px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#1b1b1b;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;color:#e8e8e3;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
 .nav a[aria-current=page]{background:#fafaf8;color:#1b1b1b;font-weight:700}
 .nav svg{display:none}
