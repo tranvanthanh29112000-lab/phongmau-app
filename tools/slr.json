@@ -1323,7 +1323,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-54",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-nikon-u-nikon-35-70",
@@ -1565,7 +1565,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-64",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-canon-eos-1000-qd-sigma-35-80-ngam-canon",
