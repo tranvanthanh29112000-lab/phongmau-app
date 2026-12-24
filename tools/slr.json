@@ -580,7 +580,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-07",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-canon-eos-650-70-300",
@@ -869,7 +869,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-19",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-minolta-5xi-35-70",
@@ -1572,7 +1572,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-48",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-nikon-f50-nikon-28-200",
@@ -1619,7 +1619,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-50",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-nikon-f601-nikon-35-70",
@@ -2226,7 +2226,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-75",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-nikon-f601-nikon-28-300",
