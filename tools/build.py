@@ -488,8 +488,11 @@ from articles import ARTICLES
 def _match(kws, n):
     out = []
     for kw in kws:
-        for q in P:
-            if kw in q['name'].lower() and q not in out: out.append(q); break
+        exact = [q for q in P if q['name'].lower() == kw and q not in out]
+        if exact: out.append(exact[0])
+        else:
+            for q in P:
+                if kw in q['name'].lower() and q not in out: out.append(q); break
         if len(out) >= n: break
     return out
 def _vndate(d):

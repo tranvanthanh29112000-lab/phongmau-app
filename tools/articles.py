@@ -13,6 +13,152 @@
 
 ARTICLES = [
     dict(
+        slug='canon-6d-cu-co-dang-mua-khong',
+        title='Canon 6D cũ có đáng mua không?',
+        desc='Canon 6D cũ có đáng mua? Thông số chuẩn: fullframe 20.2MP, ISO tới 25600, Wi-Fi và GPS, pin khoảng 1090 ảnh, nặng 770 g. Điểm yếu, so với 5D Mark II, 5D Mark III.',
+        date='2026-12-24', ig='https://www.instagram.com/ache.canonlibrary/p/DaH-inUIH51/',
+        hero_kw=['canon 6d'], rel_kw=['canon 6d', 'canon 5d mark ii', 'canon 5d mark iii', 'lens canon ef 50mm f/1.4', 'lens canon ef 28-105mm'],
+        answer='<b>Canon 6D</b> là máy <b>fullframe</b> gọn nhẹ, đáng mua cho người muốn lên fullframe với chi phí vừa phải: cảm biến <b>20.2MP</b>, ISO chuẩn <b>100 – 25600</b>, điểm lấy nét giữa nhạy tới <b>-3 EV</b> nên chụp thiếu sáng tốt, có sẵn <b>Wi-Fi và GPS</b>, nặng khoảng <b>770 g</b> kèm pin. Đổi lại máy chỉ có <b>11 điểm lấy nét</b> (chỉ điểm giữa cross-type) và chụp khoảng <b>4,5 ảnh/giây</b>, hợp chân dung, phong cảnh, sự kiện, du lịch hơn thể thao. Giá body tại A Chề hiện <b>{{GIA:6D:BODY}}</b>.',
+        body='''
+<h2>Canon 6D cũ giá bao nhiêu?</h2>
+<p>Body Canon 6D đang có tại A Chề: <b>{{GIA:6D:BODY}}</b>. Mỗi máy đều có ảnh thật và ghi rõ tình trạng ở trang <a href="/hang-con">Hàng còn</a>.</p>
+<h2>Thông số chính của Canon 6D</h2>
+<ul>
+<li><b>Ra mắt:</b> 17/9/2012.</li>
+<li><b>Cảm biến:</b> CMOS <b>Full Frame</b> khoảng 36 × 24 mm, <b>20.2 MP</b>, ảnh lớn nhất 5472 × 3648. Hệ số crop 1.0x.</li>
+<li><b>Chip xử lý:</b> DIGIC 5+.</li>
+<li><b>ISO:</b> 100 – 25600, mở rộng 50 đến 102400.</li>
+<li><b>Lấy nét qua kính ngắm:</b> 11 điểm, chỉ điểm giữa là cross-type; điểm giữa nhạy tới -3 EV.</li>
+<li><b>Tốc độ màn trập:</b> 30 giây – 1/4000 giây; đồng bộ đèn 1/180 giây.</li>
+<li><b>Chụp liên tiếp:</b> khoảng 4,5 ảnh/giây.</li>
+<li><b>Màn hình:</b> 3 inch, khoảng 1,04 triệu điểm, <b>cố định</b>, không cảm ứng.</li>
+<li><b>Video:</b> Full HD 1920 × 1080 (30p/25p/24p), định dạng MOV (H.264); có cổng mic 3.5mm, mic trong thu mono; không có cổng tai nghe.</li>
+<li><b>Đèn flash:</b> không có flash trong, chỉ có hotshoe gắn đèn ngoài.</li>
+<li><b>Kết nối:</b> <b>Wi-Fi và GPS tích hợp</b>, USB 2.0, Mini HDMI, cổng remote (RC-6 hồng ngoại).</li>
+<li><b>Ngàm:</b> Canon EF (không gắn được lens EF-S). <b>Thẻ nhớ:</b> 1 khe SD / SDHC / SDXC.</li>
+<li><b>Pin:</b> LP-E6, khoảng 1090 ảnh (chuẩn CIPA).</li>
+<li><b>Trọng lượng:</b> khoảng 770 g kèm pin; kích thước khoảng 145 × 111 × 71 mm.</li>
+</ul>
+<h2>Vì sao 6D được nhiều người chọn để lên fullframe?</h2>
+<ul>
+<li><b>Fullframe gọn nhẹ:</b> khoảng 770 g kèm pin, nhẹ hơn các máy dòng 5D.</li>
+<li><b>Chụp thiếu sáng tốt:</b> ISO chuẩn tới 25600, điểm lấy nét giữa bắt được cả chỗ rất tối (-3 EV), hợp chụp tiệc, đám cưới, đường phố ban đêm.</li>
+<li><b>Có Wi-Fi:</b> chuyển ảnh sang điện thoại, điều khiển chụp từ xa bằng app. <b>Có GPS</b> ghi vị trí ảnh khi đi du lịch.</li>
+<li><b>Dùng thẻ SD</b> phổ biến và <b>pin LP-E6</b> chung với 5D Mark II, 5D Mark III, 60D, 70D, 7D.</li>
+<li><b>Ngàm EF:</b> dùng được rất nhiều lens Canon EF cũ, từ lens fix 50mm tới lens zoom.</li>
+</ul>
+<h2>Điểm yếu cần biết trước khi mua</h2>
+<ul>
+<li>Chỉ 11 điểm lấy nét, chỉ điểm giữa cross-type; bám nét chủ thể chạy nhanh kém.</li>
+<li>Chụp liên tiếp khoảng 4,5 ảnh/giây, không hợp thể thao, chim bay.</li>
+<li>Màn trập tối đa 1/4000 giây, đồng bộ đèn 1/180 giây.</li>
+<li>Màn hình cố định, không cảm ứng; lấy nét khi quay video chậm (chưa có Dual Pixel AF).</li>
+<li>Chỉ 1 khe thẻ, không có flash trong.</li>
+<li><b>Không gắn được lens EF-S</b> (lens kit 18-55, 55-250…). Lens dùng cho máy crop phải đổi sang lens EF.</li>
+</ul>
+<h2>6D, 5D Mark II hay 5D Mark III?</h2>
+<ul>
+<li><b>5D Mark II:</b> 21,1MP, 9 điểm lấy nét, khoảng 3,9 ảnh/giây, màn trập 1/8000, dùng thẻ CF, không Wi-Fi. Rẻ hơn, hợp chụp chậm rãi. Xem bài <a href="/bai-viet/canon-5d-mark-ii-cu-co-dang-mua">5D Mark II cũ có đáng mua</a>.</li>
+<li><b>6D:</b> 20.2MP, nhẹ hơn, ISO cao tốt hơn 5D Mark II, có Wi-Fi và GPS, dùng thẻ SD.</li>
+<li><b>5D Mark III:</b> 22.3MP, 61 điểm lấy nét, khoảng 6 ảnh/giây, màn trập 1/8000, 2 khe thẻ CF + SD. Hợp người chụp sự kiện, thể thao, cần lấy nét mạnh; giá cao hơn và nặng hơn.</li>
+</ul>
+<h2>Lỗi hay gặp khi mua 6D cũ</h2>
+<p>Theo kinh nghiệm A Chề, máy 6D đã qua sử dụng hay gặp:</p>
+<ul>
+<li>Cao su grip bong sau thời gian dài.</li>
+<li>Pin LP-E6 chai.</li>
+<li>Bụi cảm biến.</li>
+<li>Nút joystick (đa hướng) mòn, bánh xe xoay sau mòn.</li>
+<li>Khe thẻ SD tiếp xúc kém, cổng HDMI lỏng.</li>
+<li>Màn hình trầy xước.</li>
+</ul>
+<p>Khi thử máy nên chụp vài tấm khẩu nhỏ (f/16) lên trời hoặc tường trắng để xem bụi cảm biến, bấm hết các nút và thử kết nối Wi-Fi. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ trước khi mua</a>.</p>
+<h2>Lens nên dùng với 6D</h2>
+<ul>
+<li>Canon EF 50mm f/1.8 hoặc f/1.4: chân dung, xoá phông, chụp tối.</li>
+<li>Canon EF 85mm f/1.8: chân dung.</li>
+<li>Canon EF 35mm f/2: đường phố, đời thường.</li>
+<li>Canon EF 24-70mm f/2.8L: zoom đa dụng cho sự kiện.</li>
+<li>Canon EF 70-200mm: chụp xa, chân dung nén hậu cảnh.</li>
+</ul>
+<p>Đang phân vân có nên lên fullframe không? Đọc thêm <a href="/bai-viet/fullframe-co-giup-anh-dep-hon">Fullframe có giúp ảnh đẹp hơn?</a> và <a href="/bai-viet/lens-va-body-cai-nao-quan-trong-hon">Lens và body: cái nào quan trọng hơn?</a></p>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>6D là lựa chọn dễ chịu để bước lên fullframe: nhẹ, chụp tối tốt, có Wi-Fi.</li>
+<li>Hợp người chụp chân dung, phong cảnh, du lịch, tiệc tùng. Chụp thể thao nhiều thì nên xem 5D Mark III hoặc 7D.</li>
+<li>Nhớ tính thêm tiền lens EF nếu đang dùng lens EF-S của máy crop.</li>
+</ul>
+<p>Xem giá và tình trạng từng máy 6D ở mục <a href="/hang-con">Hàng còn</a>, hoặc nhờ A Chề chọn giúp qua trang <a href="/tu-van">tư vấn chọn máy</a>. Ghé shop ở 65/12 Trần Văn Dư, P.13, Tân Bình để cầm thử. Máy mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Canon 6D có hợp cho người mới không?', 'Hợp nếu muốn lên fullframe: 6D nhẹ khoảng 770 g, chụp thiếu sáng tốt (ISO chuẩn tới 25600, điểm lấy nét giữa nhạy tới -3 EV) và có Wi-Fi. Điểm yếu là chỉ 11 điểm lấy nét và khoảng 4,5 ảnh/giây, không hợp chụp thể thao.'),
+            ('Canon 6D có gắn được lens EF-S không?', 'Không. 6D là máy fullframe ngàm EF, chỉ gắn được lens EF. Lens EF-S như kit 18-55 hay 55-250 chỉ dùng cho máy crop.'),
+            ('Nên mua Canon 6D hay 5D Mark II?', '6D nhẹ hơn, ISO cao tốt hơn, có Wi-Fi, GPS và dùng thẻ SD. 5D Mark II có 21,1MP, màn trập 1/8000 giây, dùng thẻ CF và thường rẻ hơn. Chụp tối, đi du lịch nhiều thì chọn 6D.'),
+        ],
+    ),
+    dict(
+        slug='lens-canon-ef-s-55-250mm-is-co-tot-khong',
+        title='Lens Canon 55-250mm IS có tốt không?',
+        desc='Lens tele Canon EF-S 55-250mm f/4-5.6 IS: thông số chuẩn theo Canon, chống rung 4 stop, chỉ dùng cho máy crop, hợp chụp gì, lỗi hay gặp khi mua cũ.',
+        date='2026-12-24', ig='https://www.instagram.com/ache.canonlibrary/p/DZ4yv-AAQJz/',
+        hero_kw=['lens canon ef-s 55-250mm f/4-5.6 is'], rel_kw=['lens canon ef-s 55-250mm f/4-5.6 is', 'lens canon ef 55-200', 'canon 60d', 'canon 700d', 'canon 7d'],
+        answer='<b>Canon EF-S 55-250mm f/4-5.6 IS</b> là lens tele zoom có <b>chống rung IS khoảng 4 stop</b>, nặng khoảng <b>390 g</b>, gắn trên máy crop cho góc nhìn tương đương khoảng <b>88-400mm</b>. Lens ngàm EF-S nên <b>chỉ dùng cho máy crop APS-C</b> (600D, 700D, 60D, 7D…), không gắn được máy fullframe. Hợp người mới cần lens chụp xa giá mềm, dễ chụp tay nhờ chống rung.',
+        body='''
+<h2>Thông số Canon EF-S 55-250mm f/4-5.6 IS</h2>
+<ul>
+<li><b>Ra mắt:</b> năm 2007 (bản đầu tiên, trước các bản IS II và IS STM).</li>
+<li><b>Ngàm:</b> Canon EF-S, <b>chỉ dùng cho máy APS-C</b>.</li>
+<li><b>Tiêu cự:</b> 55-250mm; trên máy crop 1.6x tương đương khoảng <b>88-400mm</b>.</li>
+<li><b>Khẩu độ:</b> tối đa f/4–5.6, nhỏ nhất f/22–32.</li>
+<li><b>Cấu trúc:</b> 12 thấu kính / 10 nhóm, có 1 thấu kính UD giảm viền tím ở dải tele.</li>
+<li><b>Số lá khẩu:</b> 7 (khẩu tròn).</li>
+<li><b>Lấy nét gần nhất:</b> 1.1 m; độ phóng đại tối đa 0.31x.</li>
+<li><b>Chống rung:</b> IS, khoảng 4 stop theo Canon.</li>
+<li><b>Motor lấy nét:</b> motor micro (không phải USM), không có lấy nét tay toàn thời gian.</li>
+<li><b>Filter:</b> 58 mm.</li>
+<li><b>Kích thước:</b> khoảng 70 × 108 mm; <b>trọng lượng:</b> khoảng 390 g.</li>
+<li><b>Zoom:</b> ống kính thò ra khi zoom.</li>
+</ul>
+<h2>Lens 55-250 IS hợp chụp gì?</h2>
+<ul>
+<li>Chân dung xa, tách nền nhờ tiêu cự dài.</li>
+<li>Động vật, thú cưng, chim ở khoảng cách vừa.</li>
+<li>Thể thao cơ bản, sự kiện ngoài trời đủ sáng.</li>
+<li>Phong cảnh xa, chụp nén hậu cảnh.</li>
+</ul>
+<h2>Ưu và nhược điểm</h2>
+<ul>
+<li><b>Có chống rung IS khoảng 4 stop:</b> chụp tay ở tiêu cự dài dễ hơn nhiều so với lens tele không chống rung.</li>
+<li><b>Dài tới 250mm</b> mà chỉ khoảng 390 g, dễ mang theo đi chơi.</li>
+<li><b>Khẩu độ f/4–5.6:</b> chụp trong nhà tối sẽ khó; hợp nhất khi ngoài trời. Chống rung chỉ giảm rung tay, không làm đứng chủ thể đang chạy.</li>
+<li>Motor micro lấy nét có tiếng kêu và không nhanh bằng lens USM; không chỉnh nét tay khi đang ở chế độ AF.</li>
+</ul>
+<h2>55-250 IS hay 55-200?</h2>
+<ul>
+<li><b>EF-S 55-250 IS:</b> có chống rung, dài hơn, nhưng <b>chỉ gắn máy crop</b>.</li>
+<li><b>EF 55-200 II USM:</b> ngàm EF nên gắn được cả fullframe lẫn crop, nhẹ hơn (khoảng 310 g), nhưng không chống rung. Xem bài <a href="/bai-viet/lens-canon-ef-55-200mm-co-nen-mua">Lens Canon EF 55-200mm có nên mua</a>.</li>
+<li>Dùng máy crop và hay chụp tay → 55-250 IS dễ dùng hơn. Có hoặc sắp lên fullframe → 55-200.</li>
+</ul>
+<h2>Lỗi hay gặp khi mua 55-250 IS cũ</h2>
+<ul>
+<li>Theo kinh nghiệm A Chề: <b>motor AF yếu hoặc kẹt</b> sau thời gian dài sử dụng.</li>
+<li>Khi thử nên zoom hết dải 55 → 250, lấy nét gần xa nhiều lần, nghe tiếng motor; bật chống rung, nhìn qua kính ngắm ở 250mm xem hình có đứng lại không.</li>
+<li>Soi kính xem có mốc, bụi, trầy. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ trước khi mua</a>.</li>
+</ul>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>Đây là lens tele dễ dùng nhất cho người mới cầm máy crop nhờ có chống rung.</li>
+<li>Muốn biết vì sao 250mm trên máy crop lại thành khoảng 400mm, đọc bài <a href="/bai-viet/lens-fullframe-gan-may-crop-nhan-tieu-cu">Lens fullframe gắn máy crop: nhân tiêu cự</a>.</li>
+</ul>
+<p>Lens 55-250 IS và các lens tele khác đang bán ở bên dưới. Cần tư vấn ghép lens với máy, nhắn A Chề qua trang <a href="/tu-van">tư vấn</a> hoặc ghé 65/12 Trần Văn Dư, P.13, Tân Bình để gắn thử. Đồ mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Lens Canon EF-S 55-250mm IS có dùng cho máy fullframe được không?', 'Không. Đây là lens ngàm EF-S, chỉ dùng cho máy crop APS-C như 600D, 700D, 60D, 7D. Máy fullframe như 6D, 5D Mark II cần lens ngàm EF.'),
+            ('Lens 55-250 IS có chống rung không?', 'Có. Lens có chống rung IS, khoảng 4 stop theo Canon, giúp chụp tay ở tiêu cự dài dễ hơn.'),
+            ('Lens 55-250mm trên máy crop tương đương bao nhiêu?', 'Trên máy crop 1.6x của Canon, 55-250mm cho góc nhìn tương đương khoảng 88-400mm.'),
+        ],
+    ),
+    dict(
         slug='canon-600d-co-dang-mua-khong',
         title='Canon 600D cũ có đáng mua không? Có hợp người mới?',
         desc='Canon 600D cũ có đáng mua cho người mới? Thông số chuẩn theo Canon: 18MP, màn hình lật xoay, quay Full HD, cổng mic. So với 700D, 60D và lỗi hay gặp khi mua cũ.',
