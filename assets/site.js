@@ -11,31 +11,35 @@
   /* ---- Hàng còn: lọc, tìm, xem thêm ---- */
   var listEl = $('#list');
   if (listEl && window.PRODUCTS) {
-    var all = window.PRODUCTS, state = { k: 'Tất cả', q: '', n: 12, sort: 'new' };
+    var all = window.PRODUCTS, state = { k: 'Tất cả', q: '', n: 12, sort: 'new', p: null };
+    var qs = $$('#q,#dq'), PG = window.innerWidth >= 1000 ? 16 : 12; state.n = PG;
     var params = new URLSearchParams(location.search);
     if (params.get('loai')) state.k = params.get('loai');
+    if (params.get('q')) { state.q = params.get('q'); qs.forEach(function (i) { i.value = state.q; }); }
     var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); };
     var render = function () {
-      var list = all.filter(function (p) { return (state.k === 'Tất cả' || p.kind === state.k) && (!state.q || norm(p.name + ' ' + p.cond).indexOf(norm(state.q)) >= 0); });
+      var list = all.filter(function (p) { return (state.k === 'Tất cả' || p.kind === state.k) && (!state.p || (p.v >= state.p[0] * 1e6 && p.v < state.p[1] * 1e6)) && norm(state.q).split(/\s+/).every(function (w) { return norm(p.name + ' ' + p.cond).indexOf(w) >= 0; }); });
       if (state.sort === 'up') list = list.slice().sort(function (a, b) { return a.v - b.v; });
       if (state.sort === 'down') list = list.slice().sort(function (a, b) { return b.v - a.v; });
       var show = list.slice(0, state.n);
       listEl.innerHTML = show.map(function (p) {
         var ph = p.bg ? '<div class="ph fit" style="background:linear-gradient(' + p.bg[0] + ' 0%,' + p.bg[0] + ' 30%,' + p.bg[1] + ' 70%,' + p.bg[1] + ' 100%)">' : '<div class="ph">';
         return '<a class="card" href="/san-pham/' + esc(p.slug) + '">' + ph + '<img loading="lazy" alt="' + esc(p.name + ', ' + p.cond) + '" src="' + IMG(p.img, 600) + '" data-id="' + esc(p.img) + '" data-w="600" onerror="acheImgFallback(this)"></div>' +
-          '<div class="cap"><span><span class="n">' + esc(p.name) + '</span><span class="p">' + esc(p.price) + '</span></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div></a>';
-      }).join('') || '<p class="note" style="grid-column:1/-1">Chưa có món phù hợp. Nhắn Zalo để A Chề tìm giúp nhé.</p>';
+          '<div class="cap"><span><span class="n">' + esc(p.name) + '</span><span class="c">' + esc(p.cond) + '</span><span class="p">' + esc(p.price) + '</span></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div></a>';
+      }).join('') || '<p style="grid-column:1/-1;margin:20px 0">Chưa có món nào khớp. ' + (state.q ? '<a href="/may-film?q=' + encodeURIComponent(state.q) + '">Tìm “' + esc(state.q) + '” trong máy film</a>, hoặc nhắn' : 'Bạn đổi bộ lọc, hoặc nhắn') + ' <a href="https://zalo.me/0339920370">Zalo</a> để A Chề tìm giúp nha.</p>';
       $('#count').textContent = list.length + ' món';
       var more = $('#more');
       more.hidden = list.length <= show.length;
       more.textContent = 'Xem thêm ' + (list.length - show.length) + ' món';
       $$('#kinds .chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === state.k); });
-      $$('#sorts .chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.s === state.sort); });
+      $$('#prices .chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === (state.p ? state.p.join('-') : '')); });
     };
-    $('#kinds').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; state.k = b.dataset.k; state.n = 12; render(); });
-    $('#sorts').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; state.sort = b.dataset.s; render(); });
-    $('#q').addEventListener('input', function (e) { state.q = e.target.value; state.n = 12; render(); });
-    $('#more').addEventListener('click', function () { state.n += 12; render(); });
+    $('#kinds').addEventListener('click', function (e) { var b = e.target.closest('button.chip'); if (!b) return; state.k = b.dataset.k; state.n = PG; render(); });
+    $('#sorts').addEventListener('change', function (e) { state.sort = e.target.value; render(); });
+    if ($('#prices')) $('#prices').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; state.p = b.dataset.p ? b.dataset.p.split('-').map(Number) : null; state.n = PG; render(); });
+    qs.forEach(function (i) { i.addEventListener('input', function () { state.q = i.value.trim(); state.n = PG; render(); }); });
+    var df = $('.dsearch'); if (df) df.addEventListener('submit', function (e) { e.preventDefault(); listEl.scrollIntoView({ block: 'center' }); });
+    $('#more').addEventListener('click', function () { state.n += PG; render(); });
     render();
   }
 

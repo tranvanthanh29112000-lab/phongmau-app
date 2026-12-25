@@ -151,6 +151,10 @@ for p in P:
     mc = re.search(r'/(\d+)-\d+\.jpg$', p['img'] or '')
     p['code'] = mc.group(1) if mc else ''
 
+import sys as _sg; _sg.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import goi_y
+GEAR = goi_y.make(P, json.load(open(T('tools', 'slr.json'))), ROOT, IMG, ORDER)  # dữ liệu cho khung chat chọn máy (tools/LUAT-GOI-Y.md)
+
 # ---------- khung trang ----------
 ZSVG = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0068ff"/><text x="12" y="15.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.6" font-weight="700" fill="#fff">Zalo</text></svg>'
 FSVG = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877f2"/><path d="M13.2 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.2 1.2-1.2h1.2V5.9a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.7h-2V13h2v6z" fill="#fff"/></svg>'
@@ -160,9 +164,40 @@ NAV = [('/', 'Trang chủ', '<path d="M4 11l8-6 8 6v8H4z"/>'), ('/hang-con', 'H�
 
 def nav_html(cur):
     return '<nav class="nav" aria-label="Thanh điều hướng"><div>' + ''.join(
-        f'<a href="{h}"{" aria-current=page" if h == cur else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>{l}</a>' for h, l, ic in NAV) + '</div></nav>'
+        f'<a href="{h}"{" aria-current=page" if h == {"/may-film": "/hang-con", "/bai-viet": "/lien-he"}.get(cur, cur) else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>{l}</a>' for h, l, ic in NAV) + '</div></nav>'
 
-def page(title, desc, cur, sub, body, extra_head='', extra_js='', ogimg=SITE_URL + '/assets/portrait.jpg'):
+# ---------- phần chỉ hiện trên laptop (assets/desk.css) ----------
+DBAR = f'<div class="dbar donly"><div><span>Bao test 3 ngày, bảo hành thêm 1 tháng</span><span>Ship COD toàn quốc</span><span>Google Maps 5.0 ★</span><a href="{E(MAPS)}">65/12 Trần Văn Dư, Tân Bình</a></div></div>'
+SICO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'
+def dtop(cur):
+    links = [('/hang-con', 'Hàng còn'), ('/may-film', 'Máy film'), ('/chinh-mau', 'Chỉnh màu'), ('/bai-viet', 'Kinh nghiệm'), ('/lien-he', 'Liên hệ')]
+    return (f'<form class="dsearch donly" role="search" action="/hang-con">{SICO}<input id="dq" name="q" type="search" autocomplete="off" aria-label="Tìm máy hoặc lens" placeholder="Tìm 60D, 5D Mark III, 50mm…"></form>'
+            '<nav class="dnav donly" aria-label="Menu chính">' + ''.join(f'<a href="{h}"{" class=x" if h == "/bai-viet" else ""}{" aria-current=page" if h == cur else ""}>{l}</a>' for h, l in links) + '</nav>'
+            f'<a class="dzalo donly" href="{ZALO}">Nhắn Zalo</a>')
+DFOOT = f'<footer class="dfoot donly"><div><span><b>A Chề Camera</b> · 65/12 Trần Văn Dư, P.13, Tân Bình, TP.HCM</span><nav aria-label="Cuối trang"><a href="{ZALO}">Zalo 0339 920 370</a><a href="{FB}">Facebook</a><a href="/chinh-sach">Chính sách</a><a href="/thu-vien">Thư viện ảnh</a></nav></div></footer>'
+# Thanh chọn loại hàng dùng chung cho Hàng còn, trang chủ laptop và Máy film (máy film là 1 tag ngang hàng, không làm banner)
+KN = {'Máy': 'Máy DSLR', 'Combo': 'Combo máy + lens', 'Lens': 'Lens', 'Phụ kiện': 'Phụ kiện'}
+SLR_LEFT = sum(1 for s in json.load(open(T('tools', 'slr.json'))) if not s.get('sold'))
+def kinds_bar(film=False):
+    cn = {k: sum(1 for p in P if p['kind'] == k) for k in KN}
+    it = [('Tất cả', 'Tất cả', len(P))] + [(k, KN[k], n) for k, n in cn.items() if n]
+    fl = f'<a class="chip" href="/may-film"{" aria-pressed=true aria-current=page" if film else ""}><span>Máy film SLR</span>&nbsp;{SLR_LEFT}</a>'
+    if film:
+        from urllib.parse import quote
+        a = ''.join(f'<a class="chip" href="/hang-con{"?loai=" + quote(k) if k != "Tất cả" else ""}"><span>{l}</span>&nbsp;{n}</a>' for k, l, n in it)
+    else: a = ''.join(f'<button class="chip" data-k="{k}" aria-pressed="{str(k == "Tất cả").lower()}"><span>{l}</span>&nbsp;{n}</button>' for k, l, n in it)
+    return f'<div class="o3"><p class="fl donly">Loại hàng</p><div class="chips"{"" if film else " id=kinds"} role="group" aria-label="Loại hàng">{a}{fl}</div></div>'
+HELP = '<div class="help donly"><img src="/assets/portrait.jpg" alt="A Chề cầm máy ảnh Canon" loading="lazy"><b>Chưa biết chọn máy nào?</b><p>Cho biết tầm tiền và bạn hay chụp gì, web gợi ý liền 3 bộ.</p><button type="button" data-chat>Hỏi chọn máy</button></div>'
+def catalog(title, sub):
+    return f'''<div class="cat"><aside class="cat-s" aria-label="Bộ lọc">{kinds_bar()}
+<div class="donly"><p class="fl">Tầm giá</p><div class="chips" id="prices" role="group" aria-label="Tầm giá"><button class="chip" data-p="" aria-pressed="true">Giá nào cũng được</button><button class="chip" data-p="0-2.5" aria-pressed="false">Dưới 2,5 triệu</button><button class="chip" data-p="2.5-4" aria-pressed="false">2,5 tới 4 triệu</button><button class="chip" data-p="4-99" aria-pressed="false">Từ 4 triệu</button></div></div>{HELP}</aside>
+<div class="cat-m"><div class="cat-t o1">{title}{sub}</div>
+<label class="search o2">{SICO}<input id="q" type="search" aria-label="Tìm máy hoặc lens" placeholder="Tìm 60D, 5D Mark III, 50mm…"></label>
+<div class="cat-r o4"><span id="count" role="status">{len(P)} món</span><select id="sorts" aria-label="Sắp xếp"><option value="new">Mới nhất</option><option value="up">Giá thấp đến cao</option><option value="down">Giá cao đến thấp</option></select></div>
+<div class="cat-l o5"><div class="grid" id="list"></div><button class="btn line" id="more" style="width:100%;margin-top:24px" hidden>Xem thêm</button>
+<p class="note" style="margin:16px 0 0">Giá và tình trạng theo từng thư mục ảnh của shop. Hỏi Zalo để biết món còn hay đã bán.</p></div></div></div>'''
+
+def page(title, desc, cur, sub, body, extra_head='', extra_js='', ogimg=SITE_URL + '/assets/portrait.jpg', cls='pg-doc'):
     return f'''<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -185,24 +220,32 @@ def page(title, desc, cur, sub, body, extra_head='', extra_js='', ogimg=SITE_URL
 <meta name="apple-mobile-web-app-title" content="A Chề Camera">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="(min-width:1000px)">
 <link rel="stylesheet" href="/assets/site.css?v={VER('site.css')}">
+<link rel="stylesheet" href="/assets/desk.css?v={VER('desk.css')}">
+<link rel="stylesheet" href="/assets/chat.css?v={VER('chat.css')}">
 {extra_head}
 </head>
 <body>
 <div class="wrap">
+{DBAR}
 <header class="top">
 <img class="av" src="/assets/avatar.jpg" alt="A Chề cầm máy Canon" width="46" height="46">
 <div class="nm"><small>{E(sub)}</small><a href="/">A Chề Camera</a></div>
 <div class="soc"><a href="{ZALO}" aria-label="Nhắn Zalo cho A Chề">{ZSVG}</a><a href="{FB}" aria-label="Facebook A Chề">{FSVG}</a></div>
+{dtop(cur)}
 </header>
-<main class="main">
+<main class="main {cls}">
 {body}
 </main>
+{DFOOT}
 </div>
 {nav_html(cur)}
 {INSTALL_SHEET}
 {extra_js}
 <script src="/assets/site.js?v={VER('site.js')}" defer></script>
+<script src="/assets/goi-y.js?v={VER('goi-y.js')}" defer></script>
+<script src="/assets/chat.js?v={VER('chat.js')}" data-gear="/assets/gear.json?v={VER('gear.json')}" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -250,7 +293,7 @@ def ph_attrs(p):
 GO = '<span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>'
 def card(p, lazy=True):
     return (f'<a class="card" href="/san-pham/{p["slug"]}"><div{ph_attrs(p)}><img{" loading=lazy" if lazy else ""} alt="{E(p["name"])}, {E(p["cond"])}" src="{IMG(p["img"], 600)}" data-id="{p["img"]}" data-w="600" onerror="acheImgFallback(this)"></div>'
-            f'<div class="cap"><span><span class="n">{E(p["name"])}</span><span class="p">{p["price"]}</span></span>{GO}</div></a>')
+            f'<div class="cap"><span><span class="n">{E(p["name"])}</span><span class="c">{E(p["cond"])}</span><span class="p">{p["price"]}</span></span>{GO}</div></a>')
 
 POLICY_STRIP = '<a class="strip" href="/chinh-sach"><span>Bao test<span>3 ngày</span></span><span>Bảo hành<span>+1 tháng</span></span><span>Ship<span>COD</span></span></a>'
 
@@ -310,23 +353,19 @@ home = f"""
 <section class="sec" style="padding-bottom:20px"><button class="btn line" data-install style="width:100%">Thêm A Chề Camera ra màn hình điện thoại</button></section>
 """
 HOMEJS = '<script src="/assets/firebase-config.js?v=' + VER('firebase-config.js') + '"></script><script type="module" src="/assets/home-gallery.js?v=' + VER('home-gallery.js') + '"></script>'
-write('/', page('A Chề Camera · Máy ảnh Canon cũ Tân Bình', 'Máy ảnh Canon DSLR cũ chọn kỹ từng chiếc, ảnh thật, bao test 3 ngày, ship COD toàn quốc. 65/12 Trần Văn Dư, Tân Bình, HCM.', '/', 'Chào bạn, mình là A Chề', home, extra_js=HOMEJS, extra_head=LD({'@type': 'WebSite', '@id': SITE_URL + '/#website', 'name': 'A Chề Camera', 'url': SITE_URL + '/', 'inLanguage': 'vi', 'publisher': {'@id': SITE_URL + '/#store'}}, STORE)))
+_prods = json.dumps([dict(slug=p['slug'], name=p['name'], cond=p['cond'], price=p['price'], v=p['v'], kind=p['kind'], img=p['img'], bg=(edge(p['img']) if p['kind'] in FITKINDS else None)) for p in P], ensure_ascii=False).replace('<', '\\u003c')
+PJS = f'<script>window.PRODUCTS={_prods};</script>'
+_bodymin = min([s['web'] for s in json.load(open(T('tools', 'slr.json'))) if s['kind'] == 'Body' and not s.get('sold')] or [0])
+home = '<div class="monly">' + home + '</div><div class="donly">' + catalog('<div class="h1" role="heading" aria-level="1">Máy ảnh Canon cũ, ảnh thật từng chiếc</div>', '') + f"""
+<section class="dfilm"><div><div><h2>{SLR_LEFT} máy film SLR đang có tại shop</h2><p>{f"Body lẻ từ {fmt(_bodymin)}. " if _bodymin else ""}Có bộ máy kèm lens Canon, Minolta, Nikon, Pentax. Bao test 14 ngày.</p><a class="btn" href="/may-film">Xem máy film</a></div>
+<div class="im"><img src="/assets/cut/ckiss.webp" alt="Máy film Canon EOS Kiss" loading="lazy"><img src="/assets/cut/ceos5.webp" alt="Máy film Canon EOS 5" loading="lazy"><img src="/assets/cut/c100qd.webp" alt="Máy film Canon EOS 100 QD" loading="lazy"></div></div></section>
+<section class="dgal"><div class="im">""" + ''.join(f'<a href="/thu-vien"><img src="/assets/mau/{g}.jpg" alt="Ảnh mẫu chỉnh màu bằng web A Chề" loading="lazy"><span>{"Ảnh mẫu · Nguồn: Pinterest" if int(g[1:]) % 2 else "Ảnh mẫu"}</span></a>' for g in ('g1', 'g2', 'g3')) + """</div><div><h2>Khách chỉnh màu, khoe tại đây</h2><p>Công cụ chỉnh màu miễn phí ngay trên web. Chỉnh xong bạn khoe ảnh vào thư viện.</p><a class="btn" href="/chinh-mau">Chỉnh màu miễn phí</a></div></section>
+<section class="dart"><h2>Kinh nghiệm máy ảnh</h2><ul>""" + ''.join(f'<li><a href="/bai-viet/{a["slug"]}">{E(a["title"])}<span aria-hidden="true">›</span></a></li>' for a in _ARTS[:6]) + '</ul></section></div>'
+write('/', page('A Chề Camera · Máy ảnh Canon cũ Tân Bình', 'Máy ảnh Canon DSLR cũ chọn kỹ từng chiếc, ảnh thật, bao test 3 ngày, ship COD toàn quốc. 65/12 Trần Văn Dư, Tân Bình, HCM.', '/', 'Chào bạn, mình là A Chề', home, cls='pg-cat pg-hang pg-home', extra_js=PJS + HOMEJS, extra_head=LD({'@type': 'WebSite', '@id': SITE_URL + '/#website', 'name': 'A Chề Camera', 'url': SITE_URL + '/', 'inLanguage': 'vi', 'publisher': {'@id': SITE_URL + '/#store'}}, STORE)))
 
 # ---------- Hàng còn ----------
-pj = json.dumps([dict(slug=p['slug'], name=p['name'], cond=p['cond'], price=p['price'], v=p['v'], kind=p['kind'], img=p['img'], bg=(edge(p['img']) if p['kind'] in FITKINDS else None)) for p in P], ensure_ascii=False).replace('<', '\\u003c')
-hang = f'''
-<div class="pad" style="display:flex;flex-direction:column;gap:12px">
-<div><h1>Hàng còn</h1><p class="sub"><span id="count">{len(P)} món</span> · ảnh thật từng chiếc tại shop</p></div>
-<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" aria-label="Tìm máy hoặc lens" placeholder="Tìm 60D, 5D Mark III, 50mm…"></label>
-<div class="chips" id="kinds" role="group" aria-label="Lọc loại hàng"><button class="chip" data-k="Tất cả" aria-pressed="true">Tất cả {len(P)}</button>''' + ''.join(f'<button class="chip" data-k="{k}" aria-pressed="false">{k} {n}</button>' for k, n in counts.items() if n) + '''</div>
-<a class="box" href="/may-film" style="display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink)"><span><b>Máy ảnh film SLR cũ</b><br><span style="font-size:13px;color:var(--mut)">Combo máy + lens Canon, Minolta, Nikon, Pentax</span></span><span style="font-size:22px">›</span></a>
-<div class="chips" id="sorts" role="group" aria-label="Sắp xếp"><button class="chip" data-s="new" aria-pressed="true">Mới nhất</button><button class="chip" data-s="up" aria-pressed="false">Giá thấp → cao</button><button class="chip" data-s="down" aria-pressed="false">Giá cao → thấp</button></div>
-</div>
-<section class="sec" style="padding-top:14px"><div class="grid" id="list"></div>
-<button class="btn line" id="more" style="width:100%;margin-top:12px" hidden>Xem thêm</button></section>
-<p class="note pad" style="margin:16px 0 20px">Giá và tình trạng theo từng thư mục ảnh của shop. Hỏi Zalo để biết món còn hay đã bán.</p>
-'''
-write('/hang-con', page('Hàng còn · A Chề Camera', f'{len(P)} máy ảnh, lens, phụ kiện Canon cũ đang có tại A Chề Camera, Tân Bình.', '/hang-con', 'Hàng còn tại shop', hang, extra_js=f'<script>window.PRODUCTS={pj};</script>'))
+hang = catalog('<h1>Hàng còn</h1>', '<p class="sub">Ảnh thật từng chiếc tại shop</p>')
+write('/hang-con', page('Hàng còn · A Chề Camera', f'{len(P)} máy ảnh, lens, phụ kiện Canon cũ đang có tại A Chề Camera, Tân Bình.', '/hang-con', 'Hàng còn tại shop', hang, cls='pg-cat pg-hang', extra_js=PJS))
 
 
 # ---------- Mô tả riêng từng sản phẩm (chỉ dùng dữ liệu chắc chắn: thông số hãng, tình trạng, chính sách shop) ----------
@@ -445,8 +484,8 @@ for p in P:
     dhtml = '<section class="sec art"><h2 style="margin:0 0 8px">Giới thiệu</h2>' + ''.join(f'<p>{E(x)}</p>' for x in dparas) + f'<p>Đọc thêm: <a href="/bai-viet/{dart[0]}">{E(dart[1])}</a></p>' + ('' if dart[0] == 'can-test-gi-khi-mua-may-anh-cu' else '<p>Trước khi mua đồ cũ: <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ</a></p>') + '</section>'
     rel = ([q for q in P if q['model'] and q['model'] == p['model'] and q is not p] + [q for q in P if q['kind'] == p['kind'] and q is not p and not (q['model'] and q['model'] == p['model'])])[:4]
     body = f'''
-<div class="pad"><a class="back" href="/hang-con">‹ Quay lại hàng còn</a></div>
-<section class="pad">
+<div class="pad sp-b"><a class="back" href="/hang-con">‹ Quay lại hàng còn</a></div>
+<section class="pad sp-g">
 <div class="zoom" id="zoom"><img src="{IMG(p['img'], 2000)}" data-id="{p['img']}" data-w="2000" onerror="acheImgFallback(this)" alt="{E(p['name'])} chụp tại shop A Chề"><span class="hint">Rà chuột hoặc chạm để soi</span></div>
 <div class="thumbs">{thumbs}</div>
 </section>
@@ -463,7 +502,7 @@ for p in P:
 <span style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:12px;color:var(--mut)"><span><b style="display:block;font-size:15px;color:var(--ink)">Bao test 3 ngày</b>từ ngày nhận</span><span><b style="display:block;font-size:15px;color:var(--ink)">BH +1 tháng</b>sau bao test</span><span><b style="display:block;font-size:15px;color:var(--ink)">Ship COD</b>cọc 500.000đ</span></span>
 <span style="font-size:13px;color:var(--acct);text-align:center">Xem đầy đủ chính sách ›</span></a></section>
 {spec}
-<section class="sec" style="padding-bottom:20px"><div class="row"><h2>Món tương tự</h2><a href="/hang-con">Tất cả</a></div><div class="grid">{''.join(card(q) for q in rel)}</div></section>
+<section class="sec sp-rel" style="padding-bottom:20px"><div class="row"><h2>Món tương tự</h2><a href="/hang-con">Tất cả</a></div><div class="grid">{''.join(card(q) for q in rel)}</div></section>
 '''
     purl = f"{SITE_URL}/san-pham/{p['slug']}"
     pdesc = f'{p["name"]} cũ, {p["cond"]}, giá {p["price"]}' + (f', mã {p["code"]}' if p.get('code') else '') + '. Ảnh thật tại shop A Chề Camera Tân Bình, bao test 3 ngày, ship COD toàn quốc.'
@@ -477,7 +516,7 @@ for p in P:
         {'@type': 'ListItem', 'position': 1, 'name': 'Trang chủ', 'item': SITE_URL + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Hàng còn', 'item': SITE_URL + '/hang-con'},
         {'@type': 'ListItem', 'position': 3, 'name': p['name'], 'item': purl}]}
-    write(f'/san-pham/{p["slug"]}', page(ptitle(p), pdesc, '/hang-con', 'Hàng còn', body,
+    write(f'/san-pham/{p["slug"]}', page(ptitle(p), pdesc, '/hang-con', 'Hàng còn', body, cls='pg-sp',
           extra_head=LD(prod, crumbs, STORE), ogimg=ABS(IMG(p['img'], 1200)),
           extra_js=(f'<script src="/assets/compare.js?v={VER("compare.js")}" defer></script>' if cmp_html else '')))
 
@@ -540,11 +579,11 @@ for a in ARTICLES:
         {'@type': 'ListItem', 'position': 1, 'name': 'Trang chủ', 'item': SITE_URL + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Bài viết', 'item': SITE_URL + '/bai-viet'},
         {'@type': 'ListItem', 'position': 3, 'name': a['title'], 'item': aurl}]}
-    write(f"/bai-viet/{a['slug']}", page(f"{a['title']} · A Chề Camera", a['desc'], '/lien-he', 'Bài viết', body,
+    write(f"/bai-viet/{a['slug']}", page(f"{a['title']} · A Chề Camera", a['desc'], '/bai-viet', 'Bài viết', body,
           extra_head=LD(art, faq, crumbs, STORE), ogimg=himg))
 idx = '<section class="pad"><h1>Bài viết</h1><p class="sub" style="font-size:15px">Kinh nghiệm chọn, test và dùng máy ảnh Canon từ A Chề Camera.</p></section><section class="sec" style="display:flex;flex-direction:column;gap:10px;padding-bottom:22px">' + ''.join(
     f'<a class="box art-link" href="/bai-viet/{a["slug"]}"><b>{E(a["title"])}</b><span class="note">{E(a["desc"])}</span></a>' for a in ARTICLES) + '</section>'
-write('/bai-viet', page('Bài viết · Kinh nghiệm máy ảnh Canon · A Chề Camera', 'Kinh nghiệm chọn máy ảnh Canon cũ, test máy, lens hay body, fullframe hay crop. Viết bởi A Chề Camera, Tân Bình.', '/lien-he', 'Bài viết', idx,
+write('/bai-viet', page('Bài viết · Kinh nghiệm máy ảnh Canon · A Chề Camera', 'Kinh nghiệm chọn máy ảnh Canon cũ, test máy, lens hay body, fullframe hay crop. Viết bởi A Chề Camera, Tân Bình.', '/bai-viet', 'Bài viết', idx,
       extra_head=LD({'@type': 'CollectionPage', 'name': 'Bài viết A Chề Camera', 'url': SITE_URL + '/bai-viet', 'hasPart': [{'@type': 'Article', 'headline': a['title'], 'url': f"{SITE_URL}/bai-viet/{a['slug']}"} for a in ARTICLES]})))
 
 # ---------- Tư vấn ----------
@@ -573,6 +612,10 @@ if not TUVAN_ON:
 <section class="sec" style="display:flex;flex-direction:column;gap:10px;padding-bottom:22px"><a class="btn zalo" href="{ZALO}">{ZSVG}Nhắn Zalo A Chề</a><a class="btn line" href="/hang-con">Xem hàng còn</a></section>
 '''
 write('/tu-van', page('Tư vấn chọn máy · A Chề Camera', 'Để lại số Zalo và nhu cầu chụp, A Chề tư vấn máy ảnh Canon hợp túi tiền.', '/tu-van', 'Tư vấn chọn máy', tuvan))
+
+# ---------- Xem bộ máy + lens (mở từ khung chat) ----------
+xembo = '<div class="pad" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><a class="back" href="/hang-con">‹ Hàng còn</a><button type="button" class="chip" data-chat style="border:1px solid #1b1b1b">Coi bộ khác</button></div><div class="xb" id="xem-bo"><div class="hd"><h1>Đang mở bộ máy…</h1></div></div>'
+write('/xem-bo', page('Xem bộ máy và lens · A Chề Camera', 'Coi từng cây máy, từng cây lens trong bộ, chọn cây hợp túi tiền và hỏi mua qua Zalo.', '/hang-con', 'Xem bộ', xembo, cls='pg-bo', extra_head='<meta name="robots" content="noindex">'))
 
 # ---------- Liên hệ + giới thiệu ----------
 lienhe = f'''
@@ -694,13 +737,15 @@ body{padding-bottom:96px;background:var(--bg)}
 .acnav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;color:#e8e8e3;font:600 12px "Noto Sans",sans-serif;text-decoration:none;white-space:nowrap}
 .acnav a[aria-current=page]{background:#fafaf8;color:#1b1b1b;font-weight:700}
 .acnav svg{display:none}
+.acd{display:none}
+@media (min-width:1000px){.acnav{display:none}.actop{padding:14px max(32px,calc((100vw - 1312px)/2));background:#fff}.actop .nm{font-size:22px}.acd{display:flex;gap:24px;margin-right:20px}.acd a{display:flex;align-items:center;min-height:44px;color:#15181c;font:600 15px "Noto Sans",sans-serif;text-decoration:none;border-bottom:3px solid transparent;border-top:3px solid transparent}.acd a[aria-current=page]{border-bottom-color:#c8321a}.acd a:hover{color:#a5260f}}
 .acseg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#fff;border:1px solid var(--line);margin:12px 0 4px}
 .acseg a{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;font-weight:700;font-size:13.5px;text-decoration:none;color:var(--ink)}
 .acseg a[aria-current=page]{background:#1b1b1b;color:#fff}
 </style>'''
 nav_pink = '<nav class="acnav" aria-label="Thanh điều hướng"><div>' + ''.join(f'<a href="{h}"{" aria-current=page" if h == "/chinh-mau" else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>{l}</a>' for h, l, ic in NAV) + '</div></nav>'
 src = src.replace('</style></head>', '</style>' + inject_css + '\n<script defer src="/_vercel/insights/script.js"></script></head>', 1)
-top_html = f'<header class="actop"><img class="av" src="/assets/avatar.jpg" alt="A Chề cầm máy Canon" width="46" height="46"><a class="nm" href="/">A Chề Camera</a><div class="soc"><a href="{ZALO}" aria-label="Nhắn Zalo cho A Chề">{ZSVG}</a><a href="{FB}" aria-label="Facebook A Chề">{FSVG}</a></div></header>'
+top_html = f'<header class="actop"><img class="av" src="/assets/avatar.jpg" alt="A Chề cầm máy Canon" width="46" height="46"><a class="nm" href="/">A Chề Camera</a><nav class="acd" aria-label="Menu chính"><a href="/hang-con">Hàng còn</a><a href="/may-film">Máy film</a><a href="/chinh-mau" aria-current="page">Chỉnh màu</a><a href="/bai-viet">Kinh nghiệm</a><a href="/lien-he">Liên hệ</a></nav><div class="soc"><a href="{ZALO}" aria-label="Nhắn Zalo cho A Chề">{ZSVG}</a><a href="{FB}" aria-label="Facebook A Chề">{FSVG}</a></div></header>'
 assert '<div class="app" id="app"' in src
 src = src.replace('<div class="app" id="app"', top_html + '\n<div class="app" id="app"', 1)
 marker = '<section class="stage" id="stage">'
@@ -727,7 +772,7 @@ os.makedirs(T('chinh-mau'), exist_ok=True)
 open(T('chinh-mau', 'index.html'), 'w').write(src)
 PATHS.append(SITE + '/chinh-mau')
 exec(open(T('tools', 'slr.py'), encoding='utf-8').read())
-open(T('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in PATHS if TUVAN_ON or not u.endswith('/tu-van')) + '</urlset>\n')
+open(T('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in PATHS if not u.endswith('/xem-bo') and (TUVAN_ON or not u.endswith('/tu-van'))) + '</urlset>\n')
 open(T('robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n')
 
 json.dump([dict(slug=p['slug'], name=p['name'], kind=p['kind'], cond=p['cond'], price=p['price'], model=p['model'], folder=p['folder'], images=p['imgs']) for p in P], open(T('tools', 'products.json'), 'w'), ensure_ascii=False, indent=1)
@@ -747,3 +792,11 @@ for _d in sorted(os.listdir(T('san-pham'))):
         if f'/san-pham/{_d}' not in _have:
             _red.append({'source': f'/san-pham/{_d}', 'destination': '/hang-con', 'permanent': False})
 json.dump(_vj, open(T('vercel.json'), 'w'), ensure_ascii=False, indent=2)
+
+# ---------- Thử khung chat bằng hàng vừa dựng: sai luật là báo ngay, đừng đẩy lên web ----------
+import subprocess as _sp
+if _sh.which('node'):
+    _t = _sp.run(['node', T('tools', 'thu_goi_y.js')], capture_output=True, text=True)
+    print(_t.stdout.strip() or _t.stderr.strip())
+    if _t.returncode: raise SystemExit('KHUNG CHAT GỢI Ý SAI, xem lỗi ở trên và tools/LUAT-GOI-Y.md')
+else: print('!! Máy này không có node, chưa thử được khung chat')
