@@ -917,7 +917,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-21",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-canon-eos-750-qd-sigma-75-300-ngam-canon",
@@ -1086,7 +1086,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-28",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-minolta-alpha-360si-minolta-28-80",
@@ -1382,7 +1382,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-40",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-minolta-alpha-sweet-s-minolta-75-300",
@@ -1862,7 +1862,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-60",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-pentax-z-10-pentax-35-135",
@@ -2250,7 +2250,7 @@
    "/assets/slr/luu-y-truoc-khi-mua.jpg"
   ],
   "sku": "SLR-76",
-  "sold": false
+  "sold": true
  },
  {
   "slug": "may-anh-film-nikon-u-nikon-35-70-2",
