@@ -139,7 +139,7 @@ def parse(f):
     model = model_of(name) if kind in ('Máy', 'Combo') else None
     cond = cond[:1].upper() + cond[1:] if cond else ''
     return dict(name=name, cond=cond, v=price, price=fmt(price), kind=kind, note=note, model=model, lens=lens,
-                imgs=f['images'], img=f['images'][0] if f['images'] else '', folder=f['folder'])
+                imgs=f['images'], img=f['images'][0] if f['images'] else '', folder=f['folder'], sold=bool(f.get('sold')))
 
 P = [parse(f) for f in json.load(open(T('tools', 'folders.json')))]
 seen = {}
@@ -150,6 +150,9 @@ for p in P:
     p['slug'] = s
     mc = re.search(r'/(\d+)-\d+\.jpg$', p['img'] or '')
     p['code'] = mc.group(1) if mc else ''
+# Món đã bán ("sold": true trong folders.json): giữ trang, gắn nhãn ĐÃ BÁN, không tính vào hàng còn, chat, bài viết
+SOLD = [p for p in P if p['sold']]
+P = [p for p in P if not p['sold']]
 
 import sys as _sg; _sg.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import goi_y
@@ -353,7 +356,7 @@ home = f"""
 <section class="sec" style="padding-bottom:20px"><button class="btn line" data-install style="width:100%">Thêm A Chề Camera ra màn hình điện thoại</button></section>
 """
 HOMEJS = '<script src="/assets/firebase-config.js?v=' + VER('firebase-config.js') + '"></script><script type="module" src="/assets/home-gallery.js?v=' + VER('home-gallery.js') + '"></script>'
-_prods = json.dumps([dict(slug=p['slug'], name=p['name'], cond=p['cond'], price=p['price'], v=p['v'], kind=p['kind'], img=p['img'], bg=(edge(p['img']) if p['kind'] in FITKINDS else None)) for p in P], ensure_ascii=False).replace('<', '\\u003c')
+_prods = json.dumps([dict(slug=p['slug'], name=p['name'], cond=p['cond'], price=p['price'], v=p['v'], kind=p['kind'], img=p['img'], bg=(edge(p['img']) if p['kind'] in FITKINDS else None), **({'sold': 1} if p['sold'] else {})) for p in P + SOLD], ensure_ascii=False).replace('<', '\\u003c')
 PJS = f'<script>window.PRODUCTS={_prods};</script>'
 _bodymin = min([s['web'] for s in json.load(open(T('tools', 'slr.json'))) if s['kind'] == 'Body' and not s.get('sold')] or [0])
 home = '<div class="monly">' + home + '</div><div class="donly">' + catalog('<div class="h1" role="heading" aria-level="1">Máy ảnh Canon cũ, ảnh thật từng chiếc</div>', '') + f"""
@@ -408,13 +411,13 @@ def DESCRIBE(p):
         sp = SPECS[p['model']]
         paras.append(f'Điểm chính của Canon {p["model"]}: lấy nét {sp[3]}, màn hình {sp[6]}, dùng thẻ {sp[7]}, pin {sp[8]}, thân máy nặng {sp[9].lower()}.')
         same = [q for q in P if q['model'] == p['model'] and q['kind'] == p['kind'] and q['v']]
-        if len(same) > 1:
+        if len(same) > 1 and not p['sold']:
             lo, hi = min(q['v'] for q in same), max(q['v'] for q in same)
             kind_txt = 'combo ' if p['kind'] == 'Combo' else 'body '
             rng = f'giá từ {fmt(lo)} đến {fmt(hi)} tuỳ tình trạng' if lo != hi else f'cùng giá {fmt(lo)}'
             paras.append(f'Hiện shop có {len(same)} chiếc {kind_txt}Canon {p["model"]}, {rng}. Chiếc này giá {p["price"]}; so ảnh và tình trạng từng chiếc ở trang Hàng còn để chọn chiếc hợp túi tiền.')
     paras.append(f'Tình trạng: {p["cond"]}. Ảnh trong trang là ảnh chụp chiếc này tại shop A Chề Camera (65/12 Trần Văn Dư, Tân Bình).')
-    if p.get('code'):
+    if p.get('code') and not p['sold']:
         paras.append(f'Mã hàng: {p["code"]}. Nhắn mã này qua Zalo 033.992.0370 để A Chề kiểm tra đúng chiếc này còn hay đã bán.')
     paras.append('Bao test 3 ngày kể từ ngày nhận, hết bao test được bảo hành thêm 1 tháng. Ship COD toàn quốc, cọc trước 500.000đ.')
     MODEL_ART = {'700D': ('canon-700d-cu-gia-bao-nhieu-co-dang-mua', 'Canon 700D cũ giá bao nhiêu, còn đáng mua không?'),
@@ -437,10 +440,10 @@ def ptitle(p):
     return t + ' · A Chề Camera'
 
 # ---------- Từng sản phẩm ----------
-for p in P:
+for p in P + SOLD:
     imgs = p['imgs'][:8]
     thumbs = ''.join(f'<button type="button" data-id="{i}" aria-pressed="{str(k == 0).lower()}" aria-label="Ảnh {k + 1}"><img loading="lazy" src="{IMG(i, 300)}" data-id="{i}" data-w="300" onerror="acheImgFallback(this)" alt="{E(p['name'])}, ảnh {k + 1}"></button>' for k, i in enumerate(imgs))
-    tags = [t.strip() for t in re.split(r',', p['cond']) if t.strip()][:3] + ['Có sẵn tại shop']
+    tags = [t.strip() for t in re.split(r',', p['cond']) if t.strip()][:3] + ['Đã bán' if p['sold'] else 'Có sẵn tại shop']
     spec = ''
     if p['model'] and p['model'] in SPECS:
         rows = ''.join(f'<dt>{a}</dt><dd>{E(b)}</dd>' for a, b in zip(F, SPECS[p['model']]))
@@ -483,10 +486,11 @@ for p in P:
     dparas, dart = DESCRIBE(p)
     dhtml = '<section class="sec art"><h2 style="margin:0 0 8px">Giới thiệu</h2>' + ''.join(f'<p>{E(x)}</p>' for x in dparas) + f'<p>Đọc thêm: <a href="/bai-viet/{dart[0]}">{E(dart[1])}</a></p>' + ('' if dart[0] == 'can-test-gi-khi-mua-may-anh-cu' else '<p>Trước khi mua đồ cũ: <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ</a></p>') + '</section>'
     rel = ([q for q in P if q['model'] and q['model'] == p['model'] and q is not p] + [q for q in P if q['kind'] == p['kind'] and q is not p and not (q['model'] and q['model'] == p['model'])])[:4]
+    BUY = (f'<section class="sec" style="padding-top:14px"><div class="box" style="text-align:center"><b style="font-size:17px">Món này đã bán</b><p style="margin:6px 0 10px;font-size:14px">Nhắn shop để tìm món tương tự nhé.</p><div class="two"><a class="btn zalo" href="{ZALO}">{ZSVG}Hỏi qua Zalo</a><a class="btn line" href="/hang-con">Xem hàng còn</a></div></div></section>' if p['sold'] else f'<section class="sec two" style="padding-top:14px"><a class="btn zalo" href="{ZALO}">{ZSVG}Đặt hàng qua Zalo</a><a class="btn fb" href="{FB}">{FSVG}Đặt hàng qua Facebook</a></section>')
     body = f'''
 <div class="pad sp-b"><a class="back" href="/hang-con">‹ Quay lại hàng còn</a></div>
 <section class="pad sp-g">
-<div class="zoom" id="zoom"><img src="{IMG(p['img'], 2000)}" data-id="{p['img']}" data-w="2000" onerror="acheImgFallback(this)" alt="{E(p['name'])} chụp tại shop A Chề"><span class="hint">Rà chuột hoặc chạm để soi</span></div>
+<div class="zoom" id="zoom"><img src="{IMG(p['img'], 2000)}" data-id="{p['img']}" data-w="2000" onerror="acheImgFallback(this)" alt="{E(p['name'])} chụp tại shop A Chề">{'<span class="sold-tag">ĐÃ BÁN</span>' if p['sold'] else ''}<span class="hint">Rà chuột hoặc chạm để soi</span></div>
 <div class="thumbs">{thumbs}</div>
 </section>
 <section class="sec" style="display:flex;flex-direction:column;gap:6px;padding-top:16px">
@@ -495,7 +499,7 @@ for p in P:
 <b style="font-size:28px">{p['price']}</b>
 <div class="tags">{''.join(f'<span>{E(t)}</span>' for t in tags)}</div>{note}
 </section>
-<section class="sec two" style="padding-top:14px"><a class="btn zalo" href="{ZALO}">{ZSVG}Đặt hàng qua Zalo</a><a class="btn fb" href="{FB}">{FSVG}Đặt hàng qua Facebook</a></section>
+{BUY}
 {cmp_html}
 {dhtml}
 <section class="sec" style="padding-top:12px"><a href="/chinh-sach" style="display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surf);border:1px solid var(--acc);color:var(--ink);text-decoration:none">
@@ -505,11 +509,11 @@ for p in P:
 <section class="sec sp-rel" style="padding-bottom:20px"><div class="row"><h2>Món tương tự</h2><a href="/hang-con">Tất cả</a></div><div class="grid">{''.join(card(q) for q in rel)}</div></section>
 '''
     purl = f"{SITE_URL}/san-pham/{p['slug']}"
-    pdesc = f'{p["name"]} cũ, {p["cond"]}, giá {p["price"]}' + (f', mã {p["code"]}' if p.get('code') else '') + '. Ảnh thật tại shop A Chề Camera Tân Bình, bao test 3 ngày, ship COD toàn quốc.'
+    pdesc = ('Đã bán. ' if p['sold'] else '') + f'{p["name"]} cũ, {p["cond"]}, giá {p["price"]}' + (f', mã {p["code"]}' if p.get('code') else '') + '. Ảnh thật tại shop A Chề Camera Tân Bình, bao test 3 ngày, ship COD toàn quốc.'
     prod = {'@type': 'Product', '@id': purl + '#product', 'name': p['name'], 'url': purl, 'sku': p['slug'],
             'image': [ABS(IMG(i, 1200)) for i in imgs[:3]], 'description': ' '.join(dparas), 'category': p['kind'],
             'offers': {'@type': 'Offer', 'url': purl, 'price': p['v'], 'priceCurrency': 'VND',
-                       'availability': 'https://schema.org/InStock', 'itemCondition': 'https://schema.org/UsedCondition',
+                       'availability': 'https://schema.org/SoldOut' if p['sold'] else 'https://schema.org/InStock', 'itemCondition': 'https://schema.org/UsedCondition',
                        'seller': {'@id': SITE_URL + '/#store'}}}
     if BRAND(p['name']): prod['brand'] = {'@type': 'Brand', 'name': BRAND(p['name'])}
     crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
@@ -776,13 +780,13 @@ open(T('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urls
 open(T('robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n')
 
 json.dump([dict(slug=p['slug'], name=p['name'], kind=p['kind'], cond=p['cond'], price=p['price'], model=p['model'], folder=p['folder'], images=p['imgs']) for p in P], open(T('tools', 'products.json'), 'w'), ensure_ascii=False, indent=1)
-print(f'Đã dựng {len(P)} sản phẩm:', counts)
+print(f'Đã dựng {len(P)} sản phẩm còn hàng, {len(SOLD)} đã bán:', counts)
 print('Body không có thông số:', sorted({p['name'] for p in P if p['kind'] in ('Máy', 'Combo') and not p['model']}))
 json.dump(EDGE, open(EDGE_FILE, 'w'), ensure_ascii=False, indent=0)
 
 # ---------- Dọn trang sản phẩm đã bán: xoá thư mục cũ, chuyển hướng về /hang-con ----------
 import shutil as _sh
-_live = {p['slug'] for p in P}
+_live = {p['slug'] for p in P + SOLD}
 _vj = json.load(open(T('vercel.json')))
 _red = _vj.setdefault('redirects', [])
 _have = {r['source'] for r in _red}

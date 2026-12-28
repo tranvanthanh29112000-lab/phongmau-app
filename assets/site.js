@@ -21,13 +21,14 @@
       var list = all.filter(function (p) { return (state.k === 'Tất cả' || p.kind === state.k) && (!state.p || (p.v >= state.p[0] * 1e6 && p.v < state.p[1] * 1e6)) && norm(state.q).split(/\s+/).every(function (w) { return norm(p.name + ' ' + p.cond).indexOf(w) >= 0; }); });
       if (state.sort === 'up') list = list.slice().sort(function (a, b) { return a.v - b.v; });
       if (state.sort === 'down') list = list.slice().sort(function (a, b) { return b.v - a.v; });
+      list = list.filter(function (p) { return !p.sold; }).concat(list.filter(function (p) { return p.sold; }));
       var show = list.slice(0, state.n);
       listEl.innerHTML = show.map(function (p) {
         var ph = p.bg ? '<div class="ph fit" style="background:linear-gradient(' + p.bg[0] + ' 0%,' + p.bg[0] + ' 30%,' + p.bg[1] + ' 70%,' + p.bg[1] + ' 100%)">' : '<div class="ph">';
-        return '<a class="card" href="/san-pham/' + esc(p.slug) + '">' + ph + '<img loading="lazy" alt="' + esc(p.name + ', ' + p.cond) + '" src="' + IMG(p.img, 600) + '" data-id="' + esc(p.img) + '" data-w="600" onerror="acheImgFallback(this)"></div>' +
+        return '<a class="card" href="/san-pham/' + esc(p.slug) + '">' + ph + '<img loading="lazy" alt="' + esc(p.name + ', ' + p.cond) + '" src="' + IMG(p.img, 600) + '" data-id="' + esc(p.img) + '" data-w="600" onerror="acheImgFallback(this)">' + (p.sold ? '<span class="sold-tag">ĐÃ BÁN</span>' : '') + '</div>' +
           '<div class="cap"><span><span class="n">' + esc(p.name) + '</span><span class="c">' + esc(p.cond) + '</span><span class="p">' + esc(p.price) + '</span></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div></a>';
       }).join('') || '<p style="grid-column:1/-1;margin:20px 0">Chưa có món nào khớp. ' + (state.q ? '<a href="/may-film?q=' + encodeURIComponent(state.q) + '">Tìm “' + esc(state.q) + '” trong máy film</a>, hoặc nhắn' : 'Bạn đổi bộ lọc, hoặc nhắn') + ' <a href="https://zalo.me/0339920370">Zalo</a> để A Chề tìm giúp nha.</p>';
-      $('#count').textContent = list.length + ' món';
+      $('#count').textContent = list.filter(function (p) { return !p.sold; }).length + ' món';
       var more = $('#more');
       more.hidden = list.length <= show.length;
       more.textContent = 'Xem thêm ' + (list.length - show.length) + ' món';

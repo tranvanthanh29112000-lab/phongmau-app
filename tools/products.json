@@ -1,37 +1,5 @@
 [
  {
-  "slug": "canon-60d-like-new-99",
-  "name": "Canon 60D",
-  "kind": "Máy",
-  "cond": "Like new 99%",
-  "price": "4.200.000đ",
-  "model": "60D",
-  "folder": "1PtYAbsWuCRKYflpvV-vgoaa2MMNtecIF",
-  "images": [
-   "/assets/sp/246-1.jpg",
-   "/assets/sp/246-2.jpg",
-   "/assets/sp/246-3.jpg",
-   "/assets/sp/246-4.jpg",
-   "/assets/sp/246-5.jpg"
-  ]
- },
- {
-  "slug": "canon-60d-ngoai-hinh-dep-98-man-am-hong-nhe",
-  "name": "Canon 60D",
-  "kind": "Máy",
-  "cond": "Ngoại hình đẹp 98%, màn ám hồng nhẹ",
-  "price": "3.850.000đ",
-  "model": "60D",
-  "folder": "18LZC2em-r07b9XdTsv-s-NrQEQZtCvs5",
-  "images": [
-   "/assets/sp/198-1.jpg",
-   "/assets/sp/198-2.jpg",
-   "/assets/sp/198-3.jpg",
-   "/assets/sp/198-4.jpg",
-   "/assets/sp/198-5.jpg"
-  ]
- },
- {
   "slug": "canon-60d-ngoai-hinh-binh-thuong-97-toi-man",
   "name": "Canon 60D",
   "kind": "Máy",
@@ -319,22 +287,6 @@
   ]
  },
  {
-  "slug": "canon-5d-mark-ii-ngoai-hinh-cu-man-toi-nhe",
-  "name": "Canon 5D Mark II",
-  "kind": "Máy",
-  "cond": "Ngoại hình cũ, màn tối nhẹ",
-  "price": "2.500.000đ",
-  "model": "5D Mark II",
-  "folder": "1EKcdBBtyJnmuCnO_Yxkvyf3M6ak10dva",
-  "images": [
-   "/assets/sp/111-1.jpg",
-   "/assets/sp/111-2.jpg",
-   "/assets/sp/111-3.jpg",
-   "/assets/sp/111-4.jpg",
-   "/assets/sp/111-5.jpg"
-  ]
- },
- {
   "slug": "canon-5d-mark-iii-may-dep-98",
   "name": "Canon 5D Mark III",
   "kind": "Máy",
@@ -484,21 +436,6 @@
    "/assets/sp/45-2.jpg",
    "/assets/sp/45-3.jpg",
    "/assets/sp/45-4.jpg"
-  ]
- },
- {
-  "slug": "lens-canon-ef-75-300mm-f-4-5-6-ii-97-binh-thuong-khong-loi",
-  "name": "Lens Canon EF 75-300mm f/4-5.6 II",
-  "kind": "Lens",
-  "cond": "97%, bình thường, không lỗi",
-  "price": "1.600.000đ",
-  "model": null,
-  "folder": "1kTxWdPdlc0sE_nzHqsyySbd7skzYkHrI",
-  "images": [
-   "/assets/sp/41-1.jpg",
-   "/assets/sp/41-2.jpg",
-   "/assets/sp/41-3.jpg",
-   "/assets/sp/41-4.jpg"
   ]
  },
  {
@@ -756,21 +693,6 @@
   ]
  },
  {
-  "slug": "lens-canon-ef-s-55-250mm-f-4-5-6-is-ii-97-binh-thuong-khong-loi",
-  "name": "Lens Canon EF-S 55-250mm f/4-5.6 IS II",
-  "kind": "Lens",
-  "cond": "97%, bình thường, không lỗi",
-  "price": "1.900.000đ",
-  "model": null,
-  "folder": "10OAF9RroK5vKB6MTmfn_gU-hwg6XWBlW",
-  "images": [
-   "/assets/sp/143-1.jpg",
-   "/assets/sp/143-2.jpg",
-   "/assets/sp/143-3.jpg",
-   "/assets/sp/143-4.jpg"
-  ]
- },
- {
   "slug": "lens-canon-ef-s-55-250mm-f-4-5-6-is-97-binh-thuong-khong-loi",
   "name": "Lens Canon EF-S 55-250mm f/4-5.6 IS",
   "kind": "Lens",
@@ -1010,21 +932,6 @@
   ]
  },
  {
-  "slug": "lens-canon-ef-s-17-85mm-f-4-5-6-is-usm-xuoc-kinh-truoc",
-  "name": "Lens Canon EF-S 17-85mm f/4-5.6 IS USM",
-  "kind": "Lens",
-  "cond": "Xước kính trước",
-  "price": "1.400.000đ",
-  "model": null,
-  "folder": "1aoBwqsoSBAaV6hNA7lElEBcRc2ztr3pJ",
-  "images": [
-   "/assets/sp/247-1.jpg",
-   "/assets/sp/247-2.jpg",
-   "/assets/sp/247-3.jpg",
-   "/assets/sp/247-4.jpg"
-  ]
- },
- {
   "slug": "lens-canon-ef-s-18-135mm-f-3-5-5-6-is-xuoc-kinh-truoc",
   "name": "Lens Canon EF-S 18-135mm f/3.5-5.6 IS",
   "kind": "Lens",
@@ -1130,21 +1037,6 @@
   ]
  },
  {
-  "slug": "lens-tamron-17-50mm-f-2-8-di-ii-vc-lens-dep-khong-loi",
-  "name": "Lens Tamron 17-50mm f/2.8 Di II VC",
-  "kind": "Lens",
-  "cond": "Lens đẹp, không lỗi",
-  "price": "3.000.000đ",
-  "model": null,
-  "folder": "1dm7yjoJY64MUpZ-2Ld_0qzoYh7yr7-OV",
-  "images": [
-   "/assets/sp/165-1.jpg",
-   "/assets/sp/165-2.jpg",
-   "/assets/sp/165-3.jpg",
-   "/assets/sp/165-4.jpg"
-  ]
- },
- {
   "slug": "lens-sigma-30mm-f-1-4-dc-hsm-art-ngoai-hinh-cu-xuoc-kinh-truoc",
   "name": "Lens Sigma 30mm f/1.4 DC HSM Art",
   "kind": "Lens",
@@ -1157,21 +1049,6 @@
    "/assets/sp/190-2.jpg",
    "/assets/sp/190-3.jpg",
    "/assets/sp/190-4.jpg"
-  ]
- },
- {
-  "slug": "lens-tamron-18-270mm-di-ii-vc-lens-dep-khong-loi",
-  "name": "Lens Tamron 18-270mm Di II VC",
-  "kind": "Lens",
-  "cond": "Lens đẹp, không lỗi",
-  "price": "2.800.000đ",
-  "model": null,
-  "folder": "1_3EYO7_KhvQHz368UNWHVaTsHreObJX4",
-  "images": [
-   "/assets/sp/210-1.jpg",
-   "/assets/sp/210-2.jpg",
-   "/assets/sp/210-3.jpg",
-   "/assets/sp/210-4.jpg"
   ]
  }
 ]

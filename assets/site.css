@@ -174,3 +174,6 @@ body{font-variant-numeric:lining-nums}h1,h2,.top .nm a,.tile b{letter-spacing:-.
 .cmp-more summary{cursor:pointer;font-weight:700}
 .cmp-more p{margin:8px 0 0}
 .cmp-bh{margin:10px 0 0;font-size:12px;color:var(--mut)}
+.card .ph{position:relative}
+.sold-tag{position:absolute;right:10px;top:10px;padding:7px 14px;border-radius:10px;background:#e02424;color:#fff;font-size:14px;font-weight:900;letter-spacing:.5px;z-index:2;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.zoom .sold-tag{font-size:22px;padding:10px 20px;right:14px;top:14px}
