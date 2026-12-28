@@ -13,6 +13,149 @@
 
 ARTICLES = [
     dict(
+        slug='canon-5d-mark-i-cu-co-dang-mua-khong',
+        title='Canon 5D đời đầu (5D Mark I) cũ có đáng mua không?',
+        desc='Canon 5D Mark I cũ có đáng mua? Thông số theo Canon: fullframe 12.8MP, ISO 100–1600, 9 điểm nét, 3 ảnh/giây, không quay video. Lỗi hay gặp, so với 5D Mark II.',
+        date='2026-12-28', ig='https://www.instagram.com/ache.canonlibrary/p/DWQCOG6j9A2/',
+        hero_kw=['canon 5d'], rel_kw=['canon 5d', 'canon 5d mark ii', 'canon 6d', 'lens canon ef 20-35mm', 'lens canon ef 28-105mm', 'lens canon ef 50mm f/1.4'],
+        answer='<b>Canon 5D</b> đời đầu (hay gọi <b>5D Mark I</b>, ra mắt 2005) là cách rẻ nhất để có ảnh <b>fullframe</b> ngàm EF: cảm biến <b>Full Frame 12.8MP</b>, màn trập tới <b>1/8000 giây</b>. Đổi lại máy <b>không quay video</b>, <b>không có Live View</b>, ISO chỉ tới <b>1600</b> (mở rộng 3200) và chụp khoảng <b>3 ảnh/giây</b>, hợp người chụp chậm: chân dung, phong cảnh, đường phố ban ngày. Giá body tại A Chề hiện <b>{{GIA:5D:BODY}}</b>.',
+        body='''
+<h2>Canon 5D Mark I cũ giá bao nhiêu?</h2>
+<p>Body Canon 5D đời đầu đang có tại A Chề: <b>{{GIA:5D:BODY}}</b>. Mỗi máy đều có ảnh thật và ghi rõ tình trạng ở trang <a href="/hang-con">Hàng còn</a>.</p>
+<h2>Thông số chính của Canon 5D (Mark I)</h2>
+<ul>
+<li><b>Ra mắt:</b> công bố 22/8/2005, bán từ tháng 9/2005.</li>
+<li><b>Cảm biến:</b> CMOS <b>Full Frame</b> 35.8 × 23.9 mm, <b>12.8 MP</b>, ảnh lớn nhất 4368 × 2912. Hệ số crop 1.0x.</li>
+<li><b>Chip xử lý:</b> DIGIC II.</li>
+<li><b>ISO:</b> 100 – 1600, mở rộng 50 và 3200.</li>
+<li><b>Lấy nét:</b> 9 điểm, thêm 6 điểm hỗ trợ (ẩn).</li>
+<li><b>Tốc độ màn trập:</b> 30 giây – 1/8000 giây, có Bulb; đồng bộ đèn 1/200 giây.</li>
+<li><b>Chụp liên tiếp:</b> tối đa khoảng 3 ảnh/giây.</li>
+<li><b>Màn hình:</b> 2.5 inch, khoảng 230.000 điểm, cố định, không cảm ứng. <b>Không có Live View.</b></li>
+<li><b>Video:</b> không quay được video.</li>
+<li><b>Đèn flash:</b> không có flash trong, gắn đèn ngoài qua hotshoe.</li>
+<li><b>Ngàm:</b> Canon EF (không gắn được lens EF-S). <b>Thẻ nhớ:</b> CF (Type I / II).</li>
+<li><b>Pin:</b> BP-511A (dùng được cả BP-511, BP-512, BP-514), khoảng 800 ảnh mỗi lần sạc ở 20°C.</li>
+<li><b>Kích thước:</b> 152 × 113 × 75 mm; <b>trọng lượng:</b> khoảng 810 g (chỉ thân máy).</li>
+<li><b>Kết nối:</b> USB 2.0, cổng remote N3; không HDMI, không cổng mic, không Wi-Fi.</li>
+</ul>
+<h2>5D đời đầu mạnh ở điểm nào?</h2>
+<ul>
+<li><b>Fullframe giá thấp nhất:</b> cùng tiêu cự, cùng khẩu độ thì xoá phông mạnh hơn máy crop; lens 20mm là góc rộng thật 20mm.</li>
+<li><b>Màn trập 1/8000 giây:</b> mở khẩu lớn ngoài nắng vẫn chụp được, ít phải dùng kính ND.</li>
+<li><b>Ngàm EF:</b> gắn được rất nhiều lens Canon EF cũ, từ lens fix 50mm tới lens zoom góc rộng.</li>
+<li><b>Pin BP-511A</b> dùng chung với 20D, 30D, 40D, 50D, dễ tìm.</li>
+</ul>
+<h2>Điểm yếu cần biết trước khi mua</h2>
+<ul>
+<li><b>Không quay video, không Live View:</b> chỉ chụp ảnh qua kính ngắm.</li>
+<li>ISO chỉ tới 1600 (mở rộng 3200): chụp tối trong nhà, tiệc đêm khó hơn các máy đời sau.</li>
+<li>9 điểm lấy nét, chụp khoảng 3 ảnh/giây: không hợp thể thao, chủ thể chạy nhanh.</li>
+<li>Màn hình 2.5 inch độ phân giải thấp, xem lại ảnh khó soi nét.</li>
+<li>Dùng thẻ CF, phải có thẻ và đầu đọc riêng nếu đang dùng thẻ SD.</li>
+<li>Chỉ gắn lens EF. Lens EF-S (18-55, 55-250…) của máy crop không gắn được.</li>
+</ul>
+<h2>5D Mark I hay 5D Mark II?</h2>
+<ul>
+<li><b>5D Mark I:</b> rẻ hơn, chỉ chụp ảnh, 12.8MP. Hợp người muốn thử fullframe với ngân sách thấp nhất.</li>
+<li><b>5D Mark II:</b> 21,1MP, ISO tới 6400 (mở rộng 25600), màn 3 inch, có Live View và quay Full HD, pin LP-E6. Đáng thêm tiền nếu cần quay video hoặc chụp tối nhiều. Xem bài <a href="/bai-viet/canon-5d-mark-ii-cu-co-dang-mua">Canon 5D Mark II cũ có đáng mua không?</a></li>
+<li>Cần máy fullframe nhẹ hơn, có Wi-Fi, chụp tối tốt: xem <a href="/bai-viet/canon-6d-cu-co-dang-mua-khong">Canon 6D</a>.</li>
+</ul>
+<p>Chưa chắc có cần fullframe không, đọc thêm <a href="/bai-viet/fullframe-co-giup-anh-dep-hon">Fullframe có giúp ảnh đẹp hơn không?</a></p>
+<h2>Lỗi hay gặp khi mua 5D đời đầu cũ</h2>
+<ul>
+<li>Lỗi gương lật (mirror) bị bong, rơi.</li>
+<li>Màn trập mòn sau thời gian dài sử dụng.</li>
+<li>Khe thẻ CF tiếp xúc kém.</li>
+<li>Màn hình LCD xuống màu.</li>
+<li>Cao su grip bong tróc.</li>
+<li>Pin BP-511A chai.</li>
+<li>Bụi cảm biến.</li>
+<li>Nút xoay sau mòn.</li>
+</ul>
+<p>Khi xem máy nên nhìn qua ngàm xem gương còn chắc, chụp thử nhiều tấm, chụp khẩu nhỏ (f/16) lên nền trời để soi bụi cảm biến, xoay thử các nút. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ trước khi mua</a>.</p>
+<h2>Lens nên dùng với 5D Mark I</h2>
+<ul>
+<li>Canon EF 50mm f/1.8 hoặc 50mm f/1.4: chân dung, xoá phông.</li>
+<li>Canon EF 85mm f/1.8: chân dung chuyên dụng.</li>
+<li>Canon EF 35mm f/2: chụp đời thường, đường phố.</li>
+<li>Canon EF 24-70mm f/2.8L, EF 70-200mm f/2.8L: zoom chuyên nghiệp.</li>
+<li>Tiết kiệm hơn: lens zoom EF đời cũ như 28-105mm, 28-80mm; góc rộng có <a href="/bai-viet/lens-canon-ef-20-35mm-co-dang-mua">EF 20-35mm f/3.5-4.5 USM</a>.</li>
+</ul>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>5D đời đầu hợp người chỉ chụp ảnh, chụp chậm, muốn nếm ảnh fullframe với ít tiền nhất.</li>
+<li>Cần quay video, chụp tối nhiều hoặc chụp chuyển động thì nên nâng lên 5D Mark II, 6D hoặc 5D Mark III.</li>
+</ul>
+<p>Nhờ A Chề chọn máy theo nhu cầu ở trang <a href="/tu-van">tư vấn chọn máy</a>, hoặc ghé 65/12 Trần Văn Dư, P.13, Tân Bình để cầm thử. Máy mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, ship COD toàn quốc. Xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Canon 5D đời đầu có quay video được không?', 'Không. Canon 5D (Mark I) chỉ chụp ảnh, không quay video và không có Live View. Cần quay video thì xem 5D Mark II hoặc 6D.'),
+            ('Canon 5D Mark I có phải máy fullframe không?', 'Có. Máy dùng cảm biến CMOS Full Frame 35.8 × 23.9 mm, 12.8MP, hệ số crop 1.0x. Máy dùng ngàm EF nên không gắn được lens EF-S.'),
+            ('Canon 5D dùng pin và thẻ nhớ gì?', 'Máy dùng pin BP-511A (dùng được cả BP-511, BP-512, BP-514), khoảng 800 ảnh mỗi lần sạc ở 20°C, và thẻ CF Type I hoặc II.'),
+        ],
+    ),
+    dict(
+        slug='lens-canon-ef-20-35mm-co-dang-mua',
+        title='Lens Canon EF 20-35mm f/3.5-4.5 USM có đáng mua không?',
+        desc='Lens góc rộng Canon EF 20-35mm f/3.5-4.5 USM: thông số theo Canon, gắn fullframe và crop ra tiêu cự bao nhiêu, hợp chụp gì, lỗi hay gặp khi mua cũ.',
+        date='2026-12-28', ig='https://www.instagram.com/ache.canonlibrary/p/DdNi8koisj1/',
+        hero_kw=['lens canon ef 20-35mm'], rel_kw=['lens canon ef 20-35mm', 'canon 5d', 'canon 6d', 'canon 5d mark ii', 'lens canon ef 28-105mm'],
+        answer='<b>Canon EF 20-35mm f/3.5-4.5 USM</b> là lens zoom <b>góc rộng</b> ngàm EF ra mắt năm 1993, nặng khoảng <b>340 g</b>, lấy nét bằng motor <b>USM</b> và chỉnh nét tay được bất cứ lúc nào. Lens phát huy tốt nhất trên <b>máy fullframe</b> (5D, 6D, 5D Mark II…) để chụp phong cảnh, kiến trúc, nội thất. Gắn máy crop 1.6x thì góc nhìn tương đương khoảng <b>32–56mm</b>, không còn là góc rộng.',
+        body='''
+<h2>Thông số Canon EF 20-35mm f/3.5-4.5 USM</h2>
+<ul>
+<li><b>Ra mắt:</b> tháng 3/1993 (theo Canon Camera Museum).</li>
+<li><b>Ngàm:</b> Canon EF, gắn được máy <b>Full Frame và APS-C</b>.</li>
+<li><b>Tiêu cự:</b> 20-35mm; trên máy crop 1.6x tương đương khoảng <b>32–56mm</b>.</li>
+<li><b>Khẩu độ:</b> tối đa f/3.5–4.5, nhỏ nhất f/22–27.</li>
+<li><b>Cấu trúc:</b> 12 thấu kính / 11 nhóm.</li>
+<li><b>Số lá khẩu:</b> 5.</li>
+<li><b>Lấy nét gần nhất:</b> 0.34 m; độ phóng đại tối đa 0.13x.</li>
+<li><b>Lấy nét:</b> motor USM, lấy nét trong (inner focusing), chỉnh nét tay toàn thời gian.</li>
+<li><b>Chống rung:</b> không có.</li>
+<li><b>Filter:</b> 77 mm.</li>
+<li><b>Kích thước:</b> 83.5 × 68.9 mm; <b>trọng lượng:</b> khoảng 340 g.</li>
+</ul>
+<h2>Lens 20-35 hợp chụp gì?</h2>
+<ul>
+<li>Phong cảnh rộng, bầu trời, biển, núi.</li>
+<li>Kiến trúc, nhà cửa, nội thất phòng nhỏ.</li>
+<li>Đường phố, du lịch cần lấy nhiều khung cảnh.</li>
+<li>Ảnh nhóm đông người trong không gian hẹp.</li>
+</ul>
+<h2>Gắn máy fullframe hay máy crop?</h2>
+<ul>
+<li><b>Máy fullframe</b> (5D, 5D Mark II, 6D, 5D Mark III): giữ đúng góc rộng 20mm, đây là cách dùng đúng của lens này.</li>
+<li><b>Máy crop 1.6x</b> (60D, 7D, 700D…): góc nhìn tương đương khoảng 32–56mm, giống một lens tiêu chuẩn chứ không còn góc rộng. Muốn góc rộng trên máy crop nên tìm lens góc rộng dành cho crop.</li>
+<li>Giải thích cách nhân tiêu cự ở bài <a href="/bai-viet/lens-fullframe-gan-may-crop-nhan-tieu-cu">Lens fullframe gắn máy crop được không?</a></li>
+</ul>
+<h2>Lưu ý khi dùng</h2>
+<ul>
+<li>Khẩu độ f/3.5–4.5, không có chống rung: chụp trong nhà tối cần tăng ISO hoặc dùng chân máy.</li>
+<li>Filter 77 mm khá lớn, kính lọc (CPL, ND) cho lens này giá cao hơn filter nhỏ.</li>
+<li>Góc rộng dễ làm méo đường thẳng ở mép ảnh nếu nghiêng máy; chụp kiến trúc nên giữ máy thẳng.</li>
+</ul>
+<h2>Lỗi hay gặp khi mua 20-35 cũ</h2>
+<ul>
+<li>Mòn vòng zoom sau thời gian dài sử dụng.</li>
+<li>Bụi, mốc vào bên trong lens.</li>
+<li>Khi thử nên zoom hết dải 20 → 35mm, lấy nét gần xa nhiều lần, soi kính bằng đèn pin xem có mốc, bụi, trầy. Checklist đầy đủ ở bài <a href="/bai-viet/can-test-gi-khi-mua-may-anh-cu">Cách test máy ảnh cũ trước khi mua</a>.</li>
+</ul>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>Đây là lens góc rộng ngàm EF gọn nhẹ, hợp ghép với máy fullframe đời cũ như <a href="/bai-viet/canon-5d-mark-i-cu-co-dang-mua-khong">Canon 5D</a>, 5D Mark II, 6D để chụp phong cảnh, kiến trúc.</li>
+<li>Dùng máy crop thì lens này giống lens tiêu chuẩn hơn là góc rộng, nên cân nhắc trước khi mua.</li>
+</ul>
+<p>Lens 20-35 và các máy fullframe đang bán ở bên dưới. Cần tư vấn ghép lens với máy, nhắn A Chề qua trang <a href="/tu-van">tư vấn</a> hoặc ghé 65/12 Trần Văn Dư, P.13, Tân Bình để gắn thử. Đồ mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Lens Canon EF 20-35mm có gắn được máy crop không?', 'Được. Lens ngàm EF gắn được cả máy fullframe và máy crop APS-C, nhưng trên máy crop 1.6x góc nhìn tương đương khoảng 32–56mm, không còn là góc rộng.'),
+            ('Lens EF 20-35mm f/3.5-4.5 USM có chống rung không?', 'Không. Lens không có chống rung; chụp trong nhà tối nên tăng ISO hoặc dùng chân máy.'),
+            ('Lens 20-35 dùng filter cỡ nào?', 'Lens dùng filter 77 mm.'),
+        ],
+    ),
+    dict(
         slug='canon-6d-cu-co-dang-mua-khong',
         title='Canon 6D cũ có đáng mua không?',
         desc='Canon 6D cũ có đáng mua? Thông số chuẩn: fullframe 20.2MP, ISO tới 25600, Wi-Fi và GPS, pin khoảng 1090 ảnh, nặng 770 g. Điểm yếu, so với 5D Mark II, 5D Mark III.',
