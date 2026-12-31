@@ -13,6 +13,119 @@
 
 ARTICLES = [
     dict(
+        slug='picture-style-canon-la-gi-chinh-the-nao',
+        title='Picture Style Canon là gì? Người mới nên chỉnh thế nào?',
+        desc='Picture Style trên máy ảnh Canon là gì, có ảnh hưởng ảnh RAW không? Standard, Portrait, Landscape, Neutral, Faithful, Monochrome dùng khi nào. Kinh nghiệm A Chề.',
+        date='2026-12-31', ig='https://www.instagram.com/ache.canonlibrary/p/Dc7hXDQD-V3/',
+        hero_kw=['canon 60d', 'canon 600d', 'canon 6d'], rel_kw=['canon 60d', 'canon 600d', 'canon 700d', 'canon 6d', 'lens canon ef 50mm f/1.4'],
+        answer='<b>Picture Style</b> là bộ thiết lập <b>màu sắc và độ nét</b> mà máy Canon dùng để "xử lý sẵn" ảnh. Nó ảnh hưởng trực tiếp tới <b>ảnh JPEG</b>, còn ảnh <b>RAW</b> thì dữ liệu gốc không đổi. Người mới chụp JPEG nên để <b>Standard</b> hoặc <b>Portrait</b> khi chụp người, chọn <b>Neutral</b> nếu định hậu kỳ, và đừng tăng Sharpness quá tay.',
+        body='''
+<h2>Picture Style là gì?</h2>
+<ul>
+<li><b>Picture Style là bộ thiết lập màu sắc và độ nét của ảnh</b> trên máy ảnh Canon.</li>
+<li>Ảnh hưởng trực tiếp đến ảnh <b>JPEG</b>, ít ảnh hưởng đến ảnh <b>RAW</b>.</li>
+<li>Mỗi profile hợp với một mục đích chụp khác nhau.</li>
+<li>Có thể chỉnh từng thông số và <b>tạo Picture Style riêng</b> (mục User Defined).</li>
+</ul>
+<h2>Các Picture Style phổ biến trên máy Canon</h2>
+<ul>
+<li><b>Standard:</b> màu và độ nét vừa phải, dùng được cho hầu hết cảnh.</li>
+<li><b>Portrait:</b> làm da người mềm và đẹp hơn, hợp chụp chân dung.</li>
+<li><b>Landscape:</b> xanh lá, xanh trời đậm và nét hơn, hợp phong cảnh.</li>
+<li><b>Neutral:</b> màu nhạt, tương phản thấp, để dành chỗ cho hậu kỳ.</li>
+<li><b>Faithful:</b> cố gắng giữ màu gần thật nhất.</li>
+<li><b>Monochrome:</b> ảnh trắng đen.</li>
+</ul>
+<h2>Trong Picture Style chỉnh được những gì?</h2>
+<ul>
+<li><b>Sharpness:</b> độ nét.</li>
+<li><b>Contrast:</b> độ tương phản.</li>
+<li><b>Saturation:</b> độ bão hoà màu (đậm hay nhạt).</li>
+<li><b>Color tone:</b> tông màu, đặc biệt là màu da.</li>
+</ul>
+<p>Riêng Monochrome thì không có Saturation và Color tone, thay bằng hiệu ứng kính lọc và tông màu cho ảnh trắng đen.</p>
+<h2>Picture Style có ảnh hưởng ảnh RAW không?</h2>
+<ul>
+<li><b>Picture Style không thay đổi dữ liệu gốc của cảm biến</b>, nhất là khi chụp RAW. Nó chỉ là cách máy "xử lý sẵn" màu sắc và độ nét.</li>
+<li>Với ảnh JPEG, Picture Style được "nướng" luôn vào ảnh. Người mới hay bỏ qua phần này nên ảnh JPEG trông nhạt hoặc không đúng ý.</li>
+<li>Với ảnh RAW, phần mềm của Canon (Digital Photo Professional) đọc được Picture Style đã chọn; phần mềm khác thì không nhất thiết hiển thị giống hệt trên máy.</li>
+</ul>
+<p>Chọn đúng Picture Style giúp <b>tiết kiệm thời gian hậu kỳ và định hình phong cách</b> ngay từ lúc chụp. Nhưng nếu phụ thuộc quá nhiều vào nó, người chụp sẽ mất đi sự linh hoạt khi xử lý ảnh sau này.</p>
+<h2>Ý kiến của A Chề: người mới nên chỉnh thế nào?</h2>
+<ul>
+<li><b>Chụp JPEG nên quan tâm Picture Style nhiều hơn chụp RAW.</b></li>
+<li>Standard dễ dùng nhưng không phải lúc nào cũng đẹp nhất.</li>
+<li>Portrait rất hữu ích khi chụp người vì da mềm hơn.</li>
+<li>Neutral hợp với người thích hậu kỳ.</li>
+<li>Đừng lạm dụng Sharpness trong máy, dễ làm ảnh bị gắt.</li>
+<li>Nên tự chỉnh Custom (User Defined) để tạo màu riêng cho bản thân.</li>
+</ul>
+<p>Picture Style là một phần của màu ảnh, đọc thêm <a href="/bai-viet/mau-anh-la-gi">màu ảnh là gì</a>. Nếu ảnh chụp xong vẫn chưa ưng màu, thử <a href="/chinh-mau">web chỉnh màu miễn phí</a> của A Chề: tải ảnh lên, chọn tông màu mẫu là xong.</p>
+<p>Đang tìm máy Canon cũ để tập chụp? Xem máy đang có ở <a href="/hang-con">Hàng còn</a> hoặc nhờ A Chề chọn giúp qua trang <a href="/tu-van">tư vấn chọn máy</a>. Ghé 65/12 Trần Văn Dư, P.13, Tân Bình để test máy miễn phí; máy mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('Picture Style trên máy ảnh Canon là gì?', 'Picture Style là bộ thiết lập màu sắc và độ nét của ảnh trên máy Canon, gồm các profile như Standard, Portrait, Landscape, Neutral, Faithful, Monochrome; mỗi profile chỉnh được Sharpness, Contrast, Saturation và Color tone.'),
+            ('Chụp RAW có cần chỉnh Picture Style không?', 'Picture Style không thay đổi dữ liệu gốc của cảm biến khi chụp RAW, nó ảnh hưởng trực tiếp đến ảnh JPEG. Vì vậy chụp JPEG nên quan tâm Picture Style nhiều hơn chụp RAW.'),
+            ('Người mới nên chọn Picture Style nào?', 'Standard dễ dùng cho hầu hết cảnh, Portrait hợp chụp người vì da mềm hơn, Neutral hợp người thích hậu kỳ. Không nên tăng Sharpness quá tay vì dễ làm ảnh bị gắt.'),
+        ],
+    ),
+    dict(
+        slug='iso-la-gi-chup-thieu-sang',
+        title='ISO là gì? Chỉnh ISO bao nhiêu khi chụp thiếu sáng?',
+        desc='ISO máy ảnh là gì, ISO cao có làm ảnh nhiễu (noise) không? Cách chọn ISO khi chụp đêm, trong nhà, và cân bằng ISO – tốc độ – khẩu độ cho người mới. A Chề Camera.',
+        date='2026-12-31', ig='https://www.instagram.com/ache.canonlibrary/p/Dbao9x9knjr/',
+        hero_kw=['canon 6d', 'canon 5d mark iii'], rel_kw=['canon 6d', 'canon 5d mark iii', 'lens canon ef 50mm f/1.4', 'lens sigma 30mm f/1.4'],
+        answer='<b>ISO</b> là độ nhạy sáng của cảm biến: tăng ISO thì ảnh sáng hơn nhưng <b>nhiễu (noise)</b> nhiều hơn và mất chi tiết. ISO thấp (100–200) cho ảnh sạch; ISO cao (từ khoảng 1600) sáng hơn nhưng dễ nhiễu. Khi chụp thiếu sáng, A Chề khuyên <b>giữ ISO thấp nhất có thể</b>, mở khẩu lớn và hạ tốc độ trước, chỉ tăng ISO khi cần để ảnh không bị rung, nhoè.',
+        body='''
+<h2>ISO là gì?</h2>
+<ul>
+<li><b>ISO là độ nhạy sáng của cảm biến.</b></li>
+<li><b>ISO thấp (100–200):</b> ảnh sạch, ít nhiễu.</li>
+<li><b>ISO cao (1600 trở lên):</b> ảnh sáng hơn nhưng dễ nhiễu.</li>
+<li>Tăng ISO giúp chụp được trong môi trường thiếu sáng.</li>
+<li>ISO ảnh hưởng trực tiếp đến <b>độ chi tiết và màu sắc</b> của ảnh.</li>
+<li>Mỗi dòng máy có giới hạn ISO "dùng được" khác nhau.</li>
+</ul>
+<h2>Hiểu sâu về ISO</h2>
+<ul>
+<li><b>ISO không tạo ra ánh sáng</b>, mà chỉ khuếch đại tín hiệu ánh sáng có sẵn.</li>
+<li>Khi tăng ISO, ảnh sáng hơn nhưng đồng thời xuất hiện <b>nhiễu (noise)</b>, làm giảm chi tiết và độ trong của ảnh.</li>
+<li>Người mới thường lạm dụng ISO để cứu sáng, khiến <b>ảnh bị bệt và mất chất lượng</b>.</li>
+<li>Khả năng chụp thiếu sáng tốt không chỉ đến từ ISO, mà còn phụ thuộc vào <b>khẩu độ, tốc độ màn trập</b> và kỹ năng kiểm soát ánh sáng.</li>
+</ul>
+<h2>Chụp thiếu sáng nên chỉnh ISO thế nào?</h2>
+<ul>
+<li><b>Giữ ISO thấp nhất có thể</b> trong từng điều kiện.</li>
+<li>Mở khẩu lớn trước: <b>lens khẩu lớn</b> (f/1.4, f/1.8) giúp giảm phụ thuộc vào ISO.</li>
+<li>Hạ tốc độ màn trập tới mức tay còn giữ được máy không rung.</li>
+<li>Chỉ tăng ISO khi khẩu và tốc độ đã hết đường. <b>Ảnh có chút noise vẫn chấp nhận được, còn hơn ảnh bị rung hoặc out nét.</b></li>
+<li>Tập đánh đổi giữa <b>ISO – tốc độ – khẩu độ</b> thay vì chỉ tăng ISO.</li>
+</ul>
+<h2>Ý kiến của A Chề</h2>
+<ul>
+<li>ISO là "cứu cánh", không phải lựa chọn ưu tiên đầu tiên.</li>
+<li>Nên giữ ISO thấp nhất có thể trong từng điều kiện.</li>
+<li>Noise chấp nhận được còn hơn ảnh bị rung hoặc out nét.</li>
+<li><b>Hiểu giới hạn ISO của từng máy quan trọng hơn thông số tối đa.</b></li>
+<li>Lens khẩu lớn giúp giảm phụ thuộc vào ISO.</li>
+<li>Người mới nên tập đánh đổi giữa ISO – tốc độ – khẩu thay vì chỉ tăng ISO.</li>
+</ul>
+<h2>Giới hạn ISO theo hãng của vài máy Canon</h2>
+<ul>
+<li><b>Canon 5D (Mark I):</b> ISO 100 – 1600, mở rộng 50 và 3200.</li>
+<li><b>Canon 60D:</b> ISO 100 – 6400, mở rộng 12800.</li>
+<li><b>Canon 6D:</b> ISO 100 – 25600, mở rộng 50 – 102400.</li>
+</ul>
+<p>Đây là dải ISO hãng công bố; mức ISO "dùng được" cho ảnh sạch thấp hơn nhiều và tuỳ người chấp nhận noise tới đâu. Muốn biết rõ, cách tốt nhất là ghé A Chề test máy ở ISO cao trước khi mua. Xem thêm <a href="/bai-viet/canon-6d-cu-co-dang-mua-khong">Canon 6D cũ có đáng mua không</a> và <a href="/bai-viet/lens-canon-ef-50mm-f1-4-usm-co-dang-mua">lens 50mm f/1.4 USM</a>.</p>
+<p>Xem máy và lens đang có ở <a href="/hang-con">Hàng còn</a>, hoặc nhờ A Chề chọn giúp qua trang <a href="/tu-van">tư vấn chọn máy</a>. Shop ở 65/12 Trần Văn Dư, P.13, Tân Bình; đồ mua ở A Chề được bao test 3 ngày và bảo hành thêm 1 tháng, xem <a href="/chinh-sach">chính sách</a>.</p>
+''',
+        faq=[
+            ('ISO trong máy ảnh là gì?', 'ISO là độ nhạy sáng của cảm biến. ISO không tạo ra ánh sáng mà chỉ khuếch đại tín hiệu ánh sáng có sẵn: tăng ISO thì ảnh sáng hơn nhưng nhiễu (noise) nhiều hơn và giảm chi tiết.'),
+            ('Chụp thiếu sáng có nên tăng ISO thật cao không?', 'Không nên lạm dụng. Nên giữ ISO thấp nhất có thể, ưu tiên mở khẩu lớn và hạ tốc độ trước; chỉ tăng ISO khi cần, vì noise chấp nhận được còn hơn ảnh bị rung hoặc out nét.'),
+            ('ISO bao nhiêu thì ảnh sạch?', 'ISO thấp (100–200) cho ảnh sạch, ít nhiễu; ISO cao từ khoảng 1600 trở lên sáng hơn nhưng dễ nhiễu. Mỗi dòng máy có giới hạn ISO dùng được khác nhau.'),
+        ],
+    ),
+    dict(
         slug='canon-5d-mark-i-cu-co-dang-mua-khong',
         title='Canon 5D đời đầu (5D Mark I) cũ có đáng mua không?',
         desc='Canon 5D Mark I cũ có đáng mua? Thông số theo Canon: fullframe 12.8MP, ISO 100–1600, 9 điểm nét, 3 ảnh/giây, không quay video. Lỗi hay gặp, so với 5D Mark II.',
